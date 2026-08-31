@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+html,body{margin:0;padding:0;background:#0a0a0c;overflow:hidden;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#7fb7ff;text-decoration:none}
+a:hover{color:#a9d0ff;text-decoration:underline}
+::selection{background:rgba(120,180,255,.35)}
+@keyframes gnIn{0%{opacity:0;transform:translateY(180px) scale(.06) skewX(14deg)}55%{opacity:1;transform:translateY(24px) scale(.86) skewX(-2deg)}100%{opacity:1;transform:none}}
+@keyframes scIn{0%{opacity:0;transform:scale(.86);filter:blur(14px)}100%{opacity:1;transform:none;filter:blur(0)}}
+@keyframes shIn{0%{opacity:0;transform:translateY(110%)}100%{opacity:1;transform:none}}
+@keyframes fdIn{from{opacity:0}to{opacity:1}}
+@keyframes cdIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes flIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+
+<div style="position:relative;width:100vw;height:100dvh;overflow:hidden;font-family:-apple-system,'SF Pro Text','SF Pro Display','Helvetica Neue',Helvetica,sans-serif;color:#fff">
+
+  <div style="position:absolute;inset:0;background-image:url('uploads/assets-1785681148661.jpeg');background-size:cover;background-position:56% 30%"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,rgba(0,0,0,.06),rgba(0,0,0,.52) 100%)"></div>
+
+  <div style="position:absolute;top:0;left:0;right:0;height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:rgba(18,18,22,.44);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border-bottom:.5px solid rgba(255,255,255,.14);z-index:60;font-size:13px;letter-spacing:-.01em">
+    <div style="display:flex;align-items:center;gap:18px">
+      <div style="width:13px;height:13px;border-radius:50%;background:linear-gradient(150deg,#ff9ec4,#ff5f8f);box-shadow:0 0 10px rgba(255,110,150,.55)"></div>
+      <div style="font-weight:640">Georgia Hoffmann</div>
+      <div style="opacity:.72">{{ t.role }}</div>
+      <div style="opacity:.72">{{ t.based }}</div>
+      <div style="position:relative;padding:3px 8px;border-radius:7px;cursor:default;opacity:.9" style-hover="background:rgba(255,255,255,.16)" onClick="{{ menu.view }}">{{ t.view }}</div>
+      <div style="position:relative;padding:3px 8px;border-radius:7px;cursor:default;opacity:.9" style-hover="background:rgba(255,255,255,.16)" onClick="{{ menu.window }}">{{ t.window }}</div>
+      <div style="position:relative;padding:3px 8px;border-radius:7px;cursor:default;opacity:.9" style-hover="background:rgba(255,255,255,.16)" onClick="{{ menu.help }}">{{ t.help }}</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <div style="display:flex;align-items:center;gap:2px;padding:2px;border-radius:8px;background:rgba(255,255,255,.14);font-size:11px;font-weight:600">
+        <sc-if value="{{ isPT }}" hint-placeholder-val="{{ true }}">
+          <span style="padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.9);color:#141418">PT</span>
+          <span style="padding:2px 7px;border-radius:6px;opacity:.7;cursor:pointer" onClick="{{ setEN }}">EN</span>
+        </sc-if>
+        <sc-if value="{{ isEN }}" hint-placeholder-val="{{ false }}">
+          <span style="padding:2px 7px;border-radius:6px;opacity:.7;cursor:pointer" onClick="{{ setPT }}">PT</span>
+          <span style="padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.9);color:#141418">EN</span>
+        </sc-if>
+      </div>
+      <div style="display:flex;align-items:center;gap:4px;opacity:.9">
+        <span style="font-size:11px;opacity:.8">86%</span>
+        <span style="position:relative;display:inline-block;width:24px;height:12px;border-radius:4px;border:1px solid rgba(255,255,255,.6)">
+          <span style="position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:16px;border-radius:2.5px;background:#fff"></span>
+          <span style="position:absolute;left:25px;top:4px;width:2px;height:4px;border-radius:0 2px 2px 0;background:rgba(255,255,255,.6)"></span>
+        </span>
+      </div>
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="opacity:.9"><circle cx="7" cy="7" r="5" stroke="#fff" stroke-width="1.6"></circle><line x1="10.8" y1="10.8" x2="14.5" y2="14.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></line></svg>
+      <div style="opacity:.95;font-variant-numeric:tabular-nums">{{ clock }}</div>
+    </div>
+  </div>
+
+  <sc-if value="{{ menuView }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;top:36px;left:266px;z-index:70;min-width:250px;padding:6px;border-radius:14px;background:rgba(28,28,32,.7);backdrop-filter:blur(34px) saturate(180%);-webkit-backdrop-filter:blur(34px) saturate(180%);border:.5px solid rgba(255,255,255,.18);box-shadow:0 22px 60px rgba(0,0,0,.5);animation:flIn .16s ease both;font-size:13px">
+      <div style="padding:6px 10px 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.5">{{ t.previewStyleLabel }}</div>
+      <sc-for list="{{ pvOptions }}" as="o" hint-placeholder-count="3">
+        <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:9px;cursor:pointer" style-hover="background:rgba(120,170,255,.38)" onClick="{{ o.pick }}">
+          <span style="width:12px;opacity:.95">{{ o.check }}</span><span>{{ o.label }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ menuWindow }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;top:36px;left:352px;z-index:70;min-width:250px;padding:6px;border-radius:14px;background:rgba(28,28,32,.7);backdrop-filter:blur(34px) saturate(180%);-webkit-backdrop-filter:blur(34px) saturate(180%);border:.5px solid rgba(255,255,255,.18);box-shadow:0 22px 60px rgba(0,0,0,.5);animation:flIn .16s ease both;font-size:13px">
+      <div style="padding:6px 10px 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.5">{{ t.openLabel }}</div>
+      <sc-for list="{{ trOptions }}" as="o" hint-placeholder-count="3">
+        <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:9px;cursor:pointer" style-hover="background:rgba(120,170,255,.38)" onClick="{{ o.pick }}">
+          <span style="width:12px;opacity:.95">{{ o.check }}</span><span>{{ o.label }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ menuHelp }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;top:36px;left:432px;z-index:70;width:280px;padding:14px;border-radius:14px;background:rgba(28,28,32,.7);backdrop-filter:blur(34px) saturate(180%);-webkit-backdrop-filter:blur(34px) saturate(180%);border:.5px solid rgba(255,255,255,.18);box-shadow:0 22px 60px rgba(0,0,0,.5);animation:flIn .16s ease both;font-size:12.5px;line-height:1.5;opacity:.9">{{ t.helpText }}</div>
+  </sc-if>
+
+  <div style="position:absolute;inset:34px 0 0 0;z-index:10" onClick="{{ closeMenus }}"></div>
+
+  <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+  <div style="position:absolute;inset:34px 0 0 0;z-index:20">
+
+    <div style="position:absolute;left:4.5%;top:5%;width:120px;display:flex;flex-direction:column;align-items:center;gap:9px;cursor:pointer;transition:transform .18s cubic-bezier(.2,.9,.25,1)" style-hover="transform:scale(1.06)" onMouseEnter="{{ hv.about }}" onMouseLeave="{{ hvOut }}" onClick="{{ op.about }}">
+      <div style="width:78px;height:78px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.4);background:#1b1b20">
+        <img src="uploads/assets-1785681148661.jpeg" alt="" style="width:26px;height:26px;object-fit:cover;object-position:52% 26%;transform:scale(3);transform-origin:top left;image-rendering:pixelated;display:block">
+      </div>
+      <div style="font-size:11.5px;padding:2.5px 8px;border-radius:7px;background:rgba(0,0,0,.34);backdrop-filter:blur(8px);text-align:center;text-wrap:pretty">{{ t.iAbout }}</div>
+    </div>
+
+    <div style="position:absolute;left:4.5%;top:36%;width:120px;display:flex;flex-direction:column;align-items:center;gap:9px;cursor:pointer;transition:transform .18s cubic-bezier(.2,.9,.25,1)" style-hover="transform:scale(1.06)" onMouseEnter="{{ hv.photo }}" onMouseLeave="{{ hvOut }}" onClick="{{ op.photo }}">
+      <div style="position:relative;width:78px;height:78px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.1));backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.4);box-shadow:0 10px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.55)">
+        <div style="width:46px;height:34px;border-radius:9px;background:rgba(22,22,26,.72);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)">
+          <div style="width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#9fd4ff,#1c4d80 70%);box-shadow:0 0 0 2px rgba(255,255,255,.35)"></div>
+        </div>
+        <div style="position:absolute;top:20px;right:18px;width:6px;height:6px;border-radius:50%;background:#ff6f9b"></div>
+      </div>
+      <div style="font-size:11.5px;padding:2.5px 8px;border-radius:7px;background:rgba(0,0,0,.34);backdrop-filter:blur(8px);text-align:center;text-wrap:pretty">{{ t.iPhoto }}</div>
+    </div>
+
+    <div style="position:absolute;right:6%;top:5%;width:150px;display:flex;flex-direction:column;align-items:center;gap:9px;cursor:pointer;transition:transform .18s cubic-bezier(.2,.9,.25,1)" style-hover="transform:scale(1.06)" onMouseEnter="{{ hv.w1 }}" onMouseLeave="{{ hvOut }}" onClick="{{ op.w1 }}">
+      <div style="position:relative;width:86px;height:70px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.42))">
+        <div style="position:absolute;left:3px;top:0;width:38px;height:13px;border-radius:7px 10px 0 0;background:linear-gradient(#a8d8ff,#6bb4f6)"></div>
+        <div style="position:absolute;left:0;top:9px;width:86px;height:61px;border-radius:12px;background:linear-gradient(165deg,#b9e0ff,#4d9ff0);box-shadow:inset 0 1px 0 rgba(255,255,255,.75)"></div>
+        <div style="position:absolute;right:7px;bottom:6px;font-size:10px;font-weight:700;color:rgba(10,50,90,.6)">01</div>
+      </div>
+      <div style="font-size:11.5px;padding:2.5px 8px;border-radius:7px;background:rgba(0,0,0,.34);backdrop-filter:blur(8px);text-align:center;text-wrap:pretty">{{ t.iW1 }}</div>
+    </div>
+
+    <div style="position:absolute;right:5%;top:38%;width:150px;display:flex;flex-direction:column;align-items:center;gap:9px;cursor:pointer;transition:transform .18s cubic-bezier(.2,.9,.25,1)" style-hover="transform:scale(1.06)" onMouseEnter="{{ hv.w2 }}" onMouseLeave="{{ hvOut }}" onClick="{{ op.w2 }}">
+      <div style="position:relative;width:86px;height:70px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.42))">
+        <div style="position:absolute;left:3px;top:0;width:38px;height:13px;border-radius:7px 10px 0 0;background:linear-gradient(#a8d8ff,#6bb4f6)"></div>
+        <div style="position:absolute;left:0;top:9px;width:86px;height:61px;border-radius:12px;background:linear-gradient(165deg,#b9e0ff,#4d9ff0);box-shadow:inset 0 1px 0 rgba(255,255,255,.75)"></div>
+        <div style="position:absolute;right:7px;bottom:6px;font-size:10px;font-weight:700;color:rgba(10,50,90,.6)">02</div>
+      </div>
+      <div style="font-size:11.5px;padding:2.5px 8px;border-radius:7px;background:rgba(0,0,0,.34);backdrop-filter:blur(8px);text-align:center;text-wrap:pretty">{{ t.iW2 }}</div>
+    </div>
+
+    <div style="position:absolute;right:14%;top:69%;width:150px;display:flex;flex-direction:column;align-items:center;gap:9px;cursor:pointer;transition:transform .18s cubic-bezier(.2,.9,.25,1)" style-hover="transform:scale(1.06)" onMouseEnter="{{ hv.w3 }}" onMouseLeave="{{ hvOut }}" onClick="{{ op.w3 }}">
+      <div style="position:relative;width:86px;height:70px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.42))">
+        <div style="position:absolute;left:3px;top:0;width:38px;height:13px;border-radius:7px 10px 0 0;background:linear-gradient(#a8d8ff,#6bb4f6)"></div>
+        <div style="position:absolute;left:0;top:9px;width:86px;height:61px;border-radius:12px;background:linear-gradient(165deg,#b9e0ff,#4d9ff0);box-shadow:inset 0 1px 0 rgba(255,255,255,.75)"></div>
+        <div style="position:absolute;right:7px;bottom:6px;font-size:10px;font-weight:700;color:rgba(10,50,90,.6)">03</div>
+      </div>
+      <div style="font-size:11.5px;padding:2.5px 8px;border-radius:7px;background:rgba(0,0,0,.34);backdrop-filter:blur(8px);text-align:center;text-wrap:pretty">{{ t.iW3 }}</div>
+    </div>
+
+    <div style="position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:.5px solid rgba(255,255,255,.22);font-size:11.5px;letter-spacing:.02em;opacity:.85">
+      <span>{{ t.hint }}</span>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+  <div style="position:absolute;inset:34px 0 0 0;z-index:20;padding:26px 20px;display:flex;flex-direction:column;justify-content:space-between">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:26px 12px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:7px" onClick="{{ op.about }}">
+        <div style="width:62px;height:62px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.35);box-shadow:0 8px 20px rgba(0,0,0,.4)">
+          <img src="uploads/assets-1785681148661.jpeg" alt="" style="width:22px;height:22px;object-fit:cover;object-position:52% 26%;transform:scale(2.82);transform-origin:top left;image-rendering:pixelated;display:block">
+        </div>
+        <div style="font-size:10.5px;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.6)">{{ t.iAbout }}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:7px" onClick="{{ op.w1 }}">
+        <div style="position:relative;width:62px;height:52px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))">
+          <div style="position:absolute;left:2px;top:0;width:28px;height:10px;border-radius:6px 8px 0 0;background:linear-gradient(#a8d8ff,#6bb4f6)"></div>
+          <div style="position:absolute;left:0;top:7px;width:62px;height:45px;border-radius:10px;background:linear-gradient(165deg,#b9e0ff,#4d9ff0)"></div>
+        </div>
+        <div style="font-size:10.5px;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.6)">{{ t.iW1 }}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:7px" onClick="{{ op.w2 }}">
+        <div style="position:relative;width:62px;height:52px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))">
+          <div style="position:absolute;left:2px;top:0;width:28px;height:10px;border-radius:6px 8px 0 0;background:linear-gradient(#a8d8ff,#6bb4f6)"></div>
+          <div style="position:absolute;left:0;top:7px;width:62px;height:45px;border-radius:10px;background:linear-gradient(165deg,#b9e0ff,#4d9ff0)"></div>
+        </div>
+        <div style="font-size:10.5px;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.6)">{{ t.iW2 }}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:7px" onClick="{{ op.w3 }}">
+        <div style="position:relative;width:62px;height:52px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))">
+          <div style="position:absolute;left:2px;top:0;width:28px;height:10px;border-radius:6px 8px 0 0;background:linear-gradient(#a8d8ff,#6bb4f6)"></div>
+          <div style="position:absolute;left:0;top:7px;width:62px;height:45px;border-radius:10px;background:linear-gradient(165deg,#b9e0ff,#4d9ff0)"></div>
+        </div>
+        <div style="font-size:10.5px;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.6)">{{ t.iW3 }}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:7px" onClick="{{ op.photo }}">
+        <div style="position:relative;width:62px;height:62px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.1));backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.4)">
+          <div style="width:36px;height:27px;border-radius:8px;background:rgba(22,22,26,.72);display:flex;align-items:center;justify-content:center">
+            <div style="width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#9fd4ff,#1c4d80 70%);box-shadow:0 0 0 2px rgba(255,255,255,.35)"></div>
+          </div>
+        </div>
+        <div style="font-size:10.5px;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.6)">{{ t.iPhoto }}</div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:center;gap:16px;padding:12px 18px;border-radius:26px;background:rgba(255,255,255,.12);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:.5px solid rgba(255,255,255,.22)">
+      <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(160deg,#b9e0ff,#4d9ff0)" onClick="{{ op.w1 }}"></div>
+      <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,.16))" onClick="{{ op.photo }}"></div>
+      <div style="width:52px;height:52px;border-radius:14px;overflow:hidden" onClick="{{ op.about }}"><img src="uploads/assets-1785681148661.jpeg" alt="" style="width:18px;height:18px;object-fit:cover;object-position:52% 26%;transform:scale(2.9);transform-origin:top left;image-rendering:pixelated;display:block"></div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ showPreview }}" hint-placeholder-val="{{ false }}">
+  <div style="position:absolute;left:0;top:0;z-index:50;pointer-events:none;transform:translate3d({{ pvX }},{{ pvY }},0)">
+
+    <sc-if value="{{ styleGlass }}" hint-placeholder-val="{{ true }}">
+      <div style="width:320px;border-radius:24px;overflow:hidden;background:rgba(20,20,23,.62);backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);border:.5px solid rgba(255,255,255,.2);box-shadow:0 30px 70px rgba(0,0,0,.55);animation:cdIn .2s cubic-bezier(.2,.9,.25,1) both">
+        <div style="height:172px;margin:8px;border-radius:17px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.09) 0 9px,rgba(255,255,255,.03) 9px 18px);display:flex;align-items:center;justify-content:center;font:10px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:rgba(255,255,255,.55);text-align:center;padding:0 18px">{{ pv.thumb }}</div>
+        <div style="padding:6px 18px 18px">
+          <div style="font-size:16px;font-weight:640;letter-spacing:-.01em">{{ pv.title }}</div>
+          <div style="margin-top:5px;font-size:13px;color:rgba(255,255,255,.56);line-height:1.35;text-wrap:pretty">{{ pv.sub }}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">
+            <sc-for list="{{ pv.tags }}" as="tg" hint-placeholder-count="3">
+              <span style="font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.12);border:.5px solid rgba(255,255,255,.14);color:rgba(255,255,255,.8)">{{ tg }}</span>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ styleQuick }}" hint-placeholder-val="{{ false }}">
+      <div style="width:392px;border-radius:22px;overflow:hidden;background:rgba(246,246,248,.76);backdrop-filter:blur(44px) saturate(180%);-webkit-backdrop-filter:blur(44px) saturate(180%);border:.5px solid rgba(255,255,255,.6);box-shadow:0 34px 80px rgba(0,0,0,.5);color:#131316;animation:cdIn .2s cubic-bezier(.2,.9,.25,1) both">
+        <div style="display:flex;align-items:center;gap:7px;padding:9px 14px;border-bottom:.5px solid rgba(0,0,0,.1)">
+          <span style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#febc2e"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#28c840"></span>
+          <span style="margin-left:6px;font-size:11.5px;font-weight:600;opacity:.62">{{ pv.file }}</span>
+        </div>
+        <div style="height:158px;background:repeating-linear-gradient(135deg,rgba(0,0,0,.07) 0 9px,rgba(0,0,0,.03) 9px 18px);display:flex;align-items:center;justify-content:center;font:10px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:rgba(0,0,0,.45);text-align:center;padding:0 18px">{{ pv.thumb }}</div>
+        <div style="padding:14px 16px 16px">
+          <div style="font-size:17px;font-weight:660;letter-spacing:-.015em">{{ pv.title }}</div>
+          <div style="margin-top:4px;font-size:12.5px;color:rgba(0,0,0,.55);line-height:1.4;text-wrap:pretty">{{ pv.sub }}</div>
+          <div style="margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:11.5px">
+            <sc-for list="{{ pv.rows }}" as="r" hint-placeholder-count="3">
+              <span style="color:rgba(0,0,0,.45)">{{ r.k }}</span><span style="font-weight:560">{{ r.v }}</span>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ styleStack }}" hint-placeholder-val="{{ false }}">
+      <div style="position:relative;width:330px;height:290px;animation:cdIn .22s cubic-bezier(.2,.9,.25,1) both">
+        <div style="position:absolute;left:24px;top:14px;width:280px;height:158px;border-radius:18px;background:rgba(255,255,255,.1);border:.5px solid rgba(255,255,255,.16);transform:rotate(-6deg)"></div>
+        <div style="position:absolute;left:14px;top:6px;width:290px;height:166px;border-radius:18px;background:rgba(255,255,255,.14);border:.5px solid rgba(255,255,255,.2);transform:rotate(3deg)"></div>
+        <div style="position:absolute;left:0;top:0;width:310px;height:176px;border-radius:20px;overflow:hidden;background:repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 9px,rgba(255,255,255,.04) 9px 18px);border:.5px solid rgba(255,255,255,.28);box-shadow:0 26px 60px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;font:10px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:rgba(255,255,255,.6);text-align:center;padding:0 22px">{{ pv.thumb }}</div>
+        <div style="position:absolute;left:6px;top:192px;width:318px">
+          <div style="font-size:19px;font-weight:680;letter-spacing:-.02em;text-shadow:0 2px 14px rgba(0,0,0,.6)">{{ pv.title }}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px">
+            <sc-for list="{{ pv.tags }}" as="tg" hint-placeholder-count="3">
+              <span style="font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.42);backdrop-filter:blur(10px);border:.5px solid rgba(255,255,255,.16)">{{ tg }}</span>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ winOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:absolute;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.34);backdrop-filter:blur(3px);animation:fdIn .2s ease both" onClick="{{ closeWin }}">
+    <div style="width:min(1060px,92vw);height:min(700px,86dvh);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;background:rgba(18,18,21,.74);backdrop-filter:blur(48px) saturate(180%);-webkit-backdrop-filter:blur(48px) saturate(180%);border:.5px solid rgba(255,255,255,.18);box-shadow:0 50px 120px rgba(0,0,0,.62);animation-name:{{ winAnim }};animation-duration:.44s;animation-timing-function:cubic-bezier(.2,.9,.25,1);animation-fill-mode:both;transform-origin:{{ winOrigin }}" onClick="{{ stop }}">
+      <div style="display:flex;align-items:center;gap:9px;padding:12px 16px;border-bottom:.5px solid rgba(255,255,255,.12);flex:none">
+        <span style="width:12px;height:12px;border-radius:50%;background:#ff5f57;cursor:pointer" onClick="{{ closeWin }}"></span>
+        <span style="width:12px;height:12px;border-radius:50%;background:#febc2e"></span>
+        <span style="width:12px;height:12px;border-radius:50%;background:#28c840"></span>
+        <div style="margin-left:10px;font-size:12.5px;font-weight:600;opacity:.75">{{ win.file }}</div>
+        <div style="margin-left:auto;font-size:11px;opacity:.45">esc</div>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:40px min(64px,6vw) 56px">
+        <div style="max-width:760px;margin:0 auto">
+          <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)">{{ win.kicker }}</div>
+          <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:10px">
+            <h1 style="margin:0;font-size:clamp(30px,4.4vw,46px);font-weight:680;letter-spacing:-.03em;line-height:1.05;text-wrap:pretty">{{ win.title }}</h1>
+            <sc-if value="{{ win.draft }}" hint-placeholder-val="{{ false }}">
+              <span style="font-size:10.5px;letter-spacing:.1em;padding:4px 9px;border-radius:999px;background:rgba(255,120,160,.22);border:.5px solid rgba(255,140,175,.4);color:#ffb7ce">DRAFT</span>
+            </sc-if>
+          </div>
+          <p style="margin:18px 0 0;font-size:17px;line-height:1.55;color:rgba(255,255,255,.72);text-wrap:pretty">{{ win.intro }}</p>
+
+          <div style="display:flex;flex-wrap:wrap;gap:28px;margin:28px 0 34px;padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.06);border:.5px solid rgba(255,255,255,.12)">
+            <sc-for list="{{ win.meta }}" as="m" hint-placeholder-count="4">
+              <div style="display:flex;flex-direction:column;gap:3px">
+                <span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.42)">{{ m.k }}</span>
+                <span style="font-size:13.5px;font-weight:560">{{ m.v }}</span>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="height:300px;border-radius:18px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.09) 0 10px,rgba(255,255,255,.035) 10px 20px);border:.5px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font:11px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:rgba(255,255,255,.5);text-align:center;padding:0 24px">{{ win.hero }}</div>
+
+          <sc-for list="{{ win.sections }}" as="s" hint-placeholder-count="3">
+            <div style="margin-top:38px">
+              <h2 style="margin:0 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);font-weight:600">{{ s.h }}</h2>
+              <p style="margin:0;font-size:16px;line-height:1.6;color:rgba(255,255,255,.86);text-wrap:pretty">{{ s.p }}</p>
+            </div>
+          </sc-for>
+
+          <sc-if value="{{ win.isPhoto }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px">
+              <sc-for list="{{ win.shots }}" as="sh" hint-placeholder-count="6">
+                <div style="aspect-ratio:4/5;border-radius:14px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.1) 0 9px,rgba(255,255,255,.04) 9px 18px);border:.5px solid rgba(255,255,255,.12);display:flex;align-items:flex-end;padding:12px;font:10px ui-monospace,Menlo,monospace;color:rgba(255,255,255,.5)">{{ sh }}</div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ win.link }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:40px;display:flex;gap:12px;flex-wrap:wrap">
+              <a href="{{ win.link }}" target="_blank" rel="noreferrer" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:rgba(255,255,255,.92);color:#131316;font-size:14px;font-weight:600;text-decoration:none" style-hover="background:#fff">{{ t.readCase }}</a>
+              <a href="mailto:georgiahoffmann.web@gmail.com" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:rgba(255,255,255,.1);border:.5px solid rgba(255,255,255,.2);color:#fff;font-size:14px;font-weight:560;text-decoration:none" style-hover="background:rgba(255,255,255,.18)">{{ t.talk }}</a>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;language&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;pt&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en'|'pt'&quot;},&quot;previewStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;glass&quot;,&quot;quicklook&quot;,&quot;stack&quot;],&quot;default&quot;:&quot;glass&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;openTransition&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;genie&quot;,&quot;scale&quot;,&quot;sheet&quot;],&quot;default&quot;:&quot;genie&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+const S = {
+  en: {
+    role: 'Product Designer', based: 'Based in Brazil', view: 'View', window: 'Window', help: 'Help',
+    previewStyleLabel: 'Hover preview', openLabel: 'Open animation',
+    helpText: 'Everything on this desktop is clickable. Hover a folder for a preview, click to open the case. Use View and Window to switch between preview and opening styles.',
+    iAbout: 'About Me.txt', iPhoto: 'Photography Work', iW1: 'Work 01 — Risk Intelligence', iW2: 'Work 02 — Safety App', iW3: 'Work 03 — Analytics',
+    hint: 'Hover a folder to preview · click to open',
+    readCase: 'Read the full case', talk: "Let's talk",
+    pvStyles: ['Glass card', 'Quick Look', 'Spatial stack'],
+    trStyles: ['Genie', 'Scale + blur', 'Sheet'],
+    role_: 'Role', year: 'Year', sector: 'Sector', id: 'ID'
+  },
+  pt: {
+    role: 'Product Designer', based: 'Baseada no Brasil', view: 'Visualizar', window: 'Janela', help: 'Ajuda',
+    previewStyleLabel: 'Preview no hover', openLabel: 'Animação de abertura',
+    helpText: 'Tudo nesta área de trabalho é clicável. Passe o mouse numa pasta para ver o preview e clique para abrir o case. Use Visualizar e Janela para trocar os estilos.',
+    iAbout: 'Sobre mim.txt', iPhoto: 'Fotografia', iW1: 'Work 01 — Risk Intelligence', iW2: 'Work 02 — Safety App', iW3: 'Work 03 — Analytics',
+    hint: 'Passe o mouse numa pasta · clique para abrir',
+    readCase: 'Ler o case completo', talk: 'Vamos conversar',
+    pvStyles: ['Card de vidro', 'Quick Look', 'Pilha espacial'],
+    trStyles: ['Genie', 'Escala + blur', 'Sheet'],
+    role_: 'Papel', year: 'Ano', sector: 'Setor', id: 'ID'
+  }
+};
+
+const DATA = {
+  about: {
+    file: 'About Me.txt', draft: false,
+    kicker: { en: 'PRODUCT DESIGNER · PHOTOGRAPHER · PORTO ALEGRE', pt: 'PRODUCT DESIGNER · FOTÓGRAFA · PORTO ALEGRE' },
+    title: { en: "Hi! I'm Georgia Hoffmann", pt: 'Oi! Eu sou a Georgia Hoffmann' },
+    intro: { en: 'Product Designer and photographer working across enterprise, govtech and fintech. Systemic thinker, venture-minded, curious about almost everything.', pt: 'Product Designer e fotógrafa atuando em enterprise, govtech e fintech. Pensamento sistêmico, cabeça de negócio e curiosidade por quase tudo.' },
+    hero: 'PORTRAIT / STUDIO SHOT — drop image here',
+    sub: { en: 'Product Designer & photographer', pt: 'Product Designer e fotógrafa' },
+    thumb: 'PORTRAIT — drop image here',
+    tags: { en: ['Enterprise', 'Govtech', 'Fintech'], pt: ['Enterprise', 'Govtech', 'Fintech'] },
+    meta: {
+      en: [{ k: 'Age', v: '23' }, { k: 'Location', v: 'Porto Alegre, BR' }, { k: 'Status', v: 'Probably vibe-coding' }, { k: 'Focus', v: 'Complex systems' }],
+      pt: [{ k: 'Idade', v: '23' }, { k: 'Local', v: 'Porto Alegre, BR' }, { k: 'Status', v: 'Provavelmente vibe-codando' }, { k: 'Foco', v: 'Sistemas complexos' }]
+    },
+    sections: {
+      en: [
+        { h: 'What I do', p: 'I design multi-access platforms — the kind where a single screen has to serve an auditor, an analyst and an executive without lying to any of them. Research, systems, interface and the tokens underneath.' },
+        { h: 'How I work', p: 'Start from the operation, not the screen. Map who decides what, where the truth lives, and which spreadsheet everybody secretly trusts. Then design the system that replaces it.' },
+        { h: 'Off the clock', p: 'Experimental photography, entrepreneurship, AI and cats. Usually in that order, occasionally all at once.' }
+      ],
+      pt: [
+        { h: 'O que eu faço', p: 'Desenho plataformas multiacesso — daquelas em que uma tela precisa servir auditor, analista e diretoria sem mentir para ninguém. Pesquisa, sistema, interface e os tokens por baixo.' },
+        { h: 'Como eu trabalho', p: 'Começo pela operação, não pela tela. Mapeio quem decide o quê, onde mora a verdade e qual planilha todo mundo confia em silêncio. Depois desenho o sistema que substitui isso.' },
+        { h: 'Fora do expediente', p: 'Fotografia experimental, empreendedorismo, IA e gatos. Geralmente nessa ordem, às vezes tudo junto.' }
+      ]
+    },
+    link: 'https://www.linkedin.com/in/georgialirahoffmann/'
+  },
+  w1: {
+    file: 'Work 01 — Risk Intelligence at Scale', draft: false,
+    kicker: { en: 'AI-ASSISTED COMPLIANCE · ENTERPRISE · MULTI-ACCESS', pt: 'COMPLIANCE COM IA · ENTERPRISE · MULTIACESSO' },
+    title: { en: 'Risk Intelligence at Scale', pt: 'Risk Intelligence at Scale' },
+    sub: { en: 'AI-assisted compliance for a Japanese automotive giant', pt: 'Compliance assistido por IA para uma gigante automotiva japonesa' },
+    intro: {
+      en: 'A single ecosystem for seven access levels and audits once sustained by decentralized spreadsheets.',
+      pt: 'Um ecossistema único para sete níveis de acesso e auditorias antes sustentadas por planilhas descentralizadas.'
+    },
+    thumb: 'CASE COVER 01 — dashboard shot',
+    hero: 'CASE HERO 01 — multi-access dashboard',
+    tags: { en: ['Enterprise', 'Multi-access', '2025'], pt: ['Enterprise', 'Multiacesso', '2025'] },
+    meta: {
+      en: [{ k: 'Role', v: 'Product Designer' }, { k: 'Year', v: '2025' }, { k: 'Sector', v: 'Automotive' }, { k: 'ID', v: '01' }],
+      pt: [{ k: 'Papel', v: 'Product Designer' }, { k: 'Ano', v: '2025' }, { k: 'Setor', v: 'Automotivo' }, { k: 'ID', v: '01' }]
+    },
+    sections: {
+      en: [
+        { h: 'Context', p: 'Seven access levels, a supplier network across three continents, and an audit trail that lived in spreadsheets nobody owned. Risk was known — it just was not shared.' },
+        { h: 'Approach', p: 'Mapped the audit lifecycle end to end and rebuilt it as one ecosystem: a shared risk vocabulary, role-aware surfaces that show only what a level can act on, and AI-assisted evidence review that pre-sorts documents instead of pretending to decide.' },
+        { h: 'Outcome', p: 'Audits that used to be reconciled by hand now run in a single traceable flow, with each access level seeing its own accountable slice of the same truth.' }
+      ],
+      pt: [
+        { h: 'Contexto', p: 'Sete níveis de acesso, uma rede de fornecedores em três continentes e uma trilha de auditoria que vivia em planilhas sem dono. O risco era conhecido — só não era compartilhado.' },
+        { h: 'Abordagem', p: 'Mapeei o ciclo de auditoria ponta a ponta e reconstruí como um ecossistema único: vocabulário de risco compartilhado, superfícies conscientes de papel que mostram só o que cada nível pode acionar e revisão de evidências assistida por IA que pré-organiza documentos em vez de fingir decidir.' },
+        { h: 'Resultado', p: 'Auditorias antes reconciliadas na mão agora rodam num fluxo único e rastreável, com cada nível de acesso vendo a sua fatia responsável da mesma verdade.' }
+      ]
+    },
+    link: 'https://medium.com/@georgialira333/risk-intelligence-at-scale-ai-assisted-compliance-for-an-asian-mobility-giant-2eabf27216f8'
+  },
+  w2: {
+    file: "Work 02 — Women's Safety App", draft: true,
+    kicker: { en: 'GOVTECH · UX STRATEGY · ACCESSIBILITY · MOBILE', pt: 'GOVTECH · ESTRATÉGIA DE UX · ACESSIBILIDADE · MOBILE' },
+    title: { en: "Women's Safety App", pt: "Women's Safety App" },
+    sub: { en: 'Faster help inside a govtech crisis platform', pt: 'Acionamento de ajuda mais rápido numa plataforma govtech' },
+    intro: {
+      en: 'How the redesign made triggering help faster and more accessible inside a govtech crisis-management platform.',
+      pt: 'Como o redesign tornou o acionamento de ajuda mais rápido e acessível dentro de uma plataforma govtech de gestão de crise.'
+    },
+    thumb: 'CASE COVER 02 — mobile flow',
+    hero: 'CASE HERO 02 — emergency trigger flow',
+    tags: { en: ['Govtech', 'Mobile', '2025'], pt: ['Govtech', 'Mobile', '2025'] },
+    meta: {
+      en: [{ k: 'Role', v: 'Product Designer' }, { k: 'Year', v: '2025' }, { k: 'Sector', v: 'Smart cities' }, { k: 'ID', v: '02' }],
+      pt: [{ k: 'Papel', v: 'Product Designer' }, { k: 'Ano', v: '2025' }, { k: 'Setor', v: 'Cidades inteligentes' }, { k: 'ID', v: '02' }]
+    },
+    sections: {
+      en: [
+        { h: 'Context', p: 'An emergency feature buried three taps deep in a platform built for operators, not for the person in danger.' },
+        { h: 'Approach', p: 'Reframed the trigger as the primary surface: one persistent action, silent mode by default, and states legible under stress, low light and shaking hands.' },
+        { h: 'Status', p: 'Case study in progress — full write-up coming soon.' }
+      ],
+      pt: [
+        { h: 'Contexto', p: 'Um recurso de emergência enterrado a três toques, dentro de uma plataforma pensada para operadores e não para quem está em perigo.' },
+        { h: 'Abordagem', p: 'Recoloquei o acionamento como superfície principal: uma ação persistente, modo silencioso por padrão e estados legíveis sob estresse, pouca luz e mão trêmula.' },
+        { h: 'Status', p: 'Case em construção — versão completa em breve.' }
+      ]
+    },
+    link: 'https://medium.com/@georgialira333/womens-safety-app-a-complete-case-study-91e9530ec570'
+  },
+  w3: {
+    file: 'Work 03 — Analytics Platform Redesign', draft: true,
+    kicker: { en: 'FINTECH · DATA VIZ · MULTI-ACCESS', pt: 'FINTECH · DATA VIZ · MULTIACESSO' },
+    title: { en: 'Analytics Platform Redesign', pt: 'Analytics Platform Redesign' },
+    sub: { en: 'High-density data for multi-level access', pt: 'Dados de alta densidade para múltiplos níveis de acesso' },
+    intro: {
+      en: 'How the redesign organized high-density data for multiple access levels inside a fintech platform.',
+      pt: 'Como o redesign organizou dados de alta densidade para múltiplos níveis de acesso numa plataforma fintech.'
+    },
+    thumb: 'CASE COVER 03 — dashboard grid',
+    hero: 'CASE HERO 03 — dense analytics dashboard',
+    tags: { en: ['Fintech', 'Data viz', '2024'], pt: ['Fintech', 'Data viz', '2024'] },
+    meta: {
+      en: [{ k: 'Role', v: 'Product Designer' }, { k: 'Year', v: '2024' }, { k: 'Sector', v: 'Fintech' }, { k: 'ID', v: '03' }],
+      pt: [{ k: 'Papel', v: 'Product Designer' }, { k: 'Ano', v: '2024' }, { k: 'Setor', v: 'Fintech' }, { k: 'ID', v: '03' }]
+    },
+    sections: {
+      en: [
+        { h: 'Context', p: 'One dashboard trying to answer every question for every role, at the cost of answering none of them well.' },
+        { h: 'Approach', p: 'Built a density scale and a role-aware hierarchy: the same dataset, three reading depths, one consistent chart grammar.' },
+        { h: 'Status', p: 'Case study in progress — full write-up coming soon.' }
+      ],
+      pt: [
+        { h: 'Contexto', p: 'Um dashboard tentando responder toda pergunta para todo perfil — e por isso não respondia bem a nenhuma.' },
+        { h: 'Abordagem', p: 'Criei uma escala de densidade e uma hierarquia consciente de papel: o mesmo dataset, três profundidades de leitura, uma gramática de gráficos consistente.' },
+        { h: 'Status', p: 'Case em construção — versão completa em breve.' }
+      ]
+    },
+    link: 'https://medium.com/@georgialira333/analytics-platform-redesign-optimizing-high-density-data-for-multi-level-access-a-complete-case-71078031332a'
+  },
+  photo: {
+    file: 'Photography Work', draft: false, isPhoto: true,
+    kicker: { en: 'EXPERIMENTAL PHOTOGRAPHY · 35MM & DIGITAL', pt: 'FOTOGRAFIA EXPERIMENTAL · 35MM E DIGITAL' },
+    title: { en: 'Photography Work', pt: 'Fotografia' },
+    sub: { en: 'Experimental photography, 35mm and digital', pt: 'Fotografia experimental, 35mm e digital' },
+    intro: { en: 'The other half of the practice: light, grain and accidents kept on purpose.', pt: 'A outra metade da prática: luz, grão e acidentes mantidos de propósito.' },
+    thumb: 'PHOTO SET — drop cover here',
+    hero: 'FEATURED SERIES — drop image here',
+    tags: { en: ['35mm', 'Digital', 'Series'], pt: ['35mm', 'Digital', 'Séries'] },
+    meta: {
+      en: [{ k: 'Practice', v: 'Photography' }, { k: 'Format', v: '35mm · Digital' }, { k: 'Since', v: '2019' }],
+      pt: [{ k: 'Prática', v: 'Fotografia' }, { k: 'Formato', v: '35mm · Digital' }, { k: 'Desde', v: '2019' }]
+    },
+    sections: { en: [], pt: [] },
+    shots: ['SERIES 01', 'SERIES 02', 'SERIES 03', 'SERIES 04', 'SERIES 05', 'SERIES 06'],
+    link: 'https://www.instagram.com/'
+  }
+};
+
+class Component extends DCLogic {
+  state = { lang: null, pvStyle: null, tr: null, hover: null, pos: { x: 0, y: 0 }, menu: null, win: null, origin: '50% 50%', now: new Date(), w: 1440 };
+
+  componentDidMount() {
+    this._t = setInterval(() => this.setState({ now: new Date() }), 20000);
+    this._r = () => this.setState({ w: window.innerWidth });
+    this._k = (e) => { if (e.key === 'Escape') this.setState({ win: null, menu: null }); };
+    window.addEventListener('resize', this._r);
+    window.addEventListener('keydown', this._k);
+    this.setState({ w: window.innerWidth });
+  }
+  componentWillUnmount() { clearInterval(this._t); window.removeEventListener('resize', this._r); window.removeEventListener('keydown', this._k); }
+
+  get lang() { return this.state.lang || this.props.language || 'en'; }
+  get pvStyle() { return this.state.pvStyle || this.props.previewStyle || 'glass'; }
+  get tr() { return this.state.tr || this.props.openTransition || 'genie'; }
+
+  enter(id) {
+    return (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      const cw = this.pvStyle === 'quicklook' ? 392 : this.pvStyle === 'stack' ? 330 : 320;
+      const ch = this.pvStyle === 'quicklook' ? 400 : this.pvStyle === 'stack' ? 290 : 340;
+      let x = r.left + r.width / 2 - cw / 2;
+      let y = r.bottom + 14;
+      x = Math.max(16, Math.min(x, window.innerWidth - cw - 16));
+      if (y + ch > window.innerHeight - 16) y = Math.max(46, r.top - ch - 14);
+      this.setState({ hover: id, pos: { x, y }, origin: `${r.left + r.width / 2}px ${r.top + r.height / 2}px` });
+    };
+  }
+  open(id) {
+    return (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      const ox = ((r.left + r.width / 2) / window.innerWidth) * 100;
+      const oy = ((r.top + r.height / 2) / window.innerHeight) * 100;
+      this.setState({ win: id, hover: null, menu: null, origin: `${ox}% ${oy}%` });
+    };
+  }
+
+  renderVals() {
+    const L = this.lang, t = S[L], ps = this.pvStyle, tr = this.tr;
+    const h = this.state.hover, d = h ? DATA[h] : null;
+    const w = this.state.win ? DATA[this.state.win] : null;
+    const ids = ['about', 'w1', 'w2', 'w3', 'photo'];
+    const hv = {}, op = {};
+    ids.forEach((id) => { hv[id] = this.enter(id); op[id] = this.open(id); });
+    const pvKeys = ['glass', 'quicklook', 'stack'], trKeys = ['genie', 'scale', 'sheet'];
+
+    return {
+      t, hv, op, isPT: L === 'pt', isEN: L === 'en',
+      setPT: () => this.setState({ lang: 'pt' }), setEN: () => this.setState({ lang: 'en' }),
+      hvOut: () => this.setState({ hover: null }),
+      stop: (e) => e.stopPropagation(),
+      closeWin: () => this.setState({ win: null }),
+      closeMenus: () => this.setState({ menu: null }),
+      menu: {
+        view: (e) => { e.stopPropagation(); this.setState({ menu: this.state.menu === 'view' ? null : 'view' }); },
+        window: (e) => { e.stopPropagation(); this.setState({ menu: this.state.menu === 'window' ? null : 'window' }); },
+        help: (e) => { e.stopPropagation(); this.setState({ menu: this.state.menu === 'help' ? null : 'help' }); }
+      },
+      menuView: this.state.menu === 'view', menuWindow: this.state.menu === 'window', menuHelp: this.state.menu === 'help',
+      pvOptions: pvKeys.map((k, i) => ({ label: t.pvStyles[i], check: ps === k ? '✓' : '', pick: () => this.setState({ pvStyle: k, menu: null }) })),
+      trOptions: trKeys.map((k, i) => ({ label: t.trStyles[i], check: tr === k ? '✓' : '', pick: () => this.setState({ tr: k, menu: null }) })),
+      isDesktop: this.state.w >= 760, isMobile: this.state.w < 760,
+      clock: this.state.now.toLocaleDateString(L === 'pt' ? 'pt-BR' : 'en-US', { weekday: 'short', day: 'numeric', month: 'short' }) + '  ' + this.state.now.toLocaleTimeString(L === 'pt' ? 'pt-BR' : 'en-US', { hour: '2-digit', minute: '2-digit' }),
+      showPreview: !!d && this.state.w >= 760,
+      styleGlass: ps === 'glass', styleQuick: ps === 'quicklook', styleStack: ps === 'stack',
+      pvX: this.state.pos.x + 'px', pvY: this.state.pos.y + 'px',
+      pv: d ? { title: d.title[L], sub: d.sub[L], tags: d.tags[L], thumb: d.thumb, file: d.file, rows: d.meta[L].map((m) => ({ k: m.k, v: m.v })) } : { title: '', sub: '', tags: [], thumb: '', file: '', rows: [] },
+      winOpen: !!w,
+      winAnim: tr === 'genie' ? 'gnIn' : tr === 'scale' ? 'scIn' : 'shIn',
+      winOrigin: tr === 'sheet' ? '50% 100%' : this.state.origin,
+      win: w ? { file: w.file, kicker: w.kicker[L], title: w.title[L], intro: w.intro[L], hero: w.hero, meta: w.meta[L], sections: w.sections[L], draft: !!w.draft, isPhoto: !!w.isPhoto, shots: w.shots || [], link: w.link } : { file: '', kicker: '', title: '', intro: '', hero: '', meta: [], sections: [], draft: false, isPhoto: false, shots: [], link: '' }
+    };
+  }
+}
+
+</script>
+</body>
+</html>

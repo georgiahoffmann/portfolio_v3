@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #FFFFF8; }
+  * { box-sizing: border-box; }
+  a { color: #111111; text-decoration: none; }
+  a:hover { color: #6C7411; }
+  ::selection { background: #DAFA20; color: #111111; }
+  @media (hover:hover){ html, body, body * { cursor: none !important; } }
+  @keyframes fdUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes grainDrift { 0%{background-position:0 0} 25%{background-position:-14px 9px} 50%{background-position:8px -12px} 75%{background-position:-6px -4px} 100%{background-position:0 0} }
+</style>
+</helmet>
+
+<div ref="{{ cursorRef }}" data-no-dx="1" style="position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#FFFFFF;mix-blend-mode:difference;z-index:999;pointer-events:none;transform:translate3d(-200px,-200px,0);transition:background-color .14s ease;visibility:hidden"></div>
+<div ref="{{ cursorLabelRef }}" data-no-dx="1" style="position:fixed;left:0;top:0;z-index:998;pointer-events:none;display:none;padding:7px 13px 6px;border-radius:999px;background:rgba(253,252,248,.62);border:1px solid rgba(17,17,17,.18);backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);box-shadow:0 1px 12px rgba(17,17,17,.12);font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#1A1B14;white-space:nowrap;transform:translate3d(-400px,-400px,0)"></div>
+
+<div ref="{{ rootRef }}" style="background:#FFFFF8;color:#111111;font-family:'IBM Plex Mono',ui-monospace,monospace;min-height:100dvh;overflow-x:hidden">
+
+  <nav data-no-dx="1" style="position:fixed;top:0;left:0;right:0;z-index:60;padding:22px 28px;background:rgba(255,255,248,.82);backdrop-filter:blur(8px);border-bottom:1px solid rgba(17,17,17,.1)">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;min-height:43px;align-items:center;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">
+      <a href="{{ backHref }}" data-cursor="BACK TO HOME" style="justify-self:start;white-space:nowrap">← Georgia Hoffmann</a>
+      <span style="justify-self:center;text-align:center;opacity:.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Honda · Compliance Platform</span>
+      <span style="justify-self:end;display:flex;gap:14px;align-items:center;white-space:nowrap">
+        <span style="display:flex;gap:6px">
+          <span data-cursor="READ IN ENGLISH" style="cursor:pointer" onClick="{{ setEN }}"><sc-if value="{{ isEN }}" hint-placeholder-val="{{ true }}"><b style="font-weight:600">EN</b></sc-if><sc-if value="{{ isPT }}" hint-placeholder-val="{{ false }}"><span style="opacity:.4">EN</span></sc-if></span>
+          <span style="opacity:.3">/</span>
+          <span data-cursor="LER EM PORTUGUÊS" style="cursor:pointer" onClick="{{ setPT }}"><sc-if value="{{ isPT }}" hint-placeholder-val="{{ false }}"><b style="font-weight:600">PT</b></sc-if><sc-if value="{{ isEN }}" hint-placeholder-val="{{ true }}"><span style="opacity:.4">PT</span></sc-if></span>
+        </span>
+        <span style="opacity:.3">·</span>
+        <span style="opacity:.55">2026</span>
+      </span>
+    </div>
+  </nav>
+
+  <section data-grain-host="1" style="position:relative;width:100%;background:#F3F0E9;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(140px,20vh,200px) 28px clamp(52px,8vh,88px)">
+    <div style="width:100%;max-width:1262px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(28px,4vh,44px)">
+      <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase">
+        <span style="color:#6C7411">[CASE 01]</span>
+        <span style="opacity:.5">{{ kicker }}</span>
+      </div>
+      <h1 style="margin:0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:400;font-size:clamp(38px,7.2vw,108px);line-height:.96;letter-spacing:-.045em;max-width:1180px;text-wrap:pretty">{{ title }}</h1>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;padding:20px 0;border-top:1px solid rgba(17,17,17,.22);border-bottom:1px solid rgba(17,17,17,.22)">
+        <sc-for list="{{ meta }}" as="m" hint-placeholder-count="4">
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <span style="font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6C7411">{{ m.k }}</span>
+            <span style="font-family:'IBM Plex Sans',ui-sans-serif,sans-serif;font-size:14px;font-weight:400">{{ m.v }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.5">
+        <span>{{ t.scroll }}</span>
+        <span>{{ readLabel }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section data-grain-host="1" style="position:relative;width:100%;background:#DAFA20;padding:clamp(90px,14vh,160px) 28px">
+    <div style="max-width:1262px;margin:0 auto;display:flex;flex-direction:column;gap:38px">
+      <span style="font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#4F5049">{{ t.lead }}</span>
+      <p style="margin:0;font-family:'IBM Plex Sans',ui-sans-serif,sans-serif;font-size:clamp(24px,3.4vw,48px);font-weight:400;line-height:1.24;color:#1A1B14;text-wrap:pretty">{{ intro }}</p>
+    </div>
+  </section>
+
+  <div data-grain-host="1" style="position:relative;max-width:1262px;margin:0 auto;padding:clamp(70px,10vh,120px) 28px 0">
+    <sc-for list="{{ sections }}" as="s" hint-placeholder-count="6">
+
+      <sc-if value="{{ s.isStatement }}" hint-placeholder-val="{{ false }}">
+        <section style="padding:clamp(40px,6vh,70px) 0 clamp(70px,10vh,116px);border-top:1px solid rgba(17,17,17,.5)">
+          <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(26px,4vh,44px);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase">
+            <span style="color:#6C7411;font-variant-numeric:tabular-nums">{{ s.n }}</span>
+            <span>{{ s.h }}</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:24px;max-width:1000px">
+            <sc-for list="{{ s.ps }}" as="p" hint-placeholder-count="1">
+              <sc-if value="{{ p.isKept }}" hint-placeholder-val="{{ true }}">
+                <p style="margin:0;font-family:'IBM Plex Sans',ui-sans-serif,sans-serif;font-size:clamp(20px,2.5vw,34px);font-weight:300;line-height:1.32;letter-spacing:-.015em;text-wrap:pretty">{{ p.t }}</p>
+              </sc-if>
+            </sc-for>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ s.isBody }}" hint-placeholder-val="{{ true }}">
+        <section style="padding-bottom:clamp(70px,10vh,116px)">
+          <div style="display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:start">
+            <div style="position:sticky;top:88px;display:flex;flex-direction:column;gap:9px;padding-bottom:14px">
+              <span style="font-size:10.5px;font-weight:600;letter-spacing:.16em;color:#6C7411;font-variant-numeric:tabular-nums">{{ s.n }}</span>
+              <h2 style="margin:0;font-size:11px;font-weight:600;letter-spacing:.16em;line-height:1.5;text-transform:uppercase;text-wrap:pretty">{{ s.h }}</h2>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:clamp(22px,3vw,44px);align-items:flex-start;min-width:0">
+              <div style="flex:1 1 240px;min-width:min(100%,220px);display:flex;flex-direction:column;gap:22px">
+              <sc-for list="{{ s.ps }}" as="p" hint-placeholder-count="2">
+                <sc-if value="{{ p.isKept }}" hint-placeholder-val="{{ true }}">
+                  <p style="margin:0;font-family:'IBM Plex Sans',ui-sans-serif,sans-serif;font-size:clamp(16px,1.25vw,18px);font-weight:300;line-height:1.62;letter-spacing:-.003em;max-width:68ch;text-wrap:pretty">{{ p.t }}</p>
+                </sc-if>
+              </sc-for>
+              <sc-if value="{{ s.hasBullets }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;border-top:1px solid rgba(17,17,17,.2);margin-top:6px">
+                  <sc-for list="{{ s.bullets }}" as="b" hint-placeholder-count="3">
+                    <sc-if value="{{ b.isKept }}" hint-placeholder-val="{{ true }}">
+                      <div style="display:grid;grid-template-columns:minmax(96px,140px) minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid rgba(17,17,17,.12)">
+                        <span style="font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6C7411">{{ b.k }}</span>
+                        <span style="font-family:'IBM Plex Sans',ui-sans-serif,sans-serif;font-size:15px;font-weight:300;line-height:1.58;text-wrap:pretty">{{ b.t }}</span>
+                      </div>
+                    </sc-if>
+                  </sc-for>
+                </div>
+              </sc-if>
+              </div>
+              <sc-if value="{{ s.hasSide }}" hint-placeholder-val="{{ false }}">
+                <div style="flex:0 1 38%;min-width:min(100%,190px);display:flex;flex-direction:column;gap:20px">
+                  <sc-for list="{{ s.side }}" as="f" hint-placeholder-count="0">
+                    <figure style="margin:0;display:flex;flex-direction:column;gap:10px">
+                      <img ref="{{ f.setSrc }}" alt="{{ f.cap }}" style="width:100%;height:auto;display:block;background:#FFFFFF">
+                      <figcaption style="font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.45;text-wrap:pretty">{{ f.cap }}</figcaption>
+                    </figure>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+
+          <sc-if value="{{ s.hasRowsSm }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:clamp(26px,4vh,46px);margin-top:clamp(34px,5vh,60px)">
+              <sc-for list="{{ s.rows }}" as="r" hint-placeholder-count="0">
+                <div style="display:flex;gap:clamp(14px,2vw,24px);align-items:flex-start;overflow-x:auto;overflow-y:hidden;padding-bottom:12px">
+                  <sc-for list="{{ r.figs }}" as="f" hint-placeholder-count="0">
+                    <figure style="margin:0;flex:none;display:flex;flex-direction:column;gap:10px">
+                      <img ref="{{ f.setSrc }}" alt="{{ f.cap }}" style="height:clamp(115px,18vh,210px);width:auto;display:block;background:#FFFFFF">
+                      <figcaption style="max-width:460px;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.45;text-wrap:pretty">{{ f.cap }}</figcaption>
+                    </figure>
+                  </sc-for>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ s.hasRows }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:clamp(26px,4vh,46px);margin-top:clamp(34px,5vh,60px)">
+              <sc-for list="{{ s.rows }}" as="r" hint-placeholder-count="0">
+                <div style="display:flex;gap:clamp(14px,2vw,24px);align-items:flex-start;overflow-x:auto;overflow-y:hidden;padding-bottom:12px">
+                  <sc-for list="{{ r.figs }}" as="f" hint-placeholder-count="0">
+                    <figure style="margin:0;flex:none;display:flex;flex-direction:column;gap:10px">
+                      <img ref="{{ f.setSrc }}" alt="{{ f.cap }}" style="height:clamp(230px,36vh,420px);width:auto;display:block;background:#FFFFFF">
+                      <figcaption style="max-width:460px;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.45;text-wrap:pretty">{{ f.cap }}</figcaption>
+                    </figure>
+                  </sc-for>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ s.hasBleed }}" hint-placeholder-val="{{ false }}">
+            <div style="width:100vw;margin-left:calc(50% - 50vw);margin-top:clamp(40px,6vh,72px);display:flex;flex-direction:column;gap:12px">
+              <img ref="{{ s.bleed.setSrc }}" alt="{{ s.bleed.cap }}" style="width:100%;height:auto;display:block;background:#FFFFFF">
+              <figcaption style="padding:0 28px;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.45">{{ s.bleed.cap }}</figcaption>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ s.hasPair }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: clamp(18px,2.5vw,32px); margin-top: clamp(34px,5vh,60px); flex-direction: column">
+              <sc-for list="{{ s.pair }}" as="f" hint-placeholder-count="0">
+                <figure style="margin:0;display:flex;flex-direction:column;gap:11px">
+                  <img ref="{{ f.setSrc }}" alt="{{ f.cap }}" style="width:100%;height:auto;display:block;background:#FFFFFF">
+                  <figcaption style="font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.45;text-wrap:pretty">{{ f.cap }}</figcaption>
+                </figure>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ s.hasInline }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:22px;margin-top:clamp(34px,5vh,60px);max-width:62%;margin-left:auto">
+              <sc-for list="{{ s.inline }}" as="f" hint-placeholder-count="0">
+                <figure style="margin:0;display:flex;flex-direction:column;gap:11px">
+                  <img ref="{{ f.setSrc }}" alt="{{ f.cap }}" style="width:100%;height:auto;display:block;background:#FFFFFF">
+                  <figcaption style="font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.45;text-wrap:pretty">{{ f.cap }}</figcaption>
+                </figure>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+      </sc-if>
+
+    </sc-for>
+  </div>
+
+  <footer style="padding:clamp(60px,9vh,100px) 28px 40px">
+    <div style="max-width:1262px;margin:0 auto;display:flex;flex-direction:column;gap:60px">
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <span style="font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6C7411">{{ cardsLabel }}</span>
+        <div style="display:flex;gap:clamp(14px,2vw,26px);flex-wrap:wrap;align-items:stretch">
+          <sc-for list="{{ cards }}" as="c" hint-placeholder-count="3">
+            <a href="{{ c.href }}" ref="{{ c.tiltRef }}" onMouseEnter="{{ c.enter }}" onMouseLeave="{{ c.leave }}" data-cursor="OPEN CASE" style="flex:1 1 240px;min-width:min(100%,240px);aspect-ratio:1/1;display:block;perspective:900px;color:#111111">
+              <div style="position:relative;width:100%;height:100%;overflow:hidden;background:#EFEDE4;border:1px solid rgba(17,17,17,.16);transition:transform .3s cubic-bezier(.2,.8,.25,1);transform-style:preserve-3d;will-change:transform">
+                <img ref="{{ c.setSrc }}" alt="{{ c.title }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+                <div style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:6px;padding:14px 16px;background:rgba(255,255,248,.9);border-top:1px solid rgba(17,17,17,.12)">
+                  <span style="font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6C7411">{{ c.num }} · {{ c.tag }}</span>
+                  <span style="font-family:'IBM Plex Sans',ui-sans-serif,sans-serif;font-size:15px;font-weight:400;line-height:1.3;text-wrap:pretty">{{ c.title }}</span>
+                </div>
+              </div>
+            </a>
+          </sc-for>
+        </div>
+        <a href="{{ backHref }}" data-cursor="BACK TO HOME" style="align-self:flex-start;padding:14px 24px;border:1px solid rgba(17,17,17,.3);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:background-color .2s ease,color .2s ease" style-hover="background-color:#111111;color:#FFFFF8">{{ t.back }}</a>
+      </div>
+      <div style="padding-top:20px;border-top:1px solid rgba(17,17,17,.22);display:flex;justify-content:space-between;gap:24px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.5">
+        <span>Prototype · Case 01</span>
+        <span>Porto Alegre / BR</span>
+      </div>
+    </div>
+  </footer>
+
+  <sc-if value="{{ showTop }}" hint-placeholder-val="{{ false }}">
+    <span data-no-dx="1" data-no-reveal="1" data-cursor="BACK TO TOP" onClick="{{ toTop }}" style="position:fixed;right:159px;bottom:28px;z-index:120;width:41px;height:41px;display:flex;align-items:center;justify-content:center;border:1px solid #111111;background:#FFFFF8;color:#111111;cursor:pointer;transition:background-color .2s ease,color .2s ease;animation:fdUp .3s ease both" style-hover="background-color:#111111;color:#FFFFF8"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" style="display:block"><path d="M8 13.4V2.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M3.4 7.2 8 2.6l4.6 4.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+  </sc-if>
+
+  <a href="mailto:georgiahoffmann.web@gmail.com" data-no-dx="1" data-cursor="SEND EMAIL" style="position:fixed;right:28px;bottom:28px;z-index:120;padding:13px 20px;border:1px solid #111111;background:#DAFA20;color:#111111;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background-color .2s ease,color .2s ease;animation:fdUp .3s ease both" style-hover="background-color:#A8CE00;color:#111111">{{ t.talk }}</a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;tiltAmplitude&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:12,&quot;min&quot;:0,&quot;max&quot;:20,&quot;step&quot;:1,&quot;unit&quot;:&quot;deg&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Case cards&quot;},&quot;cardHoverScale&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1.06,&quot;min&quot;:1,&quot;max&quot;:1.25,&quot;step&quot;:0.01,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Case cards&quot;}}">
+const DX_POOL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&/\\<>*+=-_';
+const dxr = () => DX_POOL[(Math.random() * DX_POOL.length) | 0];
+const dxScramble = s => { let o = ''; for (const c of s) o += /\s/.test(c) ? c : dxr(); return o; };
+
+function dxCollect(scope) {
+  const groups = new Map();
+  const w = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) {
+    const n = w.currentNode;
+    if (n.__dx || !n.nodeValue || !n.nodeValue.trim() || n.nodeValue.length > 700) continue;
+    const p = n.parentElement;
+    if (!p || p.closest('[data-no-dx]')) continue;
+    if (p.closest('[data-dx-done="1"]')) continue;
+    n.__dx = { full: n.nodeValue };
+    n.nodeValue = dxScramble(n.nodeValue);
+    if (!groups.has(p)) groups.set(p, []);
+    groups.get(p).push(n);
+  }
+  const els = [];
+  groups.forEach((nodes, el) => { el._dxNodes = (el._dxNodes || []).concat(nodes); el.dataset.dxKind = 't'; els.push(el); });
+  scope.querySelectorAll('img').forEach(el => {
+    if (el.dataset.dxKind || el.closest('[data-no-dx]')) return;
+    el.dataset.dxKind = 's';
+    el.style.opacity = '0';
+    els.push(el);
+  });
+  return els;
+}
+
+function dxFinish(el) {
+  if (el.dataset.dxDone === '1') return;
+  if (el.dataset.dxKind === 's') {
+    el.style.opacity = '1';
+    const host = el.parentElement;
+    if (host) host.querySelectorAll(':scope > [data-dx-ov]').forEach(o => o.remove());
+  } else {
+    (el._dxAll || []).forEach(n => { if (n.__dx && n.isConnected) n.nodeValue = n.__dx.full; });
+  }
+  el._dxNodes = null;
+  el.dataset.dxDone = '1';
+}
+
+function dxRevealText(el) {
+  const nodes = (el._dxNodes || []).filter(n => n.__dx && n.isConnected);
+  el._dxAll = nodes;
+  el._dxStart = Date.now();
+  el._dxNodes = null;
+  if (!nodes.length) { el.dataset.dxDone = '1'; return; }
+  const len = Math.max(...nodes.map(n => n.__dx.full.length));
+  const per = Math.max(1, Math.ceil(len / 16));
+  let done = 0;
+  const t = setInterval(() => {
+    done += per;
+    nodes.forEach(n => {
+      const full = n.__dx.full;
+      let o = '';
+      for (let i = 0; i < full.length; i++) o += (i < done || /\s/.test(full[i])) ? full[i] : dxr();
+      n.nodeValue = o;
+    });
+    if (done >= len) { clearInterval(t); nodes.forEach(n => { n.nodeValue = n.__dx.full; }); el.dataset.dxDone = '1'; }
+  }, 34);
+}
+
+function dxBg(el) {
+  let n = el;
+  while (n && n !== document.documentElement) {
+    const c = getComputedStyle(n).backgroundColor;
+    if (c && c !== 'transparent' && !/rgba\(0, 0, 0, 0\)/.test(c)) return c;
+    n = n.parentElement;
+  }
+  return '#FFFFF8';
+}
+
+function dxRevealShape(el, bg) {
+  el._dxStart = Date.now();
+  const host = el.parentElement || el;
+  const r = el.getBoundingClientRect();
+  el.style.transition = 'opacity .35s ease';
+  el.style.opacity = '1';
+  if (!r.width || !r.height || r.width * r.height > 900000) { el.dataset.dxDone = '1'; return; }
+  if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+  const cols = Math.max(2, Math.min(10, Math.round(r.width / 70)));
+  const rows = Math.max(2, Math.min(10, Math.round(r.height / 70)));
+  const ov = document.createElement('div');
+  ov.setAttribute('data-no-dx', '1');
+  ov.setAttribute('data-dx-ov', '1');
+  ov.style.cssText = 'position:absolute;left:0;top:0;width:' + r.width + 'px;height:' + r.height + 'px;z-index:6;pointer-events:none;display:grid;grid-template-columns:repeat(' + cols + ',1fr);grid-template-rows:repeat(' + rows + ',1fr)';
+  const cells = [];
+  for (let i = 0; i < cols * rows; i++) {
+    const c = document.createElement('span');
+    c.style.cssText = 'background:' + bg + ';transition:opacity .18s linear';
+    ov.appendChild(c);
+    cells.push(c);
+  }
+  host.appendChild(ov);
+  const order = cells.map((c, i) => i);
+  for (let i = order.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; const tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
+  const step = 560 / order.length;
+  order.forEach((idx, k) => setTimeout(() => { cells[idx].style.opacity = '0'; }, k * step));
+  setTimeout(() => { ov.remove(); el.dataset.dxDone = '1'; }, 900);
+}
+
+function grainURL() {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0"/><feComponentTransfer><feFuncA type="linear" slope="1.6" intercept="-0.25"/></feComponentTransfer></filter><rect width="200" height="200" filter="url(#n)"/></svg>';
+  return 'url("data:image/svg+xml;utf8,' + encodeURIComponent(svg) + '")';
+}
+
+function startCycle(img, seq) {
+  if (!img || !seq || seq.length < 2) return;
+  clearInterval(img._cyT);
+  img.style.transition = 'opacity .26s ease';
+  let k = 0;
+  img._cyT = setInterval(() => {
+    k = (k + 1) % seq.length;
+    img.style.opacity = '0';
+    clearTimeout(img._cyF);
+    img._cyF = setTimeout(() => { img.src = seq[k]; img.style.opacity = '1'; }, 260);
+  }, 860);
+}
+
+function stopCycle(img, seq) {
+  if (!img) return;
+  clearInterval(img._cyT);
+  clearTimeout(img._cyF);
+  img.style.opacity = '1';
+  if (seq && seq[0]) img.src = seq[0];
+}
+
+function addGrain(sec) {
+  if (sec.querySelector(':scope > [data-grain]')) return;
+  const g = document.createElement('div');
+  g.setAttribute('data-grain', '1');
+  g.setAttribute('data-no-dx', '1');
+  g.style.cssText = 'position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:multiply;opacity:.10;background-image:' + grainURL() + ';background-repeat:repeat';
+  if (getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
+  sec.insertBefore(g, sec.firstChild);
+  [...sec.children].forEach(ch => { if (ch !== g && getComputedStyle(ch).position === 'static') ch.style.position = 'relative'; });
+}
+
+const T = {
+  en: { scroll: 'Scroll to read', lead: '[Overview]', cut: 'Cut', talk: "Let's talk!", back: '← Home',
+    noteH: 'Editorial note', showCuts: 'Show cuts', hideCuts: 'Hide cuts',
+    noteIntro: 'This prototype applies a proposed trim to the case text. No sentence was rewritten: paragraphs and bullets are either kept verbatim or removed. Toggle the button in the corner to see every removed passage in place, struck through.',
+    noteFoot: 'Proposed trim: 8 paragraphs and 2 bullets removed · roughly one third fewer words · 12 images kept',
+    rows: [
+      { k: '01 Context', t: 'Removed the opening paragraph — it restated the overview above it (quarter-long project, replacing decentralized spreadsheets).' },
+      { k: '02 Problem', t: 'Removed the "Where" and "When" bullets: global subsidiaries and recurring cycles are already stated in the context and process sections.' },
+      { k: '03 Problem statement', t: 'Removed the first paragraph and kept only the how-might-we. The diagnosis was already made in the previous section.' },
+      { k: '04 Process', t: 'Removed the legacy PPC / visual-standards paragraph. It is process background rather than a decision that shaped the product.' },
+      { k: '05 Blueprint', t: 'Removed the "information architecture as nervous system" paragraph — framing, not evidence. The AI pipeline paragraph carries the point.' },
+      { k: '07 Bifurcation', t: 'Removed the closing UX-rationale paragraph; the split itself and its reason are covered by the two paragraphs above.' },
+      { k: '08 Data visualization', t: 'Removed the hi-fi polish paragraph (navigation, palette, typography) and kept the concrete component decision about chips and modals.' },
+      { k: '09 Trade-offs', t: 'Removed the paragraph listing auto-save, tracking and reset — the three bullets below say the same in a scannable form.' },
+      { k: '10 The solution', t: 'Removed the opening paragraph: third mention of replacing the spreadsheet workflow.' }
+    ] },
+  pt: { scroll: 'Role para ler', lead: '[Visão geral]', cut: 'Corte', talk: 'Bora conversar!', back: '← Home',
+    noteH: 'Nota editorial', showCuts: 'Ver cortes', hideCuts: 'Ocultar cortes',
+    noteIntro: 'Este protótipo aplica uma sugestão de corte no texto do case. Nenhuma frase foi reescrita: parágrafos e bullets foram mantidos na íntegra ou removidos. Use o botão no canto para ver cada trecho removido no lugar original, riscado.',
+    noteFoot: 'Corte proposto: 8 parágrafos e 2 bullets removidos · cerca de um terço menos palavras · 12 imagens mantidas',
+    rows: [
+      { k: '01 Contexto', t: 'Removi o parágrafo de abertura — repetia a visão geral logo acima (projeto de um trimestre, substituição de planilhas descentralizadas).' },
+      { k: '02 Problema', t: 'Removi os bullets "Onde" e "Quando": subsidiárias globais e ciclos recorrentes já aparecem nas seções de contexto e processo.' },
+      { k: '03 Problem statement', t: 'Removi o primeiro parágrafo e mantive só a pergunta norteadora. O diagnóstico já havia sido feito na seção anterior.' },
+      { k: '04 Processo', t: 'Removi o parágrafo do legado de PPC e dos standards visuais. É background de processo, não uma decisão que moldou o produto.' },
+      { k: '05 Blueprint', t: 'Removi o parágrafo da "arquitetura da informação como sistema nervoso" — é enquadramento, não evidência. O parágrafo da pipeline de IA sustenta o ponto.' },
+      { k: '07 Bifurcação', t: 'Removi o parágrafo final de justificativa de UX; a bifurcação e o motivo dela já estão nos dois parágrafos anteriores.' },
+      { k: '08 Visualização de dados', t: 'Removi o parágrafo de refino de alta fidelidade (navegação, paleta, tipografia) e mantive a decisão concreta de componentes sobre chips e modais.' },
+      { k: '09 Trade-offs', t: 'Removi o parágrafo que listava auto-save, progresso e reset — os três bullets abaixo dizem o mesmo de forma escaneável.' },
+      { k: '10 Solução', t: 'Removi o parágrafo de abertura: terceira menção à substituição do fluxo em planilhas.' }
+    ] }
+};
+
+const KICKER = { en: 'AI-ASSISTED COMPLIANCE · ENTERPRISE · MULTI-ACCESS · PRODUCT DESIGNER', pt: 'COMPLIANCE ASSISTIDO POR IA · ENTERPRISE · MULTIACESSO · PRODUCT DESIGNER' };
+const TITLE = { en: 'Risk Intelligence at Scale', pt: 'Inteligência de Riscos em Escala' };
+const READ = { en: '7 min read', pt: '7 min de leitura' };
+const INTRO = {
+  en: 'Architectural design of an internal compliance ecosystem for a Japanese automotive multinational — replacing a workflow sustained by decentralized spreadsheets across multiple layers of hierarchy with a single digital hub with reliable audit trails.',
+  pt: 'Desenho de um ecossistema interno de compliance corporativo para uma multinacional japonesa do setor automotivo — substituindo um fluxo sustentado por planilhas descentralizadas em múltiplas camadas hierárquicas por um hub digital único, com trilhas de auditoria confiáveis.'
+};
+const META = {
+  en: [{ k: 'Role', v: 'Product Designer' }, { k: 'Year', v: '2026' }, { k: 'Sector', v: 'Automotive' }, { k: 'Scope', v: 'One quarter' }],
+  pt: [{ k: 'Papel', v: 'Product Designer' }, { k: 'Ano', v: '2026' }, { k: 'Setor', v: 'Automotivo' }, { k: 'Escopo', v: 'Um trimestre' }]
+};
+
+const FIG = {
+  f1: { src: 'uploads/1_Oy3Rwi4jwgAqzZqu1Ec96w.webp', cap: { en: 'Master grid: consolidated answers across divisions and departments.', pt: 'Grid master: respostas consolidadas por divisões e departamentos.' } },
+  f2: { src: 'uploads/2_n2qo4cggHHQNIV1LVrZfxg.webp', cap: { en: 'Information architecture for the Master Admin (SME) profile.', pt: 'Arquitetura da informação do perfil Master Admin (SME).' } },
+  f3: { src: 'uploads/3_n9k4q6g9F9bnYVg8emRo2g.webp', cap: { en: 'Information architecture for the Departmental Manager profile.', pt: 'Arquitetura da informação do perfil Gestor Departamental.' } },
+  f4: { src: 'uploads/4_0XqrKDZb7tU7rFeJ2F71CQ.webp', cap: { en: 'Master Admin landing console: compliance cycle overview.', pt: 'Console inicial do Master Admin: visão geral do ciclo de conformidade.' } },
+  f5: { src: 'uploads/5_2Cl6Q2reoYpsc1DYFPcNVQ.webp', cap: { en: 'Departmental Manager landing console: assigned checklists.', pt: 'Console inicial do Gestor Departamental: checklists atribuídos.' } },
+  f6: { src: 'uploads/6_fDpN2R6OSgm_9EBw69cpaw.webp', cap: { en: 'Approval chain with the Secretariat split into Division and Corporate.', pt: 'Cadeia de aprovação com a Secretaria bifurcada em Divisão e Corporativa.' } },
+  f7: { src: 'uploads/7_dOH6f5Mde5SUwLog1ZDxtw.webp', cap: { en: 'Original chain, before the Secretariat bifurcation.', pt: 'Cadeia original, antes da bifurcação da Secretaria.' } },
+  f8: { src: 'uploads/8_Prl6VDKdRd0jCif6c-DcZA.webp', cap: { en: 'Checklist administration table with status and traceability chips.', pt: 'Tabela de administração de checklists com chips de status e rastreabilidade.' } },
+  f9: { src: 'uploads/9_Dny_l-wtI8AHNncHenpNig.webp', cap: { en: 'Departmental answering flow and the tier console side by side.', pt: 'Fluxo de resposta departamental e o console do nível, lado a lado.' } },
+  f10: { src: 'uploads/10_Ae-EvJa7OdxcLfZIXlVxDQ.webp', cap: { en: 'Secretariat review and the consolidated multi-division grid.', pt: 'Revisão da Secretaria e o grid consolidado entre divisões.' } },
+  f11: { src: 'uploads/11_DJ0loiFeD6yMRFlpZ0IK1Q.webp', cap: { en: 'Master grid component: single answer column.', pt: 'Componente de grid master: coluna única de resposta.' } },
+  f12: { src: 'uploads/12_wvmmKa3Wg6qkwUH1LEYllg.webp', cap: { en: 'Same component with cross-permission columns.', pt: 'Mesmo componente com colunas entre permissões.' } },
+  f13: { src: 'uploads/AI-Assisted%20Interface.png', cap: { en: 'Departmental checklist: answer, evidence upload and document mentions.', pt: 'Checklist departamental: resposta, anexo de evidências e menção a documentos.' } },
+  f14: { src: 'uploads/table-component-web.png', cap: { en: 'Consolidated grid across divisions.', pt: 'Grid consolidado entre divisões.' } }
+};
+
+const SEQ = {
+  '01': ['uploads/cover-risk.avif', 'uploads/8_Prl6VDKdRd0jCif6c-DcZA.webp', 'uploads/table-component-web.png'],
+  '02': ['uploads/cover-safety.avif', 'uploads/10_FkMfA_2fGJVpYx0NhEClqQ.webp', 'uploads/14-Audio%20Recorder%20Flow%20in%20Light%20Mode.png'],
+  '03': ['uploads/cover-analytics.avif', 'uploads/7-OKR%20Cards%20Component%20-%20Market%20and%20Clients%20tab.png', 'uploads/2-monthlyacquisition.png']
+};
+
+const CURSOR_PT = {
+  'BACK TO HOME': 'VOLTAR PARA HOME', 'READ IN ENGLISH': 'LER EM INGLÊS',
+  'OPEN CASE': 'ABRIR CASE', 'BACK TO TOP': 'VOLTAR AO TOPO', 'SEND EMAIL': 'ENVIAR EMAIL',
+  'SHOW CUTS': 'VER CORTES', 'HIDE CUTS': 'OCULTAR CORTES', 'SCROLL': 'ROLE'
+};
+
+const CARDS = [
+  { num: '01', img: SEQ['01'][0], href: 'Honda%20Case%20Prototype.dc.html',
+    tag: { en: 'Honda · Compliance Platform', pt: 'Honda · Plataforma de Compliance' },
+    title: { en: 'Risk Intelligence at Scale', pt: 'Inteligência de Riscos em Escala' } },
+  { num: '02', img: SEQ['02'][0], href: 'Portfolio.dc.html#w2',
+    tag: { en: 'Dgt · Women’s Safety App', pt: 'Dgt · App de Segurança para a Mulher' },
+    title: { en: "Women's Safety App", pt: 'App de Segurança para a Mulher' } },
+  { num: '03', img: SEQ['03'][0], href: 'Portfolio.dc.html#w3',
+    tag: { en: 'Faz Capital · Fintech Platform', pt: 'Faz Capital · Plataforma Fintech' },
+    title: { en: 'Density Without Noise', pt: 'Densidade sem Ruído' } }
+];
+
+const SECTIONS = [
+  {
+    n: '01', h: { en: 'Context', pt: 'Contexto' },
+    ps: [
+      { keep: false, t: {
+        en: 'This project involved the architectural design of an internal corporate compliance ecosystem for a Japanese multinational in the automotive industry. Over the course of a quarter, the platform was conceived to replace an existing workflow sustained by decentralized spreadsheets distributed across multiple layers of hierarchy.',
+        pt: 'Este projeto consistiu no desenho de um ecossistema interno de compliance corporativo para uma multinacional japonesa do setor automotivo. Ao longo de um trimestre, a plataforma foi concebida para substituir um fluxo já existente e sustentado por planilhas descentralizadas, distribuídas por múltiplas camadas hierárquicas.' } },
+      { keep: true, t: {
+        en: 'The need for change became clear as operational friction increased and data fragmented across global subsidiaries, undermining traceability and consistency. The core goal was to reduce decision-making latency and strengthen governance — transforming a manual, error-prone process into a single digital hub with reliable audit trails.',
+        pt: 'A necessidade de mudança ficou evidente à medida que o atrito operacional aumentava e os dados se fragmentavam entre subsidiárias globais, comprometendo a rastreabilidade e a consistência das informações. O objetivo central foi reduzir a latência na tomada de decisão e fortalecer a governança, transformando um processo manual e suscetível a erros em um hub digital único, com trilhas de auditoria confiáveis.' } },
+      { keep: true, t: {
+        en: "As Lead Product Designer in an Agile environment, I orchestrated the design strategy in direct alignment with product leadership (Founder/Product Manager), two Product Designers and the QA team. Direct stakeholder engagement was maintained with the platform's System Administrator (SME) to ensure the information architecture and validation flows met audit requirements.",
+        pt: 'Atuei como Lead Product Designer em um contexto Agile, conduzindo a estratégia de design em alinhamento direto com a liderança de produto (Founder/Product Manager), duas Product Designers e o time de QA. Mantivemos comunicação contínua com o System Administrator (SME) da plataforma para garantir que a arquitetura da informação e os fluxos de validação atendessem às exigências de auditoria.' } }
+    ]
+  },
+  {
+    n: '02', h: { en: 'Problem', pt: 'Problema' },
+    ps: [
+      { keep: true, t: {
+        en: 'The discovery phase was dedicated to mapping extensive business rules and defining a scalable Information Architecture. In collaboration with the Product Manager and key stakeholders, we identified the fundamental systemic bottlenecks.',
+        pt: 'As etapas de discovery foram dedicadas a mapear regras de negócio extensas e a definir uma Arquitetura da Informação escalável. Em colaboração com o Product Manager e stakeholders-chave, consolidamos os principais gargalos sistêmicos.' } }
+    ],
+    bullets: [
+      { keep: true, k: { en: 'What', pt: 'O quê' }, t: {
+        en: 'High cognitive friction and operational inefficiency driven by manual, decentralized tracking. The absence of a unified system amplified data fragmentation and prevented a single source of truth for global audits.',
+        pt: 'Alto atrito cognitivo e ineficiência operacional decorrentes de um acompanhamento manual e descentralizado. A ausência de um sistema unificado amplificava a fragmentação de dados e impedia uma single source of truth para auditoria global.' } },
+      { keep: true, k: { en: 'Who', pt: 'Quem' }, t: {
+        en: 'Stakeholders distributed across six access levels, impacted to varying degrees by workflow blockers and data-entry fatigue.',
+        pt: 'Stakeholders distribuídos em seis níveis de acesso, impactados em diferentes graus por bloqueios no fluxo de trabalho e fadiga de entrada de dados.' } },
+      { keep: false, k: { en: 'Where', pt: 'Onde' }, t: {
+        en: 'Global subsidiaries of the organization; product: an internal compliance ecosystem.',
+        pt: 'Subsidiárias globais da organização; produto: ecossistema interno de compliance.' } },
+      { keep: true, k: { en: 'Why', pt: 'Por quê' }, t: {
+        en: 'Reliance on manual spreadsheets increased the risk of inconsistencies and added latency to audits.',
+        pt: 'A dependência de planilhas manuais elevava o risco de inconsistências e aumentava a latência das auditorias.' } },
+      { keep: false, k: { en: 'When', pt: 'Quando' }, t: {
+        en: 'Recurring cycles, annual or semiannual, with effort increasing as checklists grew more complex and inputs required consolidation across teams.',
+        pt: 'Em ciclos recorrentes, anuais ou semestrais, cujo esforço cresce conforme a complexidade dos checklists e a necessidade de consolidação de inputs.' } }
+    ]
+  },
+  {
+    n: '03', h: { en: 'Problem statement', pt: 'Definição do problema' }, statement: true,
+    ps: [
+      { keep: false, t: {
+        en: 'Global stakeholders faced audit latency and cognitive overload when synthesizing compliance data across multiple hierarchical tiers. This inefficiency was driven by a heavy reliance on asynchronous manual inputs, which compromised data integrity and hindered real-time risk assessment during recurring operational cycles.',
+        pt: 'Stakeholders globais enfrentavam latência em auditorias e sobrecarga cognitiva ao sintetizar dados de compliance em múltiplas camadas hierárquicas. A dependência de inputs manuais e assíncronos comprometia a integridade dos dados e dificultava a leitura de risco em tempo hábil.' } },
+      { keep: true, t: {
+        en: 'How might we architect a scalable compliance ecosystem that automates global data consolidation and turns fragmented audit trails into actionable intelligence for different decision-making levels?',
+        pt: 'Como arquitetar um ecossistema de compliance escalável que automatize a consolidação global de dados e converta trilhas de auditoria fragmentadas em inteligência acionável para diferentes níveis de tomada de decisão?' } }
+    ]
+  },
+  {
+    n: '04', h: { en: 'Process', pt: 'Processo' },
+    ps: [
+      { keep: false, t: {
+        en: 'Capitalizing on our established synergy with the organization, we integrated proven interface patterns and visual standards as a strategic foundation. The initial wireframes inherited the logic of a legacy PPC system (Production Planning and Control), ensuring cross-platform consistency and early alignment with the brand identity.',
+        pt: 'Aproveitamos a sinergia já estabelecida com a organização para adotar padrões de interface e standards visuais existentes como base. Com isso, os wireframes iniciais herdaram a lógica de um sistema legado de PPC (planejamento e controle de produção), garantindo consistência cross-platform e aderência à identidade da marca desde o início.' } },
+      { keep: true, t: {
+        en: 'During discovery I mapped the operational landscape and identified a defining characteristic: compliance workflows are cyclical and low-frequency — once or twice a year. This demanded an interface with high learnability and fast re-immersion: a self-explanatory UI that minimizes the need for recurring training.',
+        pt: 'Durante o discovery, mapeei o cenário operacional e identifiquei uma característica decisiva: os fluxos de compliance são cíclicos e de baixa frequência, uma ou duas vezes ao ano. Esse contexto exigia uma interface com alta aprendibilidade e rápida reimersão — uma UI autoexplicativa, que minimizasse a necessidade de treinamentos recorrentes.' } },
+      { keep: true, t: {
+        en: 'Each cycle consists of multiple checklists covering distinct operational dimensions, organized into two primary levels: Departmental and Corporate. Corporate checklists averaged around 50 questions, while departmental ones often exceeded 200. Beyond volume, the platform had to accommodate rule variations and a non-fixed number of checklists per cycle, requiring a flexible IA capable of absorbing diverse data structures without losing consistency in navigation, validation and governance.',
+        pt: 'Cada ciclo é composto por diversos checklists que cobrem dimensões operacionais distintas, organizados em dois níveis: Departamental e Corporativo. Checklists corporativos tinham, em média, 50 perguntas; os departamentais frequentemente ultrapassavam 200. Além da volumetria, a plataforma precisava acomodar variações de regras e um número não fixo de checklists por ciclo, o que demandou uma AI flexível, capaz de absorver estruturas de dados diversas sem perder consistência de navegação, validação e governança.' } }
+    ]
+  },
+  {
+    n: '05', h: { en: 'Blueprint', pt: 'Blueprint' },
+    ps: [
+      { keep: false, t: {
+        en: "In global governance systems, Information Architecture works as the product's nervous system. My approach focused on translating requirements into functional logic that could be stress-tested and validated before moving into high-fidelity screen design.",
+        pt: 'Em produtos de governança global, a Arquitetura da Informação funciona como sistema nervoso do produto. Minha abordagem se concentrou em converter requisitos em uma lógica funcional passível de stress-test e validação antes da produção de telas de alta fidelidade.' } },
+      { keep: true, t: {
+        en: 'The project began with a rigorous mapping of legacy rules. Building on that foundation, I led the shift from static flowcharts to an AI-driven prototyping model. By feeding the validated logic into a pipeline orchestrated with Gemini and Lovable, we turned Excel-based rules into a functional, observable environment.',
+        pt: 'O projeto começou com um mapeamento rigoroso das regras legadas. A partir desse alicerce, liderei a transição de fluxogramas estáticos para um modelo de prototipação orientado por IA. Ao alimentar a lógica validada em uma pipeline orquestrada com Gemini e Lovable, transformamos regras baseadas em Excel em um ambiente funcional e observável.' } },
+      { keep: true, t: {
+        en: "This step raised the bar in our stakeholder conversations: instead of debating only the visual layer, we started discussing the system's truth — constraints, permissions and exceptions — with concrete evidence.",
+        pt: 'Esse passo elevou a qualidade das conversas com stakeholders: em vez de discutir apenas a camada visual, passamos a discutir a verdade do sistema — restrições, permissões e exceções — com evidência concreta.' } }
+    ],
+    bleed: 'f1'
+  },
+  {
+    n: '06', h: { en: 'Contrast', pt: 'Contraste' },
+    ps: [
+      { keep: true, t: {
+        en: "While the platform's security model governs seven distinct access levels, two polar-opposite profiles illustrate the architectural depth and the Time-to-Truth achieved during functional validation.",
+        pt: 'Embora o modelo de segurança contemplasse sete níveis de acesso, dois perfis nos extremos evidenciam as decisões de arquitetura e o ganho de time-to-truth nas validações funcionais.' } }
+    ],
+    bullets: [
+      { keep: true, k: { en: 'Master Admin', pt: 'Master Admin' }, t: {
+        en: 'AI-assisted validation revealed this level needed to work less as a form repository and more as a cycle-management console: dynamic entity aggregation, audit timelines and scheduling controls, and comparative synthesis across subsidiaries.',
+        pt: 'A validação assistida por IA mostrou que esse nível precisava operar menos como repositório de formulários e mais como um console de gestão de ciclos: agregação dinâmica de entidades, controle temporal de auditorias e síntese comparativa entre subsidiárias.' } },
+      { keep: true, k: { en: 'Dept. Manager', pt: 'Gestor Depart.' }, t: {
+        en: 'At the departmental level the functional prototype exposed a productivity bottleneck. With checklists often exceeding 200 items, the architecture evolved to support bulk actions and a flatter navigation pattern — preserving speed without compromising evidence-based data entry.',
+        pt: 'No nível departamental, o protótipo funcional expôs um gargalo de produtividade. Com checklists frequentemente acima de 200 itens, a arquitetura evoluiu para suportar ações em lote e uma navegação mais flat, preservando velocidade sem comprometer a integridade da entrada de dados baseada em evidências.' } }
+    ],
+    rows: [['f2', 'f4', 'f3', 'f5']]
+  },
+  {
+    n: '07', h: { en: 'Bifurcation', pt: 'Bifurcação' },
+    ps: [
+      { keep: true, t: {
+        en: 'During mid-fidelity testing a critical requirement emerged that directly impacted the governance and security model. Initial sessions pointed toward a five-tier structure; an internal audit on long-term sustainability highlighted a key discrepancy: departmental and corporate checklists follow fundamentally different validation paths.',
+        pt: 'Durante a validação em média fidelidade emergiu um requisito com impacto direto no modelo de segurança e governança. As primeiras sessões sugeriam uma estrutura de cinco níveis, mas uma auditoria interna sobre sustentabilidade de longo prazo evidenciou uma discrepância: checklists departamentais e corporativos seguem trajetórias de validação diferentes.' } },
+      { keep: true, t: {
+        en: 'To accommodate this divergence, the Secretariat role was split into two profiles. Departmental evaluations require concurrent review across both tiers to ensure source accuracy, while corporate audits are reviewed exclusively by the Corporate Secretariat, streamlining high-level governance.',
+        pt: 'Para acomodar essa divergência, o papel de Secretaria foi bifurcado em dois perfis. Avaliações departamentais exigem apreciação concorrente em ambos os níveis para garantir acurácia na origem; auditorias corporativas são verificadas exclusivamente pela Secretaria Corporativa, simplificando a governança em alto nível.' } },
+      { keep: false, t: {
+        en: 'From a UX perspective, this bifurcation reduced cognitive clutter and information noise: each profile now operates on a curated dataset, preventing the Master role from becoming a bottleneck and maintaining an efficient validation cycle.',
+        pt: 'Do ponto de vista de UX, a bifurcação reduziu ruído informacional: cada perfil passou a operar sobre um dataset curado, evitando que o nível Master se tornasse gargalo e preservando um ciclo de validação eficiente.' } }
+    ],
+    rows: [['f6', 'f7']], rowsSm: true
+  },
+  {
+    n: '08', h: { en: 'Data visualization', pt: 'Visualização de dados' },
+    ps: [
+      { keep: false, t: {
+        en: "Transitioning to high fidelity, the focus shifted toward aligning the interface with users' mental models — refining global navigation and filtering logic to support dense datasets. We audited the user journey to eliminate redundant steps, and refined palette, iconography and typography under Clean UI principles to enhance legibility, trust and systemic authority.",
+        pt: 'Na transição para alta fidelidade, o foco passou a calibrar a interface ao modelo mental das pessoas usuárias, com ajustes na navegação global e na lógica de filtros para suportar datasets densos. Realizamos uma auditoria completa de jornadas, removendo etapas redundantes, e refinamos paleta, iconografia e tipografia sob princípios de Clean UI para reforçar legibilidade, confiança e autoridade sistêmica.' } },
+      { keep: true, t: {
+        en: 'At the component level we optimized modals and data chips, transforming a wall of text into scannable visual cues that accelerate executive decision-making. Color-coded chips enabled management by exception, empowering the Master Admin to prioritize non-compliant entries within large data volumes.',
+        pt: 'No nível de componentes, otimizamos modais e data chips, reduzindo um paredão de texto a sinais escaneáveis que aceleram decisões executivas. Chips codificados por cor permitiram management by exception, deixando o Master Admin priorizar entradas não conformes em um volume alto de dados.' } }
+    ],
+    bleed: 'f8'
+  },
+  {
+    n: '09', h: { en: 'Trade-offs', pt: 'Trade-offs' },
+    ps: [
+      { keep: true, t: {
+        en: 'Success hinged on transitioning from a fragmented, spreadsheet-based legacy workflow to a unified ecosystem centered on a grid component. My initial concept prioritized individualized input flows, but the operational scale of 200+ line items necessitated a pivot toward a modular grid.',
+        pt: 'O sucesso dependia da transição de um fluxo legado fragmentado, baseado em planilhas, para um ecossistema unificado centrado em um componente de grid. Meu conceito inicial priorizava fluxos de input individualizados, mas a escala operacional de mais de 200 itens exigiu o pivô para um grid modular.' } },
+      { keep: false, t: {
+        en: 'The resulting solution integrated asynchronous auto-save, persistent progress tracking and confirmation-gated reset protocols, mitigating cognitive load while safeguarding data integrity during extended evaluation cycles.',
+        pt: 'A solução integrou auto-save assíncrono, acompanhamento persistente de progresso e protocolos de reset com confirmação, mitigando carga cognitiva e protegendo a integridade dos dados em ciclos longos de avaliação.' } }
+    ],
+    bullets: [
+      { keep: true, k: { en: 'Auto-save', pt: 'Auto-save' }, t: {
+        en: 'Asynchronous saving and progress indicators to alleviate user anxiety and prevent data loss.',
+        pt: 'Salvamento assíncrono e indicadores de progresso para reduzir ansiedade e evitar perda de dados.' } },
+      { keep: true, k: { en: 'Batch actions', pt: 'Ações em lote' }, t: {
+        en: 'Bulk validation to increase operational throughput on 200+ item checklists.',
+        pt: 'Validação em massa para aumentar o throughput operacional em checklists de 200+ itens.' } },
+      { keep: true, k: { en: 'Contextual reset', pt: 'Reset contextual' }, t: {
+        en: 'Restart specific scopes without compromising overall dataset integrity.',
+        pt: 'Reiniciar escopos específicos sem comprometer a integridade do dataset como um todo.' } }
+    ],
+    rows: [['f11', 'f12', 'f13']]
+  },
+  {
+    n: '10', h: { en: 'The solution', pt: 'Solução' },
+    ps: [
+      { keep: false, t: {
+        en: 'The delivered ecosystem evolved into a centralized compliance engine designed to orchestrate and automate enterprise audit cycles, effectively replacing a fragmented, spreadsheet-reliant legacy workflow. The platform accommodated multi-tiered access and recurring audit cadences within a unified environment.',
+        pt: 'O ecossistema entregue evoluiu para um motor de compliance centralizado, capaz de orquestrar e automatizar ciclos de auditoria corporativa, substituindo um fluxo legado fragmentado e dependente de planilhas. A plataforma acomodou acessos multinível e cadências recorrentes de auditoria em um ambiente unificado.' } },
+      { keep: true, t: {
+        en: "The system architecture was anchored in a granular, seven-tier permissions framework, mapping specific user roles to defined operational responsibilities — from primary data ingestion to peer review and executive synthesis. This ensured strict alignment with the organization's structural topology, preserving data sovereignty and guaranteeing that sensitive governance data remained restricted to authorized stakeholders at each validation stage.",
+        pt: 'A arquitetura foi ancorada em um framework granular de permissões em sete níveis, mapeando papéis a responsabilidades operacionais definidas — da entrada primária de dados à revisão por pares e à síntese executiva. Isso garantiu aderência à topologia estrutural da organização, preservando a soberania dos dados e restringindo informação sensível às pessoas autorizadas em cada etapa de validação.' } },
+      { keep: true, t: {
+        en: 'Modularizing the data grid into a master component supporting batch processing consolidated business logic into a single source of truth: rather than building bespoke views per role, engineering deployed a single configurable component servicing multiple workflows — and iterative fixes propagate uniformly across the application.',
+        pt: 'Modularizar o grid em um componente master com processamento em lote consolidou a lógica de negócio em uma única fonte de verdade: em vez de construir visões sob medida por perfil, a engenharia passou a usar um componente configurável que atende múltiplos fluxos — e as correções se propagam uniformemente pela aplicação.' } }
+    ],
+    bleed: 'f14'
+  },
+  {
+    n: '11', h: { en: 'Reflections', pt: 'Reflexões' }, statement: true,
+    ps: [
+      { keep: true, t: {
+        en: 'Architecting an enterprise-grade compliance ecosystem underscored a critical takeaway: within Enterprise UX contexts, design decisions must strictly align with organizational structures and governance protocols.',
+        pt: 'Arquitetar um ecossistema de compliance enterprise reforçou um aprendizado crítico: em contextos de Enterprise UX, decisões de design precisam estar estritamente alinhadas às estruturas organizacionais e aos protocolos de governança.' } },
+      { keep: true, t: {
+        en: 'AI-assisted workflow modeling accelerated the validation of core system logic before committing to high-fidelity UI artifacts; nevertheless, without a rigorous foundation in information architecture and project governance guidelines, such AI-driven methodologies remain unsustainable.',
+        pt: 'O modelamento de fluxos assistido por IA acelerou a validação da lógica central antes do investimento em UI de alta fidelidade; ainda assim, sem uma base rigorosa de arquitetura da informação e diretrizes de governança, metodologias orientadas por IA se tornam insustentáveis.' } }
+    ]
+  }
+];
+
+function initLang() {
+  try {
+    const q = new URLSearchParams(window.location.search || '').get('lang');
+    if (q === 'en' || q === 'pt') return q;
+  } catch (e) {}
+  return 'pt';
+}
+
+class Component extends DCLogic {
+  state = { lang: initLang(), scrolled: false };
+
+  componentDidMount() { this.boot(); }
+
+  bindCursor = (el) => {
+    if (this._curEl === el) return;
+    if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
+    this._curEl = el;
+    this._cx = this._mx = -200; this._cy = this._my = -200;
+    const frame = () => {
+      const k = 0.22;
+      this._cx += (this._mx - this._cx) * k;
+      this._cy += (this._my - this._cy) * k;
+      const x = this._cx, y = this._cy, lab = this._curLabel;
+      el.style.transform = 'translate3d(' + (x - 7).toFixed(1) + 'px, ' + (y - 7).toFixed(1) + 'px, 0)';
+      if (lab) lab.style.transform = 'translate3d(' + (x + 18).toFixed(1) + 'px, ' + (y - 13).toFixed(1) + 'px, 0)';
+      const done = Math.abs(this._mx - x) < 0.2 && Math.abs(this._my - y) < 0.2;
+      this._curRaf = done ? null : requestAnimationFrame(frame);
+    };
+    this._pm = e => {
+      if (e.pointerType === 'touch') return;
+      this._mx = e.clientX; this._my = e.clientY;
+      el.style.visibility = 'visible';
+      const hit = e.target && e.target.closest ? e.target.closest('[data-cursor]') : null;
+      const raw = hit ? hit.getAttribute('data-cursor') : '';
+      const txt = this.state.lang === 'pt' ? (CURSOR_PT[raw] || raw) : raw;
+      const l = this._curLabel;
+      if (l && l.textContent !== txt) { l.textContent = txt; l.style.display = txt ? 'block' : 'none'; }
+      if (this._curRaf == null) this._curRaf = requestAnimationFrame(frame);
+    };
+    this._pd = () => {
+      el.style.mixBlendMode = 'normal';
+      el.style.background = '#F36685';
+      clearTimeout(this._curFlash);
+      this._curFlash = setTimeout(() => { el.style.background = '#FFFFFF'; el.style.mixBlendMode = 'difference'; }, 280);
+    };
+    this._pl = () => { el.style.visibility = 'hidden'; };
+    document.addEventListener('pointermove', this._pm);
+    document.addEventListener('pointerdown', this._pd);
+    document.addEventListener('mouseleave', this._pl);
+    window.addEventListener('blur', this._pl);
+  };
+
+  attachTilt(el) {
+    if (!el || el.dataset.tilt === '1') return;
+    el.dataset.tilt = '1';
+    const inner = el.firstElementChild;
+    if (!inner) return;
+    const amp = this.props.tiltAmplitude ?? 12;
+    const sc = this.props.cardHoverScale ?? 1.06;
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      inner.style.transform = 'rotateY(' + (px * amp).toFixed(2) + 'deg) rotateX(' + (-py * amp).toFixed(2) + 'deg) scale(' + sc + ')';
+    });
+    el.addEventListener('mouseleave', () => { inner.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)'; });
+  }
+  componentDidUpdate() { this.boot(); }
+  componentWillUnmount() { clearInterval(this._topPoll); if (this._sc) { window.removeEventListener('scroll', this._sc); this._sc = null; } if (this._pm) { document.removeEventListener('pointermove', this._pm); document.removeEventListener('pointerdown', this._pd); document.removeEventListener('mouseleave', this._pl); window.removeEventListener('blur', this._pl); } clearTimeout(this._curFlash); clearInterval(this._pump); this._pump = null; clearTimeout(this._dxq); if (this._vis) { document.removeEventListener('visibilitychange', this._vis); this._vis = null; } }
+
+  boot() {
+    const root = this._root;
+    if (!root) return;
+    if (!this._sc) {
+      this._sc = () => {
+        const on = window.scrollY > 500;
+        if (on !== this.state.scrolled) this.setState({ scrolled: on });
+      };
+      window.addEventListener('scroll', this._sc, { passive: true });
+      this._topPoll = setInterval(this._sc, 220);
+    }
+    root.querySelectorAll('[data-grain-host]').forEach(addGrain);
+    if (!this._dxPend) this._dxPend = new Set();
+    if (!this._dxRun) this._dxRun = new Set();
+    if (!this._vis) {
+      this._vis = () => { if (!document.hidden) { this.sweepStalled(true); this.startPump(); } };
+      document.addEventListener('visibilitychange', this._vis);
+    }
+    clearTimeout(this._dxq);
+    const key = this.state.lang + '|' + (this.state.showCuts ? 1 : 0);
+    if (this._dxKey === key) return;
+    this._dxKey = key;
+    this._dxq = setTimeout(() => {
+      dxCollect(root).forEach(el => this._dxPend.add(el));
+      this.startPump();
+    }, 30);
+  }
+
+  sweepStalled(force) {
+    if (!this._dxRun) return;
+    const now = Date.now();
+    [...this._dxRun].forEach(el => {
+      if (!el.isConnected || el.dataset.dxDone === '1') { this._dxRun.delete(el); return; }
+      if (force || now - (el._dxStart || now) > 2000) { dxFinish(el); this._dxRun.delete(el); }
+    });
+  }
+
+  startPump() {
+    if (this._pump) return;
+    this._pump = setInterval(() => {
+      this.sweepStalled();
+      if (!this._dxPend || !this._dxPend.size) return;
+      const vh = window.innerHeight;
+      let k = 0;
+      let shapes = 0;
+      [...this._dxPend].forEach(el => {
+        if (!el.isConnected) { this._dxPend.delete(el); return; }
+        const r = el.getBoundingClientRect();
+        if (r.top > vh * 0.94) return;
+        const isShape = el.dataset.dxKind === 's';
+        if (isShape && shapes >= 2) return;
+        if (isShape) shapes++;
+        this._dxPend.delete(el);
+        this._dxRun.add(el);
+        const d = (k++) * 60;
+        if (isShape) setTimeout(() => dxRevealShape(el, dxBg(el.parentElement || el)), d);
+        else setTimeout(() => dxRevealText(el), d);
+      });
+    }, 200);
+  }
+
+  renderVals() {
+    const L = this.state.lang || 'en';
+    const p = v => (v && typeof v === 'object' && !Array.isArray(v) && (v.en !== undefined || v.pt !== undefined)) ? (v[L] ?? v.en) : v;
+    const t = T[L];
+    const fig = id => ({ cap: p(FIG[id].cap), setSrc: el => { if (el && !el.src) el.src = FIG[id].src; } });
+    return {
+      rootRef: el => { if (el) { this._root = el; this.boot(); } },
+      cursorRef: el => { if (el) this.bindCursor(el); },
+      cursorLabelRef: el => { if (el) this._curLabel = el; },
+      t,
+      backHref: 'Portfolio.dc.html?back=1&lang=' + L,
+      showTop: this.state.scrolled,
+      toTop: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
+      isEN: L === 'en', isPT: L === 'pt',
+      setEN: () => this.setState({ lang: 'en' }),
+      setPT: () => this.setState({ lang: 'pt' }),
+      kicker: p(KICKER), title: p(TITLE), readLabel: p(READ), intro: p(INTRO), meta: p(META),
+      cardsLabel: L === 'pt' ? 'Outros cases' : 'More work',
+      cards: CARDS.map(c => ({
+        num: c.num, tag: p(c.tag), title: p(c.title), href: c.href.replace('Portfolio.dc.html#', 'Portfolio.dc.html?back=1&lang=' + L + '#'),
+        enter: e => startCycle(e.currentTarget.querySelector('img'), SEQ[c.num] || []),
+        leave: e => stopCycle(e.currentTarget.querySelector('img'), SEQ[c.num] || []),
+        setSrc: el => { if (el && !el.getAttribute('src')) el.src = c.img; },
+        tiltRef: el => this.attachTilt(el)
+      })),
+      sections: SECTIONS.map(s => {
+        const ps = (s.ps || []).filter(x => x.keep).map(x => ({ t: p(x.t), isKept: true, isCut: false }));
+        const bl = (s.bullets || []).filter(x => x.keep).map(x => ({ k: p(x.k), t: p(x.t), isKept: true, isCut: false }));
+        const pair = (s.pair || []).map(fig);
+        const side = (s.side || []).map(fig);
+        const rows = (s.rows || []).map(r => ({ figs: r.map(fig) }));
+        const inl = (s.inline || []).map(fig);
+        return {
+          n: s.n, h: p(s.h),
+          isStatement: !!s.statement, isBody: !s.statement,
+          ps, bullets: bl, hasBullets: bl.length > 0,
+          bleed: s.bleed ? fig(s.bleed) : null, hasBleed: !!s.bleed,
+          side, hasSide: side.length > 0,
+          rows, hasRows: rows.length > 0 && !s.rowsSm, hasRowsSm: rows.length > 0 && !!s.rowsSm,
+          pair, hasPair: pair.length > 0,
+          inline: inl, hasInline: inl.length > 0
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

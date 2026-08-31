@@ -1,0 +1,37 @@
+/* Generated from Figma Variables. First mode = :root default.
+   FLOAT tokens are unitless — multiply by 1px in calc() where a length is needed. */
+
+:root {
+  --accent-red-light: var(--color-red-light-100); /* @kind color */
+  --accent-red: var(--color-red-light-700); /* @kind color */
+  --action-hover-on-light: var(--color-alpha-dark-4); /* @kind color */
+  --alert-error: var(--color-red-light-700); /* @kind color */
+  --alert-warning-light: var(--color-yellow-light-100); /* @kind color */
+  --border-secondary: var(--color-neutral-light-300)ifconfig; /* @kind color */
+  --color-alpha-dark-4: rgba(3,3,3,0.04); /* @kind color */
+  --color-alpha-light-4: rgba(255,255,255,0.04); /* @kind color */
+  --color-neutral-dark-1100: rgb(255,255,255); /* @kind color */
+  --color-neutral-dark-400: rgb(93,94,92); /* @kind color */
+  --color-neutral-light-0: rgb(255,255,255); /* @kind color */
+  --color-neutral-light-300: rgb(220,220,219); /* @kind color */
+  --color-neutral-light-500: rgb(137,137,135); /* @kind color */
+  --color-red-dark-300: rgb(92,12,20); /* @kind color */
+  --color-red-dark-600: rgb(230,30,50); /* @kind color */
+  --color-red-light-100: rgb(253,233,235); /* @kind color */
+  --color-red-light-700: rgb(184,24,40); /* @kind color */
+  --color-yellow-dark-300: rgb(100,68,6); /* @kind color */
+  --color-yellow-light-100: rgb(254,247,231); /* @kind color */
+  --content-alwayslight: var(--color-neutral-light-0); /* @kind color */
+  --content-tertiary: var(--color-neutral-light-500); /* @kind color */
+}
+
+:root[data-theme="dark"], .dark {
+  --accent-red-light: var(--color-red-dark-300); /* @kind color */
+  --accent-red: var(--color-red-dark-600); /* @kind color */
+  --action-hover-on-light: var(--color-alpha-light-4); /* @kind color */
+  --alert-error: var(--color-red-dark-600); /* @kind color */
+  --alert-warning-light: var(--color-yellow-dark-300); /* @kind color */
+  --border-secondary: var(--color-neutral-dark-400); /* @kind color */
+  --content-alwayslight: var(--color-neutral-dark-1100); /* @kind color */
+  --content-tertiary: var(--color-neutral-light-500); /* @kind color */
+}

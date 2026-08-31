@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html data-lang="en" data-route="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Georgia Hoffmann — Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@100;200;300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Bitcount+Prop+Single:wght@600&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="margin:0;position:relative;width:100%;min-height:100dvh;background:#F3F0E9;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;color:#111111;cursor:none">
+
+<div id="cursor" style="position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#FFFFFF;mix-blend-mode:difference;z-index:999;pointer-events:none;transform:translate3d(-200px,-200px,0);transition:background-color .14s ease;visibility:hidden"></div>
+<div id="cursor-label" data-no-dx="1" style="position:fixed;left:0;top:0;z-index:998;pointer-events:none;display:none;padding:7px 13px 6px;border-radius:999px;background:rgba(253,252,248,.62);border:1px solid rgba(17,17,17,.18);backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);box-shadow:0 1px 12px rgba(17,17,17,.12);font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#1A1B14;white-space:nowrap;transform:translate3d(-400px,-400px,0)"></div>
+
+<div id="intro" data-no-dx="1" style="position:fixed;inset:0;z-index:900;overflow:hidden;pointer-events:none;background:transparent">
+  <div style="position:absolute;inset:0;background:#F3F0E9"></div>
+  <div data-intro-ast style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.04);transform-origin:center;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:700;font-size:18vmax;line-height:.8;color:#222320;display:none"><span class="intro-ast-glyph">*</span><svg class="intro-ast-vector" viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="52" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="64" font-weight="700" fill="currentColor">*</text></svg></div>
+  <div data-intro-text style="position:absolute;inset:0;display:flex;align-items:center;padding:0 28px;transition:opacity .5s ease">
+    <div class="intro-copy-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;width:100%;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#4F5049">
+      <div class="intro-location">
+        <svg class="intro-globe" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.1"></circle><ellipse cx="8" cy="8" rx="2.7" ry="6.4" stroke="currentColor" stroke-width="1.1"></ellipse><line x1="1.7" y1="8" x2="14.3" y2="8" stroke="currentColor" stroke-width="1.1"></line></svg>
+        <span id="intro-clock" style="font-variant-numeric:tabular-nums">BRAZIL —:—</span>
+      </div>
+      <div class="intro-identity" style="text-align:center"><span>GEORGIA HOFFMANN / PRODUCT DESIGNER</span></div>
+      <div class="intro-welcome" style="text-align:right"><span>WELCOME!</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= HOME VIEW ============================= -->
+<div class="home-view" style="position:relative;z-index:1">
+
+  <nav id="home-nav" style="position:fixed;top:0;left:0;right:0;z-index:60;padding:22px 28px;color:#111111;pointer-events:none;background:rgba(255,255,248,.72);backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);border-bottom:1px solid rgba(17,17,17,.08)">
+    <div class="home-nav-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;font-size:24px;letter-spacing:.06em;text-transform:uppercase;line-height:1.55;pointer-events:auto">
+      <div style="display:flex;align-items:flex-start;gap:8px;min-width:0">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span style="display:flex;gap:8px;font-size:12px;line-height:1;align-items:center">
+            <span class="h-underline-lime" data-lang-btn="en" data-cursor="READ IN ENGLISH" style="cursor:pointer;border-bottom:1px solid transparent;transition:color .2s ease"><b data-afx data-l="en" style="font-weight:700;font-size:12px">EN</b><span data-afx data-l="pt" style="opacity:.45;font-size:12px">EN</span></span>
+            <span style="opacity:.3;font-size:12px;line-height:1">/</span>
+            <span class="h-underline-lime" data-lang-btn="pt" data-cursor="LER EM PORTUGUÊS" style="cursor:pointer;border-bottom:1px solid transparent;transition:color .2s ease"><b data-afx data-l="pt" style="font-weight:700;font-size:12px">PT</b><span data-afx data-l="en" style="opacity:.45;font-size:12px">PT</span></span>
+          </span>
+          <span style="display:flex;align-items:center;gap:8px;white-space:nowrap">
+            <svg class="nav-globe" width="12" height="12" viewBox="0 0 16 16" fill="none" style="flex:none;width:12px;height:12px"><circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.1"></circle><ellipse cx="8" cy="8" rx="2.7" ry="6.4" stroke="currentColor" stroke-width="1.1"></ellipse><line x1="1.7" y1="8" x2="14.3" y2="8" stroke="currentColor" stroke-width="1.1"></line></svg>
+            <span id="nav-clock" style="font-variant-numeric:tabular-nums;font-size:12px;white-space:nowrap" data-cursor="PORTO ALEGRE TIME">BRAZIL —:—</span>
+          </span>
+        </div>
+      </div>
+      <div id="nav-reload" style="font-size:12px;text-align:center;white-space:pre-line;cursor:pointer" data-cursor="HI THERE!"><span data-flk data-afx>GEORGIA HOFFMANN
+PRODUCT DESIGNER</span></div>
+      <div class="home-nav-right" style="display:flex;flex-direction:column;align-items:flex-end;font-size:12px;text-align:right">
+        <a href="https://www.linkedin.com/in/georgialirahoffmann/" target="_blank" rel="noreferrer" data-cursor="CONNECT" style="display:flex;align-items:center;gap:6px;color:inherit;transition:color .2s ease" class="h-lime">
+          <span style="border-bottom:1px solid currentColor"><span data-flk data-afx data-l="en">WORKING GLOBALLY</span><span data-flk data-afx data-l="pt">ATUANDO GLOBALMENTE</span></span>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" class="h-arrow" style="display:block;transition:transform .2s ease"><path d="M4.2 11.8 11.8 4.2" stroke="currentColor" stroke-width="2.3"></path><path d="M5.6 4.2h6.2v6.2" stroke="currentColor" stroke-width="2.3"></path></svg>
+        </a>
+        <span><span data-flk data-afx data-l="en">BRAZIL BASED</span><span data-flk data-afx data-l="pt">COM BASE NO BRASIL</span></span>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-section" data-nav-tone="dark" data-cursor="SCROLL" style="position:relative;height:940px;width:100%;overflow:hidden;background-color:#F3F0E9">
+    <canvas id="field" style="position:absolute;inset:0;z-index:0;pointer-events:none;width:100%;height:100%;display:block"></canvas>
+    <div style="position:relative;z-index:1;height:100%;display:flex;align-items:center;justify-content:center;padding:34px 28px">
+      <div id="loader" data-no-dx="1" data-cursor="HI :)" style="display:flex;align-items:center;justify-content:center;max-width:100%"></div>
+    </div>
+  </section>
+
+  <section class="about-section" data-nav-tone="dark" data-cursor="READ ABOUT" style="position:relative;height:940px;width:100%;overflow:hidden;background-color:#DAFA20">
+    <div class="about-inner" style="position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:22px 28px 34px">
+      <div class="about-label" style="padding-top:clamp(72px,10vh,120px);display:flex;align-items:center;justify-content:flex-start">
+        <span style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#4F5049"><span data-flk data-l="en">[ABOUT]</span><span data-flk data-l="pt">[SOBRE]</span></span>
+      </div>
+      <div class="about-text-wrap" style="flex:1;display:flex;flex-direction:column;justify-content:center">
+        <p class="about-copy" data-vp data-no-dx="1" data-cursor="MORPH THE TYPE" data-l="en" style="width:min(1262px,100%);margin:0;padding:0;font-family:'IBM Plex Sans',sans-serif;font-size:48px;font-weight:400;line-height:1.25;color:#1A1B14;white-space:pre-wrap;word-wrap:break-word;text-wrap:pretty"><span style="color:#8E9518">Age:</span> 23 <span style="color:#8E9518">Job:</span> Product Designer and Photographer <span style="color:#8E9518">Status:</span> Probably vibe-coding right now <span style="color:#8E9518">Location:</span> Brazil, Porto Alegre <span style="color:#8E9518">Qualities:</span> Systemic thinker, venture-minded, curious approach to life <span style="color:#8E9518">Interests:</span> Design, entrepreneurship, experimental photography, AI, cats.</p>
+        <p class="about-copy" data-vp data-no-dx="1" data-cursor="MORPH THE TYPE" data-l="pt" style="width:min(1262px,100%);margin:0;padding:0;font-family:'IBM Plex Sans',sans-serif;font-size:48px;font-weight:400;line-height:1.25;color:#1A1B14;white-space:pre-wrap;word-wrap:break-word;text-wrap:pretty"><span style="color:#8E9518">Idade:</span> 23 <span style="color:#8E9518">Trabalho:</span> Product Designer e Fotógrafa <span style="color:#8E9518">Status:</span> Provavelmente vibe-codando agora <span style="color:#8E9518">Local:</span> Brasil, Porto Alegre <span style="color:#8E9518">Qualidades:</span> Pensamento sistêmico, mentalidade de negócio, curiosidade como método <span style="color:#8E9518">Interesses:</span> Design, empreendedorismo, fotografia experimental, IA, gatos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="work-section" data-nav-tone="dark" data-cursor="BROWSE WORK" style="position:relative;width:100%;overflow:hidden;color:#F3F0E9;height:940px;display:flex;flex-direction:column;justify-content:flex-start;background-color:#FFFFF8">
+    <div class="work-inner" style="position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;padding:22px 28px 34px;height:100%">
+      <div class="work-heading" style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:28px;height:100px">
+        <span style="opacity:.55;color:#1A1B14"><span data-flk data-l="en">[WORK]</span><span data-flk data-l="pt">[TRABALHOS]</span></span>
+        <span data-flk style="opacity:.55;color:#1A1B14">CASE STUDIES</span>
+      </div>
+      <div id="work-list" style="border-top:1px solid rgba(17,17,17,.14);align-self:center;padding-top:48px;width:100%"></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================= CASE VIEWS ============================= -->
+<div class="case-view" data-case="w2" data-case-view="1" style="position:relative;z-index:1;background:#FFFFF8;color:#111111;min-height:100dvh;overflow-x:hidden"></div>
+<div class="case-view" data-case="w3" data-case-view="1" style="position:relative;z-index:1;background:#FFFFF8;color:#111111;min-height:100dvh;overflow-x:hidden"></div>
+
+<template id="phone-widget-tpl">
+  <div class="case-fig-bleed" data-no-dx="1" data-no-reveal="1">
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(20px,3.4vw,48px);justify-content:center;align-items:flex-start;width:100%">
+      <div data-phone="light" style="position:relative;width:min(100%,300px);aspect-ratio:300/620;border-radius:16px;overflow:hidden;background:radial-gradient(452.72% 438.37% at 286.01% -23.94%, rgba(219,182,253,.20) 16.85%, rgba(198,72,214,.20) 44.65%, rgba(255,255,255,.16) 57.16%, rgba(255,255,255,.16) 79.88%), #FFFFFF;box-shadow:0 4px 8px 0 rgba(0,0,0,.15);display:flex;flex-direction:column;color:#241E2A;font-family:'IBM Plex Sans',sans-serif;user-select:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:15px 22px 0;font-size:13px;font-weight:600"><span>9:41</span></div>
+        <div style="display:grid;grid-template-columns:22px 1fr 22px;align-items:center;padding:18px 20px 0"><span style="font-size:22px;line-height:1;opacity:.6">‹</span><span style="text-align:center;font-size:16px;font-weight:600">Alert Trigger</span><span></span></div>
+        <div class="phone-stage" style="flex:1;display:flex;align-items:center;justify-content:center;position:relative">
+          <div class="trigger-wrap" style="position:relative;width:164px;height:164px;cursor:pointer" data-cursor="TRIGGER">
+            <img class="phone-img-idle" src="uploads/Property%201=panico_off.svg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block">
+            <img class="phone-img-off" src="uploads/Property%201=effect_off.svg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0">
+            <img class="phone-img-on" src="uploads/Property%201=effect_on.svg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;border:none">
+          </div>
+        </div>
+        <div class="phone-toast" style="display:none;position:absolute;left:14px;right:14px;bottom:136px;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:#5CC48E;box-shadow:0 4px 12px rgba(0,0,0,.18);animation:toastIn .3s ease both">
+          <span style="flex:none;width:30px;height:30px;border-radius:50%;border:1.6px solid #FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3.6 7.7l2.8 2.8 5.2-5.6" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+          <span style="display:flex;flex-direction:column;gap:2px;color:#FFFFFF"><span class="toast-h" style="font-size:15px;font-weight:700;line-height:1.2"></span><span class="toast-t" style="font-size:13.5px;font-weight:400;line-height:1.3"></span></span>
+        </div>
+        <div style="margin:0 18px 26px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.88);border:1px solid rgba(17,17,17,.07);text-align:center;display:flex;flex-direction:column;gap:6px">
+          <span class="phone-caution" style="font-size:15px;font-weight:600"></span><span class="phone-body" style="font-size:13px;line-height:1.45;opacity:.72"></span>
+        </div>
+      </div>
+      <div data-phone="dark" style="position:relative;width:min(100%,300px);aspect-ratio:300/620;border-radius:16px;overflow:hidden;background:linear-gradient(28deg, rgba(43,43,43,.80) 49.9%, rgba(108,52,115,.80) 100.68%, rgba(43,43,43,.80) 123.83%, rgba(193,140,200,.80) 147.41%), #030303;background-blend-mode:plus-lighter, normal;box-shadow:0 4px 8px 0 rgba(0,0,0,.15);display:flex;flex-direction:column;color:#F3EDF3;font-family:'IBM Plex Sans',sans-serif;user-select:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:15px 22px 0;font-size:13px;font-weight:600"><span>9:41</span></div>
+        <div style="display:grid;grid-template-columns:22px 1fr 22px;align-items:center;padding:18px 20px 0"><span style="font-size:22px;line-height:1;opacity:.6">‹</span><span style="text-align:center;font-size:16px;font-weight:600">Alert Trigger</span><span></span></div>
+        <div class="phone-stage" style="flex:1;display:flex;align-items:center;justify-content:center;position:relative">
+          <div class="trigger-wrap" style="position:relative;width:164px;height:164px;cursor:pointer" data-cursor="TRIGGER">
+            <img class="phone-img-idle" src="uploads/Property%201=panico_off.svg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block">
+            <img class="phone-img-off" src="uploads/Property%201=effect_off.svg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0">
+            <img class="phone-img-on" src="uploads/Property%201=effect_on.svg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;border:none">
+          </div>
+        </div>
+        <div class="phone-toast" style="display:none;position:absolute;left:14px;right:14px;bottom:136px;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:#5CC48E;box-shadow:0 4px 12px rgba(0,0,0,.18);animation:toastIn .3s ease both">
+          <span style="flex:none;width:30px;height:30px;border-radius:50%;border:1.6px solid #FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3.6 7.7l2.8 2.8 5.2-5.6" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+          <span style="display:flex;flex-direction:column;gap:2px;color:#FFFFFF"><span class="toast-h" style="font-size:15px;font-weight:700;line-height:1.2"></span><span class="toast-t" style="font-size:13.5px;font-weight:400;line-height:1.3"></span></span>
+        </div>
+        <div style="margin:0 18px 26px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);text-align:center;display:flex;flex-direction:column;gap:6px">
+          <span class="phone-caution" style="font-size:15px;font-weight:600"></span><span class="phone-body" style="font-size:13px;line-height:1.45;opacity:.72"></span>
+        </div>
+      </div>
+    </div>
+    <span class="phone-hint" style="font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.45;text-align:center"></span>
+  </div>
+</template>
+
+<script src="data.js"></script>
+<script src="effects.js"></script>
+<script src="render.js"></script>
+</body>
+</html>

@@ -1,0 +1,2450 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics="">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@100;200;300;400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Bitcount+Prop+Single:wght@600&amp;family=Pixelify+Sans:wght@600&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#F3F0E9;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+a:hover{color:#A8CE00}
+::selection{background:#D8FF3E}
+@media (hover:hover){html,body,body *{cursor:none !important}}
+@keyframes fdUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes revealDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes kwMarq{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 14px))}}
+@keyframes introTxt{0%{opacity:0;transform:translateY(8px)}18%{opacity:1;transform:none}60%{opacity:1}80%{opacity:0}100%{opacity:0}}
+@keyframes introAst{from{transform:rotate(-55deg) scale(.02)}to{transform:rotate(0deg) scale(1.45)}}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes grainDrift{0%{background-position:0 0}25%{background-position:-14px 9px}50%{background-position:8px -12px}75%{background-position:-6px -4px}100%{background-position:0 0}}
+</style>
+<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+</helmet>
+
+<div ref="{{ rootRef }}" style="--tx:{{ tx }};--acc:{{ acc }};--lime:{{ lime }};--hs:{{ hs }};--dur:{{ dur }};position:relative;width:100%;min-height:100dvh;background:#F3F0E9;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;color:var(--tx);cursor:none">
+
+  <div ref="{{ cursorRef }}" style="position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#FFFFFF;mix-blend-mode:difference;z-index:999;pointer-events:none;transform:translate3d(-200px,-200px,0);scale:1;transition:background-color .14s ease;visibility:hidden"></div>
+  <div ref="{{ cursorLabelRef }}" data-no-dx="1" style="position:fixed;left:0;top:0;z-index:998;pointer-events:none;display:none;padding:7px 13px 6px;border-radius:999px;background:rgba(253,252,248,.62);border:1px solid rgba(17,17,17,.18);backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);box-shadow:0 1px 12px rgba(17,17,17,.12);font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#1A1B14;white-space:nowrap;transform:translate3d(-400px,-400px,0)"></div>
+
+  <div ref="{{ introRef }}" data-no-dx="1" style="position:fixed;inset:0;z-index:900;overflow:hidden;pointer-events:none;background:transparent">
+    <div data-intro-cover="1" style="position:absolute;inset:0;background:#F3F0E9"></div>
+    <div data-intro-ast="1" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.04);transform-origin:center;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:700;font-size:18vmax;line-height:.8;color:#222320;display:none">*</div>
+    <div data-intro-text="1" style="position:absolute;inset:0;display:flex;align-items:center;padding:0 28px;transition:opacity .5s ease">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;width:100%;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#4F5049">
+        <span style="font-variant-numeric: tabular-nums">{{ t.brazil }} {{ clock }}</span>
+        <span style="text-align: center">GEORGIA HOFFMANN / PRODUCT DESIGNER</span>
+        <span style="text-align: right">WELCOME!</span>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <div style="position:relative;z-index:1">
+
+    <nav ref="{{ navRef }}" style="position:fixed;top:0;left:0;right:0;z-index:60;padding:22px 28px;color:{{ navInk }};pointer-events:none;background:rgba(255,255,248,.72);backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);border-bottom:1px solid rgba(17,17,17,.08)">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;font-size:24px;letter-spacing:.06em;text-transform:uppercase;line-height:1.55;pointer-events:auto">
+        <div style="display:flex;align-items:flex-start;gap:8px">
+          <svg width="22" height="22" viewBox="0 0 16 16" fill="none" style="margin-top: 2px; flex: none; width: 16px; height: 16px"><circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.1"></circle><ellipse cx="8" cy="8" rx="2.7" ry="6.4" stroke="currentColor" stroke-width="1.1"></ellipse><line x1="1.7" y1="8" x2="14.3" y2="8" stroke="currentColor" stroke-width="1.1"></line></svg>
+          <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 12px"><span data-flk="1" data-cursor="PORTO ALEGRE TIME" data-no-dx="1" style="font-variant-numeric: tabular-nums; font-size: 12px; white-space: nowrap">{{ t.brazil }} {{ clock }}</span><span style="display: flex; gap: 8px; font-size: 12px; line-height: 1; align-items: center">
+            <span data-afx="1" data-cursor="READ IN ENGLISH" style="cursor:pointer;border-bottom:1px solid transparent;transition:color .2s ease" style-hover="border-bottom-color:currentColor;color:#A8CE00" onClick="{{ setEN }}"><sc-if value="{{ isEN }}" hint-placeholder-val="{{ true }}"><b style="font-weight: 700; font-size: 12px">EN</b></sc-if><sc-if value="{{ isPT }}" hint-placeholder-val="{{ false }}"><span style="opacity: .45; font-size: 12px">EN</span></sc-if></span>
+            <span style="opacity: .3; font-size: 12px; line-height: 1">/</span>
+            <span data-afx="1" data-cursor="LER EM PORTUGUÊS" style="cursor:pointer;border-bottom:1px solid transparent;transition:color .2s ease" style-hover="border-bottom-color:currentColor;color:#A8CE00" onClick="{{ setPT }}"><sc-if value="{{ isPT }}" hint-placeholder-val="{{ false }}"><b style="font-weight: 700; font-size: 12px">PT</b></sc-if><sc-if value="{{ isEN }}" hint-placeholder-val="{{ true }}"><span style="opacity: .45; font-size: 12px">PT</span></sc-if></span>
+          </span></div>
+        </div>
+        <div data-flk="1" data-cursor="HI THERE!" style="font-size: 12px; text-align: center">GEORGIA HOFFMANN<br>PRODUCT DESIGNER</div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end; font-size: 12px; text-align: right">
+          <span data-flk="1">{{ t.based }}</span>
+          <a href="https://www.linkedin.com/in/georgialirahoffmann/" target="_blank" rel="noreferrer" data-cursor="CONNECT" style="display: flex; align-items: center; gap: 6px; color: inherit; transition: color .2s ease" style-hover="color:#A8CE00">
+            <span data-flk="1" style="border-bottom: 1px solid currentColor">{{ t.based2 }}</span>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="display: block; transition: transform .2s ease" style-hover="transform:translate(2px,-2px)"><path d="M4.2 11.8 11.8 4.2" stroke="currentColor" stroke-width="2.3"></path><path d="M5.6 4.2h6.2v6.2" stroke="currentColor" stroke-width="2.3"></path></svg>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <section data-nav-tone="dark" data-cursor="SCROLL" style="position: relative; height: 100dvh; width: 100%; overflow: hidden; background-color: #F3F0E9">
+      <canvas ref="{{ fieldRef }}" style="position:absolute;inset:0;z-index:0;pointer-events:none;width:100%;height:100%;display:block"></canvas>
+      <div style="position:relative;z-index:1;height:100%;display:flex;align-items:center;justify-content:center;padding:34px 28px">
+        <div ref="{{ loaderRef }}" data-no-dx="1" data-cursor="MORPH THE TYPE" style="display:flex;align-items:center;justify-content:center;max-width:100%"></div>
+      </div>
+    </section>
+
+    <section data-nav-tone="dark" data-cursor="READ ABOUT" style="position: relative; min-height: 100dvh; width: 100%; overflow: hidden; background-color: #DAFA20">
+    <div style="position:relative;z-index:1;min-height:100dvh;display:flex;flex-direction:column;padding:22px 28px 34px">
+
+    <div style="padding-top: clamp(72px,10vh,120px); display: flex; align-items: center; justify-content: flex-start; align-self: stretch">
+      <sc-if value="{{ isEN }}" hint-placeholder-val="{{ true }}"><span data-afx="1" data-flk="1" style="font-family: 'IBM Plex Mono',ui-monospace,monospace; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #4F5049">[ABOUT]</span></sc-if>
+      <sc-if value="{{ isPT }}" hint-placeholder-val="{{ false }}"><span data-afx="1" data-flk="1" style="font-family: 'IBM Plex Mono',ui-monospace,monospace; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #4F5049">[SOBRE]</span></sc-if>
+    </div>
+
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <sc-if value="{{ isEN }}" hint-placeholder-val="{{ true }}">
+        <p data-vp="1" data-no-dx="1" data-cursor="HOVER TO EMBOLDEN" style="width: min(1262px,100%); margin: 0; padding: 0; font-family: 'IBM Plex Sans','IBM Plex Sans Placeholder',sans-serif; font-size: 48px; font-weight: 400; line-height: 1.25; letter-spacing: normal; color: #1A1B14; white-space: pre-wrap; word-wrap: break-word; text-align: start; text-wrap: pretty"><span style="color: #8E9518">Age:</span> 23 <span style="color: #8E9518">Job:</span> Product Designer and Photographer <span style="color: #8E9518">Status:</span> Probably vibe-coding right now <span style="color: #8E9518">Location:</span> Brazil, Porto Alegre <span style="color: #8E9518">Qualities:</span> Systemic thinker, venture-minded, curious approach to life <span style="color: #8E9518">Interests:</span> Design, entrepreneurship, experimental photography, AI, cats. </p>
+      </sc-if>
+      <sc-if value="{{ isPT }}" hint-placeholder-val="{{ false }}">
+        <p data-vp="1" data-no-dx="1" data-cursor="HOVER TO EMBOLDEN" style="width: min(1262px,100%); margin: 0; padding: 0; font-family: 'IBM Plex Sans','IBM Plex Sans Placeholder',sans-serif; font-size: 48px; font-weight: 400; line-height: 1.25; letter-spacing: normal; color: #1A1B14; white-space: pre-wrap; word-wrap: break-word; text-align: start; text-wrap: pretty"><span style="color: #8E9518">Idade:</span> 23 <span style="color: #8E9518">Trabalho:</span> Product Designer e Fotógrafa <span style="color: #8E9518">Status:</span> Provavelmente vibe-codando agora <span style="color: #8E9518">Local:</span> Brasil, Porto Alegre <span style="color: #8E9518">Qualidades:</span> Pensamento sistêmico, mentalidade de negócio, curiosidade como método <span style="color: #8E9518">Interesses:</span> Design, empreendedorismo, fotografia experimental, IA, gatos. </p>
+      </sc-if>
+    </div>
+
+    </div>
+    </section><section data-nav-tone="dark" data-cursor="BROWSE WORK" style="position: relative; width: 100%; overflow: hidden; color: #F3F0E9; min-height: 100dvh; display: flex; flex-direction: column; justify-content: flex-start; background-color: #FFFFF8">
+    <div style="position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; padding: 22px 28px 34px; height: 100%">
+
+    
+
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 28px; height: 100px">
+      <sc-if value="{{ isEN }}" hint-placeholder-val="{{ true }}"><span data-afx="1" data-flk="1" style="opacity: .55; color: #1A1B14">[WORK]</span></sc-if>
+      <sc-if value="{{ isPT }}" hint-placeholder-val="{{ false }}"><span data-afx="1" data-flk="1" style="opacity: .55; color: #1A1B14">[TRABALHOS]</span></sc-if>
+      <span data-afx="1" data-flk="1" style="opacity: .55; color: #1A1B14">CASE STUDIES</span>
+    </div>
+
+    <div style="border-top: 1px solid rgba(17,17,17,.14); align-self: center; padding-bottom: 0px; padding-top: 48px; width: 100%">
+      <sc-for list="{{ caseList }}" as="c" hint-placeholder-count="4">
+        <div data-crow="1" onMouseEnter="{{ c.enter }}" onMouseLeave="{{ c.leave }}" onClick="{{ c.open }}" data-cursor="{{ c.cursor }}" style="display: grid; grid-template-columns: 64px minmax(0,1fr) clamp(160px,20vw,300px) 72px; align-items: center; gap: clamp(12px,1.8vw,28px); padding: 0 4px; border-bottom: 1px solid rgba(17,17,17,.14); cursor: pointer; transition: background .4s ease; height: 140px" style-hover="background:rgba(17,17,17,.035)">
+          <span data-flk="1" data-no-dx="1" style="font-size: 12px; letter-spacing: .1em; opacity: .5; font-variant-numeric: tabular-nums; color: #111111">{{ c.num }}</span>
+          <span data-ct="1" data-no-dx="1" style="font-family: 'IBM Plex Sans','IBM Plex Sans Placeholder',sans-serif; font-size: clamp(22px,2.6vw,38px); font-weight: 300; letter-spacing: -.01em; line-height: 1.1; white-space: normal; transition: color .3s ease; color: {{ c.tint }}"><span style="font-weight: 300; white-space: nowrap">{{ c.pre }}</span><span style="font-weight: 500; white-space: nowrap">{{ c.post }}</span></span>
+          <div ref="{{ c.slotRef }}" data-ascii="1" data-ascii-tone="dark" data-no-dx="1" data-no-reveal="1" style="position:relative;width:100%;height:96px;overflow:hidden;background:transparent">
+            <img ref="{{ c.setSrc }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;opacity:0;filter:grayscale(1) contrast(1.05)">
+          </div>
+          <span data-flk="1" data-no-dx="1" style="font-size:12px;letter-spacing:.1em;opacity:.55;text-align:right;font-variant-numeric:tabular-nums;color:#111111">{{ c.year }}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    </div>
+    </section>
+
+    
+
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isCase }}" hint-placeholder-val="{{ false }}">
+  <div data-case-view="1" style="position:relative;z-index:1;background:#FFFFF8;color:#111111;min-height:100dvh;overflow-x:hidden">
+
+    <nav data-no-dx="1" style="position:fixed;top:0;left:0;right:0;z-index:60;padding:22px 28px;background:rgba(255,255,248,.82);backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);border-bottom:1px solid rgba(17,17,17,.1)">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;min-height:43px;align-items:center;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">
+        <span data-cursor="BACK TO HOME" style="justify-self:start;white-space:nowrap;cursor:pointer;transition:color .2s ease" style-hover="color:#A8CE00" onClick="{{ goHome }}">← Georgia Hoffmann</span>
+        <span style="justify-self:center;text-align:center;opacity:.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ cs.navTitle }}</span>
+        <span style="justify-self:end;display:flex;gap:14px;align-items:center;white-space:nowrap">
+          <span style="display:flex;gap:6px">
+            <span data-cursor="READ IN ENGLISH" style="cursor:pointer" onClick="{{ setEN }}"><sc-if value="{{ isEN }}" hint-placeholder-val="{{ true }}"><b style="font-weight:700">EN</b></sc-if><sc-if value="{{ isPT }}" hint-placeholder-val="{{ false }}"><span style="opacity:.4">EN</span></sc-if></span>
+            <span style="opacity:.3">/</span>
+            <span data-cursor="LER EM PORTUGUÊS" style="cursor:pointer" onClick="{{ setPT }}"><sc-if value="{{ isPT }}" hint-placeholder-val="{{ false }}"><b style="font-weight:700">PT</b></sc-if><sc-if value="{{ isEN }}" hint-placeholder-val="{{ true }}"><span style="opacity:.4">PT</span></sc-if></span>
+          </span>
+          <span style="opacity:.3">·</span>
+          <span style="opacity:.55">2026</span>
+        </span>
+      </div>
+    </nav>
+
+    <section data-grain-host="1" style="position:relative;width:100%;background:#F3F0E9;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(140px,20vh,200px) 28px clamp(52px,8vh,88px)">
+      <div style="width:100%;max-width:1262px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(28px,4vh,44px)">
+        <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase">
+          <span style="color:#6C7411;white-space:nowrap">[CASE {{ cs.num }}]</span>
+          <span style="opacity:.5">{{ cs.kicker }}</span>
+        </div>
+        <h1 style="margin:0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:400;font-size:clamp(38px,7.2vw,108px);line-height:.96;letter-spacing:-.045em;max-width:1180px;text-wrap:pretty">{{ cs.title }}</h1>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;padding:20px 0;border-top:1px solid rgba(17,17,17,.22);border-bottom:1px solid rgba(17,17,17,.22)">
+          <sc-for list="{{ cs.meta }}" as="m" hint-placeholder-count="4">
+            <div style="display:flex;flex-direction:column;gap:7px">
+              <span style="font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6C7411">{{ m.k }}</span>
+              <span style="font-family:'IBM Plex Sans',ui-sans-serif,sans-serif;font-size:14px;font-weight:400">{{ m.v }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.5">
+          <span>{{ t.scroll }}</span>
+          <span>{{ cs.read }}</span>
+        </div>
+      </div>
+    </section>
+
+    <section data-grain-host="1" style="position:relative;width:100%;background:#DAFA20;padding:clamp(90px,14vh,160px) 28px">
+      <div style="max-width:1262px;margin:0 auto;display:flex;flex-direction:column;gap:38px">
+        <span style="font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#4F5049">{{ t.lead }}</span>
+        <p style="margin:0;font-family:'IBM Plex Sans',ui-sans-serif,sans-serif;font-size:clamp(24px,3.4vw,48px);font-weight:400;line-height:1.24;color:#1A1B14;text-wrap:pretty">{{ cs.intro }}</p>
+      </div>
+    </section>
+
+    <div data-grain-host="1" style="position:relative;max-width:1262px;margin:0 auto;padding:clamp(70px,10vh,120px) 28px 0">
+      <sc-for list="{{ cs.sections }}" as="s" hint-placeholder-count="6">
+
+        <sc-if value="{{ s.isStatement }}" hint-placeholder-val="{{ false }}">
+          <section style="padding:clamp(40px,6vh,70px) 0 clamp(70px,10vh,116px);border-top:1px solid rgba(17,17,17,.5)">
+            <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(26px,4vh,44px);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase">
+              <span style="color:#6C7411;font-variant-numeric:tabular-nums">{{ s.n }}</span>
+              <span>{{ s.h }}</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:24px;max-width:1000px">
+              <sc-for list="{{ s.ps }}" as="p" hint-placeholder-count="1">
+                <p style="margin:0;font-family:'IBM Plex Sans',ui-sans-serif,sans-serif;font-size:clamp(20px,2.5vw,34px);font-weight:300;line-height:1.32;letter-spacing:-.015em;text-wrap:pretty">{{ p.t }}</p>
+              </sc-for>
+            </div>
+          </section>
+        </sc-if>
+
+        <sc-if value="{{ s.isBody }}" hint-placeholder-val="{{ true }}">
+          <section style="padding-bottom:clamp(70px,10vh,116px)">
+            <div style="display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:start">
+              <div style="position:sticky;top:88px;display:flex;flex-direction:column;gap:9px;padding-bottom:14px">
+                <span style="font-size:10.5px;font-weight:600;letter-spacing:.16em;color:#6C7411;font-variant-numeric:tabular-nums">{{ s.n }}</span>
+                <h2 style="margin:0;font-size:11px;font-weight:600;letter-spacing:.16em;line-height:1.5;text-transform:uppercase;text-wrap:pretty">{{ s.h }}</h2>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:22px;min-width:0">
+                <sc-for list="{{ s.blocks }}" as="b" hint-placeholder-count="2">
+                  <sc-if value="{{ b.isP }}" hint-placeholder-val="{{ true }}">
+                    <p style="margin:0;font-family:'IBM Plex Sans',ui-sans-serif,sans-serif;font-size:clamp(16px,1.25vw,18px);font-weight:300;line-height:1.62;letter-spacing:-.003em;max-width:68ch;text-wrap:pretty">{{ b.t }}</p>
+                  </sc-if>
+                  <sc-if value="{{ b.isProto }}" hint-placeholder-val="{{ false }}">
+                    <div data-no-dx="1" data-no-reveal="1" style="display:flex;flex-direction:column;align-items:center;gap:16px;width:calc(100% + 220px + clamp(24px,4vw,72px));margin:clamp(8px,1.4vh,16px) 0 clamp(8px,1.4vh,16px) calc(-220px - clamp(24px,4vw,72px))">
+                      <div style="display:flex;flex-wrap:wrap;gap:clamp(20px,3.4vw,48px);justify-content:center;align-items:flex-start;width:100%">
+                        <div data-phone="light" style="position:relative;width:min(100%,300px);aspect-ratio:300/620;border-radius:16px;overflow:hidden;background:radial-gradient(452.72% 438.37% at 286.01% -23.94%, rgba(219,182,253,.20) 16.85%, rgba(198,72,214,.20) 44.65%, rgba(255,255,255,.16) 57.16%, rgba(255,255,255,.16) 79.88%), #FFFFFF;box-shadow:0 4px 8px 0 rgba(0,0,0,.15);display:flex;flex-direction:column;color:#241E2A;font-family:'IBM Plex Sans',ui-sans-serif,sans-serif;user-select:none">
+                          <div style="display:flex;justify-content:space-between;align-items:center;padding:15px 22px 0;font-size:13px;font-weight:600">
+                            <span>9:41</span>
+                            <span style="display:flex;gap:5px;align-items:center;opacity:.85"><svg width="16" height="11" viewBox="0 0 16 11" fill="none"><rect y="7" width="2.6" height="4" rx="1" fill="currentColor"></rect><rect x="4" y="5" width="2.6" height="6" rx="1" fill="currentColor"></rect><rect x="8" y="2.6" width="2.6" height="8.4" rx="1" fill="currentColor"></rect><rect x="12" width="2.6" height="11" rx="1" fill="currentColor"></rect></svg><svg width="15" height="11" viewBox="0 0 15 11" fill="none"><path d="M1 4.1a9 9 0 0 1 13 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><path d="M3.6 6.6a5.6 5.6 0 0 1 7.8 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><circle cx="7.5" cy="9.4" r="1.3" fill="currentColor"></circle></svg><svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x=".7" y=".7" width="20" height="10.6" rx="3" stroke="currentColor" stroke-width="1.2" opacity=".5"></rect><rect x="2.4" y="2.4" width="16.6" height="7.2" rx="1.8" fill="currentColor"></rect><rect x="22" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"></rect></svg></span>
+                          </div>
+                          <div style="display:grid;grid-template-columns:22px 1fr 22px;align-items:center;padding:18px 20px 0">
+                            <span style="font-size:22px;line-height:1;opacity:.6">‹</span>
+                            <span style="text-align:center;font-size:16px;font-weight:600">Alert Trigger</span>
+                            <span></span>
+                          </div>
+                          <div style="flex:1;display:flex;align-items:center;justify-content:center;position:relative">
+                            <sc-if value="{{ b.offLight }}" hint-placeholder-val="{{ true }}">
+                              <img src="figma-alert/trigger-idle.svg" alt="" style="width:164px;height:164px;display:block;cursor:pointer" data-cursor="TRIGGER" onClick="{{ b.clickLight }}">
+                            </sc-if>
+                            <sc-if value="{{ b.armLight }}" hint-placeholder-val="{{ false }}">
+                              <img src="figma-alert/trigger-arm.svg" alt="" style="width:164px;height:164px;display:block;cursor:pointer" data-cursor="TRIGGER" onClick="{{ b.clickLight }}">
+                            </sc-if>
+                            <sc-if value="{{ b.onLight }}" hint-placeholder-val="{{ false }}">
+                              <img src="figma-alert/trigger-on.svg" alt="" style="width:172px;height:172px;display:block;cursor:pointer" data-cursor="TRIGGER" onClick="{{ b.clickLight }}">
+                            </sc-if>
+                          </div>
+                          <sc-if value="{{ b.hasMsgLight }}" hint-placeholder-val="{{ false }}">
+                            <div style="position:absolute;left:14px;right:14px;bottom:136px;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:#5CC48E;box-shadow:0 4px 12px rgba(0,0,0,.18);animation:toastIn .3s ease both">
+                              <span style="flex:none;width:30px;height:30px;border-radius:50%;border:1.6px solid #FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3.6 7.7l2.8 2.8 5.2-5.6" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+                              <span style="display:flex;flex-direction:column;gap:2px;color:#FFFFFF">
+                                <span style="font-size:15px;font-weight:700;line-height:1.2">{{ b.toastH }}</span>
+                                <span style="font-size:13.5px;font-weight:400;line-height:1.3">{{ b.toastT }}</span>
+                              </span>
+                            </div>
+                          </sc-if>
+                          <div style="margin:0 18px 26px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.88);border:1px solid rgba(17,17,17,.07);text-align:center;display:flex;flex-direction:column;gap:6px">
+                            <span style="font-size:15px;font-weight:600">{{ b.caution }}</span>
+                            <span style="font-size:13px;line-height:1.45;opacity:.72">{{ b.body }}</span>
+                          </div>
+                        </div>
+                        <div data-phone="dark" ref="{{ b.blendRef }}" style="position:relative;width:min(100%,300px);aspect-ratio:300/620;border-radius:16px;overflow:hidden;background:linear-gradient(28deg, rgba(43,43,43,.80) 49.9%, rgba(108,52,115,.80) 100.68%, rgba(43,43,43,.80) 123.83%, rgba(193,140,200,.80) 147.41%), #030303;background-blend-mode:plus-lighter, normal;box-shadow:0 4px 8px 0 rgba(0,0,0,.15);display:flex;flex-direction:column;color:#F3EDF3;font-family:'IBM Plex Sans',ui-sans-serif,sans-serif;user-select:none">
+                          <div style="display:flex;justify-content:space-between;align-items:center;padding:15px 22px 0;font-size:13px;font-weight:600">
+                            <span>9:41</span>
+                            <span style="display:flex;gap:5px;align-items:center;opacity:.85"><svg width="16" height="11" viewBox="0 0 16 11" fill="none"><rect y="7" width="2.6" height="4" rx="1" fill="currentColor"></rect><rect x="4" y="5" width="2.6" height="6" rx="1" fill="currentColor"></rect><rect x="8" y="2.6" width="2.6" height="8.4" rx="1" fill="currentColor"></rect><rect x="12" width="2.6" height="11" rx="1" fill="currentColor"></rect></svg><svg width="15" height="11" viewBox="0 0 15 11" fill="none"><path d="M1 4.1a9 9 0 0 1 13 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><path d="M3.6 6.6a5.6 5.6 0 0 1 7.8 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><circle cx="7.5" cy="9.4" r="1.3" fill="currentColor"></circle></svg><svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x=".7" y=".7" width="20" height="10.6" rx="3" stroke="currentColor" stroke-width="1.2" opacity=".5"></rect><rect x="2.4" y="2.4" width="16.6" height="7.2" rx="1.8" fill="currentColor"></rect><rect x="22" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"></rect></svg></span>
+                          </div>
+                          <div style="display:grid;grid-template-columns:22px 1fr 22px;align-items:center;padding:18px 20px 0">
+                            <span style="font-size:22px;line-height:1;opacity:.6">‹</span>
+                            <span style="text-align:center;font-size:16px;font-weight:600">Alert Trigger</span>
+                            <span></span>
+                          </div>
+                          <div style="flex:1;display:flex;align-items:center;justify-content:center;position:relative">
+                            <sc-if value="{{ b.offDark }}" hint-placeholder-val="{{ true }}">
+                              <img src="figma-alert/trigger-idle.svg" alt="" style="width:164px;height:164px;display:block;cursor:pointer" data-cursor="TRIGGER" onClick="{{ b.clickDark }}">
+                            </sc-if>
+                            <sc-if value="{{ b.armDark }}" hint-placeholder-val="{{ false }}">
+                              <img src="figma-alert/trigger-arm.svg" alt="" style="width:164px;height:164px;display:block;cursor:pointer" data-cursor="TRIGGER" onClick="{{ b.clickDark }}">
+                            </sc-if>
+                            <sc-if value="{{ b.onDark }}" hint-placeholder-val="{{ false }}">
+                              <img src="figma-alert/trigger-on.svg" alt="" style="width:172px;height:172px;display:block;cursor:pointer" data-cursor="TRIGGER" onClick="{{ b.clickDark }}">
+                            </sc-if>
+                          </div>
+                          <sc-if value="{{ b.hasMsgDark }}" hint-placeholder-val="{{ false }}">
+                            <div style="position:absolute;left:14px;right:14px;bottom:136px;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:#5CC48E;box-shadow:0 4px 12px rgba(0,0,0,.18);animation:toastIn .3s ease both">
+                              <span style="flex:none;width:30px;height:30px;border-radius:50%;border:1.6px solid #FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3.6 7.7l2.8 2.8 5.2-5.6" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+                              <span style="display:flex;flex-direction:column;gap:2px;color:#FFFFFF">
+                                <span style="font-size:15px;font-weight:700;line-height:1.2">{{ b.toastH }}</span>
+                                <span style="font-size:13.5px;font-weight:400;line-height:1.3">{{ b.toastT }}</span>
+                              </span>
+                            </div>
+                          </sc-if>
+                          <div style="margin:0 18px 26px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);text-align:center;display:flex;flex-direction:column;gap:6px">
+                            <span style="font-size:15px;font-weight:600">{{ b.caution }}</span>
+                            <span style="font-size:13px;line-height:1.45;opacity:.72">{{ b.body }}</span>
+                          </div>
+                        </div>
+                      </div>
+                      <span style="font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.45;text-align:center">{{ b.hint }}</span>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ b.isFigs }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;flex-direction:column;gap:clamp(20px,3vh,34px);align-items:center;width:calc(100% + 220px + clamp(24px,4vw,72px));margin:clamp(8px,1.4vh,16px) 0 clamp(8px,1.4vh,16px) calc(-220px - clamp(24px,4vw,72px))">
+                      <sc-for list="{{ b.rows }}" as="r" hint-placeholder-count="0">
+                        <div style="display:flex;flex-wrap:wrap;gap:clamp(16px,2.4vw,32px);justify-content:center;align-items:flex-start;width:100%">
+                          <sc-for list="{{ r.figs }}" as="f" hint-placeholder-count="0">
+                            <figure ref="{{ f.sizeRef }}" style="margin:0;display:flex;flex-direction:column;gap:10px;align-items:center;max-width:100%">
+                              <img ref="{{ f.setSrc }}" alt="{{ f.cap }}" style="width:100%;height:auto;display:block;background:#FFFFFF">
+                              <figcaption style="font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.45;text-align:center;text-wrap:pretty">{{ f.cap }}</figcaption>
+                            </figure>
+                          </sc-for>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </sc-for>
+                <sc-if value="{{ s.hasBullets }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;border-top:1px solid rgba(17,17,17,.2);margin-top:6px">
+                    <sc-for list="{{ s.bullets }}" as="b" hint-placeholder-count="3">
+                      <div style="display:grid;grid-template-columns:minmax(96px,140px) minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid rgba(17,17,17,.12)">
+                        <span style="font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6C7411">{{ b.k }}</span>
+                        <span style="font-family:'IBM Plex Sans',ui-sans-serif,sans-serif;font-size:15px;font-weight:300;line-height:1.58;text-wrap:pretty">{{ b.t }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-for list="{{ s.tailBlocks }}" as="b" hint-placeholder-count="0">
+                  <div style="display:flex;flex-direction:column;gap:clamp(20px,3vh,34px);align-items:center;width:calc(100% + 220px + clamp(24px,4vw,72px));margin:clamp(8px,1.4vh,16px) 0 clamp(8px,1.4vh,16px) calc(-220px - clamp(24px,4vw,72px))">
+                    <sc-for list="{{ b.rows }}" as="r" hint-placeholder-count="0">
+                      <div style="display:flex;flex-wrap:wrap;gap:clamp(16px,2.4vw,32px);justify-content:center;align-items:flex-start;width:100%">
+                        <sc-for list="{{ r.figs }}" as="f" hint-placeholder-count="0">
+                          <figure ref="{{ f.sizeRef }}" style="margin:0;display:flex;flex-direction:column;gap:10px;align-items:center;max-width:100%">
+                            <img ref="{{ f.setSrc }}" alt="{{ f.cap }}" style="width:100%;height:auto;display:block;background:#FFFFFF">
+                            <figcaption style="font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.45;text-align:center;text-wrap:pretty">{{ f.cap }}</figcaption>
+                          </figure>
+                        </sc-for>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <sc-if value="{{ s.hasRows }}" hint-placeholder-val="{{ false }}">
+              <div ref="{{ s.rowRef }}" style="display:flex;flex-wrap:wrap;gap:clamp(16px,2.4vw,32px);align-items:flex-start;margin-top:clamp(34px,5vh,60px)">
+                <sc-for list="{{ s.figs }}" as="f" hint-placeholder-count="0">
+                  <figure ref="{{ f.spanRef }}" style="margin:0;flex:1 1 240px;min-width:min(100%,240px);display:flex;flex-direction:column;gap:10px">
+                    <img ref="{{ f.setSrc }}" alt="{{ f.cap }}" style="width:100%;height:auto;display:block;background:#FFFFFF">
+                    <figcaption style="font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: .45; text-wrap: pretty; text-align: center">{{ f.cap }}</figcaption>
+                  </figure>
+                </sc-for>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ s.hasBleed }}" hint-placeholder-val="{{ false }}">
+              <figure ref="{{ s.bleed.fitRef }}" style="margin:clamp(40px,6vh,72px) 0 0;display:flex;flex-direction:column;gap:12px">
+                <img ref="{{ s.bleed.setSrc }}" alt="{{ s.bleed.cap }}" style="width:min(100%,520px);height:auto;align-self:flex-start;display:block;background:#FFFFFF">
+                <figcaption style="font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.45">{{ s.bleed.cap }}</figcaption>
+              </figure>
+            </sc-if>
+          </section>
+        </sc-if>
+
+      </sc-for>
+    </div>
+
+    <footer style="padding:clamp(60px,9vh,100px) 28px 40px">
+      <div style="max-width:1262px;margin:0 auto;display:flex;flex-direction:column;gap:60px">
+        <div style="display:flex;flex-direction:column;gap:24px">
+          <span style="font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6C7411">{{ t.more }}</span>
+          <div style="display:flex;gap:clamp(14px,2vw,26px);flex-wrap:wrap;align-items:stretch">
+            <sc-for list="{{ caseCards }}" as="c" hint-placeholder-count="2">
+              <div data-cursor="OPEN CASE" onClick="{{ c.open }}" onMouseEnter="{{ c.enter }}" onMouseLeave="{{ c.leave }}" ref="{{ c.tiltRef }}" style="flex:1 1 240px;min-width:min(100%,240px);aspect-ratio:1/1;display:block;cursor:pointer;perspective:900px">
+                <div style="position:relative;width:100%;height:100%;overflow:hidden;background:#EFEDE4;border:1px solid rgba(17,17,17,.16);transition:transform .3s cubic-bezier(.2,.8,.25,1);transform-style:preserve-3d;will-change:transform">
+                  <img ref="{{ c.setSrc }}" alt="{{ c.title }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+                  <div style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:6px;padding:14px 16px;background:rgba(255,255,248,.9);border-top:1px solid rgba(17,17,17,.12)">
+                    <span style="font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6C7411">{{ c.num }} · {{ c.tag }}</span>
+                    <span style="font-family:'IBM Plex Sans',ui-sans-serif,sans-serif;font-size:15px;font-weight:400;line-height:1.3;text-wrap:pretty">{{ c.title }}</span>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <span data-cursor="BACK TO HOME" onClick="{{ goHome }}" style="align-self:flex-start;cursor:pointer;padding:14px 24px;border:1px solid rgba(17,17,17,.3);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:background-color .2s ease,color .2s ease" style-hover="background-color:#111111;color:#FFFFF8">{{ t.home }}</span>
+        </div>
+        <div style="padding-top:20px;border-top:1px solid rgba(17,17,17,.22);display:flex;justify-content:space-between;gap:24px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.5">
+          <span>Case {{ cs.num }}</span>
+          <span>Porto Alegre / BR</span>
+        </div>
+      </div>
+    </footer>
+
+    <sc-if value="{{ showTop }}" hint-placeholder-val="{{ false }}">
+      <span data-no-dx="1" data-no-reveal="1" data-cursor="BACK TO TOP" onClick="{{ toTop }}" style="position:fixed;right:159px;bottom:28px;z-index:120;width:41px;height:41px;display:flex;align-items:center;justify-content:center;border:1px solid #111111;background:#FFFFF8;color:#111111;cursor:pointer;transition:background-color .2s ease,color .2s ease;animation:fdUp .3s ease both" style-hover="background-color:#111111;color:#FFFFF8"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" style="display:block"><path d="M8 13.4V2.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M3.4 7.2 8 2.6l4.6 4.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+    </sc-if>
+
+    <a href="mailto:georgiahoffmann.web@gmail.com" data-no-dx="1" data-cursor="SEND EMAIL" style="position:fixed;right:28px;bottom:28px;z-index:120;padding:13px 20px;border:1px solid #111111;background:#DAFA20;color:#111111;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background-color .2s ease;animation:fdUp .3s ease both" style-hover="background-color:#A8CE00">{{ t.talk }}</a>
+
+  </div>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900},&quot;hoverScale&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1.2,&quot;min&quot;:1,&quot;max&quot;:1.5,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Selected work hover&quot;},&quot;hoverDuration&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.5,&quot;min&quot;:0.15,&quot;max&quot;:1.2,&quot;step&quot;:0.05,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Selected work hover&quot;},&quot;limeColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#D9FF00&quot;,&quot;options&quot;:[&quot;#CDFF3E&quot;,&quot;#D9FF00&quot;,&quot;#BEF264&quot;,&quot;#E2FF7A&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Selected work hover&quot;},&quot;accentText&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#8FB300&quot;,&quot;options&quot;:[&quot;#A8CE00&quot;,&quot;#8FB300&quot;,&quot;#C2E600&quot;,&quot;#111111&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Selected work hover&quot;}}">
+const LIME = '#A8CE00';
+
+const CURSOR_PT = {
+  'PORTO ALEGRE TIME': 'HORA EM PORTO ALEGRE', 'READ IN ENGLISH': 'LER EM INGLÊS',
+  'HI THERE!': 'OI, TUDO BEM?', 'CONNECT': 'CONECTAR', 'SCROLL': 'ROLE',
+  'MORPH THE TYPE': 'DEFORME O TIPO', 'READ ABOUT': 'LEIA SOBRE MIM',
+  'HOVER TO EMBOLDEN': 'PASSE PARA DESTACAR', 'BROWSE WORK': 'VEJA OS TRABALHOS',
+  'OPEN CASE': 'ABRIR CASE', 'SOON': 'EM BREVE', 'BACK TO HOME': 'VOLTAR PARA HOME',
+  'BACK TO TOP': 'VOLTAR AO TOPO', 'SEND EMAIL': 'ENVIAR EMAIL', 'TRIGGER': 'ACIONAR'
+};
+
+const WCOPIES = 5;
+const WHEEL = [
+  { title: { en: 'Pielli • Wearable Device', pt: 'Pielli • Dispositivo Wearable' }, caseId: null, kw: 'Product Design; UX Strategy; Brand Strategy; Healthtech IoMT' },
+  { title: { en: 'Honda • Compliance Platform', pt: 'Honda • Plataforma de Compliance' }, caseId: 'w1', kw: 'Product Design; Enterprise Compliance; AI-Assisted; Figma; Lovable' },
+  { title: { en: 'Dgt • Women\u2019s Safety App', pt: 'Dgt • App de Segurança para a Mulher' }, caseId: 'w2', kw: 'Product Design; UX Strategy; Govtech; Accessibility-driven; Figma' },
+  { title: { en: 'Faz Capital • Fintech Platform', pt: 'Faz Capital • Plataforma Fintech' }, caseId: 'w3', kw: 'Product Design; Fintech Redesign; Figma' }
+];
+
+const WREEL = Array.from({ length: WCOPIES }, () => WHEEL).flat();
+
+function vpSplit(root) {
+  const out = [];
+  root.querySelectorAll('[data-vp]').forEach(el => {
+    if (!el.dataset.vpDone) {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(node => {
+        const txt = node.nodeValue;
+        if (!txt || !txt.trim()) return;
+        const frag = document.createDocumentFragment();
+        txt.split(' ').forEach((word, wi, arr) => {
+          if (word) {
+            const wrap = document.createElement('span');
+            wrap.style.display = 'inline-block';
+            wrap.style.whiteSpace = 'nowrap';
+            for (const ch of word) {
+              const sp = document.createElement('span');
+              sp.textContent = ch;
+              sp.style.display = 'inline-block';
+              sp.style.fontWeight = '400';
+              sp.setAttribute('data-vp-l', '1');
+              wrap.appendChild(sp);
+            }
+            frag.appendChild(wrap);
+          }
+          if (wi < arr.length - 1) frag.appendChild(document.createTextNode(' '));
+        });
+        node.parentNode.replaceChild(frag, node);
+      });
+      el.dataset.vpDone = '1';
+    } else if (!el.querySelector('[data-vp-l]')) {
+      delete el.dataset.vpDone;
+      return;
+    }
+    el.querySelectorAll('[data-vp-l]').forEach(l => out.push(l));
+  });
+  return out;
+}
+
+const T = {
+  en: {
+    based: 'BRAZIL BASED', based2: 'WORKING GLOBALLY',
+    available: 'AVAILABLE — GET IN TOUCH', email: 'GEORGIAHOFFMANN.WEB@GMAIL.COM', linkedin: 'LINKEDIN',
+    selected: 'SELECTED WORK — 2025 / 2026', count: '03 CASES', open: 'OPEN CASE →',
+    home: '← HOME', backHome: '← BACK TO HOME', talk: "LET'S TALK", next: 'NEXT — BACK TO HOME',
+    scroll: 'SCROLL TO READ', lead: '[OVERVIEW]', more: 'MORE WORK',
+    aboutLabel: '[ABOUT]', workLabel: '[WORK]', caseStudies: 'CASE STUDIES',
+    top: '↑ TOP', role: 'PRODUCT DESIGNER', name: 'GEORGIA HOFFMANN', brazil: 'BRAZIL'
+  },
+  pt: {
+    based: 'COM BASE NO BRASIL', based2: 'ATUANDO GLOBALMENTE',
+    available: 'DISPONÍVEL — ENTRE EM CONTATO', email: 'GEORGIAHOFFMANN.WEB@GMAIL.COM', linkedin: 'LINKEDIN',
+    selected: 'TRABALHOS SELECIONADOS — 2025 / 2026', count: '03 CASES', open: 'ABRIR CASE →',
+    home: '← HOME', backHome: '← VOLTAR PARA HOME', talk: 'BORA CONVERSAR!', next: 'PRÓXIMO — VOLTAR PARA HOME',
+    scroll: 'ROLE PARA LER', lead: '[VISÃO GERAL]', more: 'OUTROS CASES',
+    aboutLabel: '[SOBRE]', workLabel: '[TRABALHOS]', caseStudies: 'CASE STUDIES',
+    top: '↑ TOPO', role: 'PRODUCT DESIGNER', name: 'GEORGIA HOFFMANN', brazil: 'BRASIL'
+  }
+};
+
+const NAVTITLE = {
+  w1: { en: 'Honda · Compliance Platform', pt: 'Honda · Plataforma de Compliance' },
+  w2: { en: 'Dgt · Women\u2019s Safety App', pt: 'Dgt · App de Segurança para a Mulher' },
+  w3: { en: 'Faz Capital · Fintech Platform', pt: 'Faz Capital · Plataforma Fintech' }
+};
+const CARDSEQ = {
+  w1: ['uploads/cover-risk.avif', 'uploads/8_Prl6VDKdRd0jCif6c-DcZA.webp', 'uploads/table-component-web.png'],
+  w2: ['uploads/cover-safety.avif', 'uploads/10_FkMfA_2fGJVpYx0NhEClqQ.webp', 'uploads/14-Audio%20Recorder%20Flow%20in%20Light%20Mode.png'],
+  w3: ['uploads/cover-analytics.avif', 'uploads/7-OKR%20Cards%20Component%20-%20Market%20and%20Clients%20tab.png', 'uploads/2-monthlyacquisition.png']
+};
+const CARDIMG = { w1: CARDSEQ.w1[0], w2: CARDSEQ.w2[0], w3: CARDSEQ.w3[0] };
+
+const CASES = [
+  {
+    id: 'w1', num: '01', year: '2026',
+    title: { en: 'Risk Intelligence at Scale', pt: 'Inteligência de Riscos em Escala' },
+    tags: { en: 'Enterprise · Multi-access', pt: 'Enterprise · Multiacesso' },
+    read: { en: '12 min read', pt: '12 min de leitura' },
+    desc: {
+      en: 'AI-assisted compliance for a Japanese automotive giant: one ecosystem replacing decentralized audit spreadsheets across seven access levels.',
+      pt: 'Compliance assistido por IA para uma gigante automotiva japonesa: um ecossistema substituindo planilhas de auditoria descentralizadas em sete níveis de acesso.'
+    },
+    kicker: {
+      en: 'AI-ASSISTED COMPLIANCE · ENTERPRISE · MULTI-ACCESS · LEAD PRODUCT DESIGNER',
+      pt: 'COMPLIANCE ASSISTIDO POR IA · ENTERPRISE · MULTIACESSO · LEAD PRODUCT DESIGNER'
+    },
+    intro: {
+      en: 'Architectural design of an internal compliance ecosystem for a Japanese automotive multinational — replacing a workflow sustained by decentralized spreadsheets across multiple layers of hierarchy with a single digital hub with reliable audit trails.',
+      pt: 'Desenho de um ecossistema interno de compliance corporativo para uma multinacional japonesa do setor automotivo — substituindo um fluxo sustentado por planilhas descentralizadas em múltiplas camadas hierárquicas por um hub digital único, com trilhas de auditoria confiáveis.'
+    },
+    hero: { en: 'CASE HERO 01 — multi-access governance dashboard (drop image here)', pt: 'CAPA DO CASE 01 — dashboard de governança multiacesso (solte a imagem aqui)' },
+    meta: {
+      en: [{k:'Role',v:'Lead Product Designer'},{k:'Year',v:'2026'},{k:'Sector',v:'Automotive'},{k:'Scope',v:'One quarter'}],
+      pt: [{k:'Papel',v:'Lead Product Designer'},{k:'Ano',v:'2026'},{k:'Setor',v:'Automotivo'},{k:'Escopo',v:'Um trimestre'}]
+    },
+    sections: {
+      en: [
+        { h: 'Context', ps: [
+          'This project involved the architectural design of an internal corporate compliance ecosystem for a Japanese multinational in the automotive industry. Over the course of a quarter, the platform was conceived to replace an existing workflow sustained by decentralized spreadsheets distributed across multiple layers of hierarchy.',
+          'The need for change became clear as operational friction increased and data fragmented across global subsidiaries, undermining traceability and consistency. The core goal was to reduce decision-making latency and strengthen governance — transforming a manual, error-prone process into a single digital hub with reliable audit trails.',
+          'As Lead Product Designer in an Agile environment, I orchestrated the design strategy in direct alignment with product leadership (Founder/Product Manager), two Product Designers and the QA team. Direct stakeholder engagement was maintained with the platform\'s System Administrator (SME) to ensure the information architecture and validation flows met audit requirements.'
+        ]},
+        { h: 'Problem', ps: [
+          'The discovery phase was dedicated to mapping extensive business rules and defining a scalable Information Architecture. In collaboration with the Product Manager and key stakeholders, we identified the fundamental systemic bottlenecks.'
+        ], bullets: [
+          { k: 'What', t: 'High cognitive friction and operational inefficiency driven by manual, decentralized tracking. The absence of a unified system amplified data fragmentation and prevented a single source of truth for global audits.' },
+          { k: 'Who', t: 'Stakeholders distributed across six access levels, impacted to varying degrees by workflow blockers and data-entry fatigue.' },
+          { k: 'Where', t: 'Global subsidiaries of the organization; product: an internal compliance ecosystem.' },
+          { k: 'Why', t: 'Reliance on manual spreadsheets increased the risk of inconsistencies and added latency to audits.' },
+          { k: 'When', t: 'Recurring cycles, annual or semiannual, with effort increasing as checklists grew more complex and inputs required consolidation across teams.' }
+        ]},
+        { h: 'Problem statement', ps: [
+          'Global stakeholders faced audit latency and cognitive overload when synthesizing compliance data across multiple hierarchical tiers. This inefficiency was driven by a heavy reliance on asynchronous manual inputs, which compromised data integrity and hindered real-time risk assessment during recurring operational cycles.',
+          'How might we architect a scalable compliance ecosystem that automates global data consolidation and turns fragmented audit trails into actionable intelligence for different decision-making levels?'
+        ]},
+        { h: 'Process', ps: [
+          'Capitalizing on our established synergy with the organization, we integrated proven interface patterns and visual standards as a strategic foundation. The initial wireframes inherited the logic of a legacy PPC system (Production Planning and Control), ensuring cross-platform consistency and early alignment with the brand identity.',
+          'During discovery I mapped the operational landscape and identified a defining characteristic: compliance workflows are cyclical and low-frequency — once or twice a year. This demanded an interface with high learnability and fast re-immersion: a self-explanatory UI that minimizes the need for recurring training.',
+          'Each cycle consists of multiple checklists covering distinct operational dimensions, organized into two primary levels: Departmental and Corporate. Corporate checklists averaged around 50 questions, while departmental ones often exceeded 200. Beyond volume, the platform had to accommodate rule variations and a non-fixed number of checklists per cycle, requiring a flexible IA capable of absorbing diverse data structures without losing consistency in navigation, validation and governance.'
+        ]},
+        { h: 'AI-first blueprint', ps: [
+          'In global governance systems, Information Architecture works as the product\'s nervous system. My approach focused on translating requirements into functional logic that could be stress-tested and validated before moving into high-fidelity screen design.',
+          'The project began with a rigorous mapping of legacy rules. Building on that foundation, I led the shift from static flowcharts to an AI-driven prototyping model. By feeding the validated logic into a pipeline orchestrated with Gemini and Lovable, we turned Excel-based rules into a functional, observable environment.',
+          'This step raised the bar in our stakeholder conversations: instead of debating only the visual layer, we started discussing the system\'s truth — constraints, permissions and exceptions — with concrete evidence.'
+        ], figs: [
+          { src: 'uploads/1_Oy3Rwi4jwgAqzZqu1Ec96w.webp', cap: { en: 'Master grid: consolidated answers across divisions and departments.', pt: 'Grid master: respostas consolidadas por divisões e departamentos.' } },
+          { src: 'uploads/2_n2qo4cggHHQNIV1LVrZfxg.webp', cap: { en: 'Information architecture for the Master Admin (SME) profile.', pt: 'Arquitetura da informação do perfil Master Admin (SME).' } },
+          { src: 'uploads/3_n9k4q6g9F9bnYVg8emRo2g.webp', cap: { en: 'Information architecture for the Departmental Manager profile.', pt: 'Arquitetura da informação do perfil Gestor Departamental.' } }
+        ] },
+        { h: 'Architectural contrast', ps: [
+          'While the platform\'s security model governs seven distinct access levels, two polar-opposite profiles illustrate the architectural depth and the Time-to-Truth achieved during functional validation.'
+        ], bullets: [
+          { k: 'Master Admin', t: 'AI-assisted validation revealed this level needed to work less as a form repository and more as a cycle-management console: dynamic entity aggregation, audit timelines and scheduling controls, and comparative synthesis across subsidiaries.' },
+          { k: 'Dept. Manager', t: 'At the departmental level the functional prototype exposed a productivity bottleneck. With checklists often exceeding 200 items, the architecture evolved to support bulk actions and a flatter navigation pattern — preserving speed without compromising evidence-based data entry.' }
+        ], figs: [
+          { src: 'uploads/4_0XqrKDZb7tU7rFeJ2F71CQ.webp', cap: { en: 'Master Admin landing console: compliance cycle overview.', pt: 'Console inicial do Master Admin: visão geral do ciclo de conformidade.' } },
+          { src: 'uploads/5_2Cl6Q2reoYpsc1DYFPcNVQ.webp', cap: { en: 'Departmental Manager landing console: assigned checklists.', pt: 'Console inicial do Gestor Departamental: checklists atribuídos.' } }
+        ] },
+        { h: 'Access tier bifurcation', ps: [
+          'During mid-fidelity testing a critical requirement emerged that directly impacted the governance and security model. Initial sessions pointed toward a five-tier structure; an internal audit on long-term sustainability highlighted a key discrepancy: departmental and corporate checklists follow fundamentally different validation paths.',
+          'To accommodate this divergence, the Secretariat role was split into two profiles. Departmental evaluations require concurrent review across both tiers to ensure source accuracy, while corporate audits are reviewed exclusively by the Corporate Secretariat, streamlining high-level governance.',
+          'From a UX perspective, this bifurcation reduced cognitive clutter and information noise: each profile now operates on a curated dataset, preventing the Master role from becoming a bottleneck and maintaining an efficient validation cycle.'
+        ], figs: [
+          { src: 'uploads/6_fDpN2R6OSgm_9EBw69cpaw.webp', cap: { en: 'Approval chain with the Secretariat split into Division and Corporate.', pt: 'Cadeia de aprovação com a Secretaria bifurcada em Divisão e Corporativa.' } },
+          { src: 'uploads/7_dOH6f5Mde5SUwLog1ZDxtw.webp', cap: { en: 'Original chain, before the Secretariat bifurcation.', pt: 'Cadeia original, antes da bifurcação da Secretaria.' } }
+        ] },
+        { h: 'Data visualization', ps: [
+          'Transitioning to high fidelity, the focus shifted toward aligning the interface with users\' mental models — refining global navigation and filtering logic to support dense datasets. We audited the user journey to eliminate redundant steps, and refined palette, iconography and typography under Clean UI principles to enhance legibility, trust and systemic authority.',
+          'At the component level we optimized modals and data chips, transforming a wall of text into scannable visual cues that accelerate executive decision-making. Color-coded chips enabled management by exception, empowering the Master Admin to prioritize non-compliant entries within large data volumes.'
+        ], figs: [
+          { src: 'uploads/8_Prl6VDKdRd0jCif6c-DcZA.webp', cap: { en: 'Checklist administration table with status and traceability chips.', pt: 'Tabela de administração de checklists com chips de status e rastreabilidade.' } },
+          { src: 'uploads/9_Dny_l-wtI8AHNncHenpNig.webp', cap: { en: 'Departmental answering flow and the tier console side by side.', pt: 'Fluxo de resposta departamental e o console do nível, lado a lado.' } }
+        ] },
+        { h: 'Tactical trade-offs', ps: [
+          'Success hinged on transitioning from a fragmented, spreadsheet-based legacy workflow to a unified ecosystem centered on a grid component. My initial concept prioritized individualized input flows, but the operational scale of 200+ line items necessitated a pivot toward a modular grid.',
+          'The resulting solution integrated asynchronous auto-save, persistent progress tracking and confirmation-gated reset protocols, mitigating cognitive load while safeguarding data integrity during extended evaluation cycles.'
+        ], bullets: [
+          { k: 'Auto-save', t: 'Asynchronous saving and progress indicators to alleviate user anxiety and prevent data loss.' },
+          { k: 'Batch actions', t: 'Bulk validation to increase operational throughput on 200+ item checklists.' },
+          { k: 'Contextual reset', t: 'Restart specific scopes without compromising overall dataset integrity.' }
+        ]},
+        { h: 'The solution', ps: [
+          'The delivered ecosystem evolved into a centralized compliance engine designed to orchestrate and automate enterprise audit cycles, effectively replacing a fragmented, spreadsheet-reliant legacy workflow. The platform accommodated multi-tiered access and recurring audit cadences within a unified environment.',
+          'The system architecture was anchored in a granular, seven-tier permissions framework, mapping specific user roles to defined operational responsibilities — from primary data ingestion to peer review and executive synthesis. This ensured strict alignment with the organization\'s structural topology, preserving data sovereignty and guaranteeing that sensitive governance data remained restricted to authorized stakeholders at each validation stage.',
+          'Modularizing the data grid into a master component supporting batch processing consolidated business logic into a single source of truth: rather than building bespoke views per role, engineering deployed a single configurable component servicing multiple workflows — and iterative fixes propagate uniformly across the application.'
+        ], figs: [
+          { src: 'uploads/10_Ae-EvJa7OdxcLfZIXlVxDQ.webp', cap: { en: 'Secretariat review and the consolidated multi-division grid.', pt: 'Revisão da Secretaria e o grid consolidado entre divisões.' } },
+          { src: 'uploads/11_DJ0loiFeD6yMRFlpZ0IK1Q.webp', cap: { en: 'Master grid component: single answer column.', pt: 'Componente de grid master: coluna única de resposta.' } },
+          { src: 'uploads/12_wvmmKa3Wg6qkwUH1LEYllg.webp', cap: { en: 'Same component with cross-permission columns.', pt: 'Mesmo componente com colunas entre permissões.' } }
+        ] },
+        { h: 'Reflections', ps: [
+          'Architecting an enterprise-grade compliance ecosystem underscored a critical takeaway: within Enterprise UX contexts, design decisions must strictly align with organizational structures and governance protocols.',
+          'AI-assisted workflow modeling accelerated the validation of core system logic before committing to high-fidelity UI artifacts; nevertheless, without a rigorous foundation in information architecture and project governance guidelines, such AI-driven methodologies remain unsustainable.'
+        ]}
+      ],
+      pt: [
+        { h: 'Contexto', ps: [
+          'Este projeto consistiu no desenho de um ecossistema interno de compliance corporativo para uma multinacional japonesa do setor automotivo. Ao longo de um trimestre, a plataforma foi concebida para substituir um fluxo já existente e sustentado por planilhas descentralizadas, distribuídas por múltiplas camadas hierárquicas.',
+          'A necessidade de mudança ficou evidente à medida que o atrito operacional aumentava e os dados se fragmentavam entre subsidiárias globais, comprometendo a rastreabilidade e a consistência das informações. O objetivo central foi reduzir a latência na tomada de decisão e fortalecer a governança, transformando um processo manual e suscetível a erros em um hub digital único, com trilhas de auditoria confiáveis.',
+          'Atuei como Lead Product Designer em um contexto Agile, conduzindo a estratégia de design em alinhamento direto com a liderança de produto (Founder/Product Manager), duas Product Designers e o time de QA. Mantivemos comunicação contínua com o System Administrator (SME) da plataforma para garantir que a arquitetura da informação e os fluxos de validação atendessem às exigências de auditoria.'
+        ]},
+        { h: 'Problema', ps: [
+          'As etapas de discovery foram dedicadas a mapear regras de negócio extensas e a definir uma Arquitetura da Informação escalável. Em colaboração com o Product Manager e stakeholders-chave, consolidamos os principais gargalos sistêmicos.'
+        ], bullets: [
+          { k: 'O quê', t: 'Alto atrito cognitivo e ineficiência operacional decorrentes de um acompanhamento manual e descentralizado. A ausência de um sistema unificado amplificava a fragmentação de dados e impedia uma single source of truth para auditoria global.' },
+          { k: 'Quem', t: 'Stakeholders distribuídos em seis níveis de acesso, impactados em diferentes graus por bloqueios no fluxo de trabalho e fadiga de entrada de dados.' },
+          { k: 'Onde', t: 'Subsidiárias globais da organização; produto: ecossistema interno de compliance.' },
+          { k: 'Por quê', t: 'A dependência de planilhas manuais elevava o risco de inconsistências e aumentava a latência das auditorias.' },
+          { k: 'Quando', t: 'Em ciclos recorrentes, anuais ou semestrais, cujo esforço cresce conforme a complexidade dos checklists e a necessidade de consolidação de inputs.' }
+        ]},
+        { h: 'Problem statement', ps: [
+          'Stakeholders globais enfrentavam latência em auditorias e sobrecarga cognitiva ao sintetizar dados de compliance em múltiplas camadas hierárquicas. A dependência de inputs manuais e assíncronos comprometia a integridade dos dados e dificultava a leitura de risco em tempo hábil.',
+          'Como arquitetar um ecossistema de compliance escalável que automatize a consolidação global de dados e converta trilhas de auditoria fragmentadas em inteligência acionável para diferentes níveis de tomada de decisão?'
+        ]},
+        { h: 'Processo', ps: [
+          'Aproveitamos a sinergia já estabelecida com a organização para adotar padrões de interface e standards visuais existentes como base. Com isso, os wireframes iniciais herdaram a lógica de um sistema legado de PPC (planejamento e controle de produção), garantindo consistência cross-platform e aderência à identidade da marca desde o início.',
+          'Durante o discovery, mapeei o cenário operacional e identifiquei uma característica decisiva: os fluxos de compliance são cíclicos e de baixa frequência, uma ou duas vezes ao ano. Esse contexto exigia uma interface com alta aprendibilidade e rápida reimersão — uma UI autoexplicativa, que minimizasse a necessidade de treinamentos recorrentes.',
+          'Cada ciclo é composto por diversos checklists que cobrem dimensões operacionais distintas, organizados em dois níveis: Departamental e Corporativo. Checklists corporativos tinham, em média, 50 perguntas; os departamentais frequentemente ultrapassavam 200. Além da volumetria, a plataforma precisava acomodar variações de regras e um número não fixo de checklists por ciclo, o que demandou uma AI flexível, capaz de absorver estruturas de dados diversas sem perder consistência de navegação, validação e governança.'
+        ]},
+        { h: 'Blueprint AI-first', ps: [
+          'Em produtos de governança global, a Arquitetura da Informação funciona como sistema nervoso do produto. Minha abordagem se concentrou em converter requisitos em uma lógica funcional passível de stress-test e validação antes da produção de telas de alta fidelidade.',
+          'O projeto começou com um mapeamento rigoroso das regras legadas. A partir desse alicerce, liderei a transição de fluxogramas estáticos para um modelo de prototipação orientado por IA. Ao alimentar a lógica validada em uma pipeline orquestrada com Gemini e Lovable, transformamos regras baseadas em Excel em um ambiente funcional e observável.',
+          'Esse passo elevou a qualidade das conversas com stakeholders: em vez de discutir apenas a camada visual, passamos a discutir a verdade do sistema — restrições, permissões e exceções — com evidência concreta.'
+        ], figs: [
+          { src: 'uploads/1_Oy3Rwi4jwgAqzZqu1Ec96w.webp', cap: { en: 'Master grid: consolidated answers across divisions and departments.', pt: 'Grid master: respostas consolidadas por divisões e departamentos.' } },
+          { src: 'uploads/2_n2qo4cggHHQNIV1LVrZfxg.webp', cap: { en: 'Information architecture for the Master Admin (SME) profile.', pt: 'Arquitetura da informação do perfil Master Admin (SME).' } },
+          { src: 'uploads/3_n9k4q6g9F9bnYVg8emRo2g.webp', cap: { en: 'Information architecture for the Departmental Manager profile.', pt: 'Arquitetura da informação do perfil Gestor Departamental.' } }
+        ] },
+        { h: 'Contraste arquitetural', ps: [
+          'Embora o modelo de segurança contemplasse sete níveis de acesso, dois perfis nos extremos evidenciam as decisões de arquitetura e o ganho de time-to-truth nas validações funcionais.'
+        ], bullets: [
+          { k: 'Master Admin', t: 'A validação assistida por IA mostrou que esse nível precisava operar menos como repositório de formulários e mais como um console de gestão de ciclos: agregação dinâmica de entidades, controle temporal de auditorias e síntese comparativa entre subsidiárias.' },
+          { k: 'Dept. Manager', t: 'No nível departamental, o protótipo funcional expôs um gargalo de produtividade. Com checklists frequentemente acima de 200 itens, a arquitetura evoluiu para suportar ações em lote e uma navegação mais flat, preservando velocidade sem comprometer a integridade da entrada de dados baseada em evidências.' }
+        ], figs: [
+          { src: 'uploads/4_0XqrKDZb7tU7rFeJ2F71CQ.webp', cap: { en: 'Master Admin landing console: compliance cycle overview.', pt: 'Console inicial do Master Admin: visão geral do ciclo de conformidade.' } },
+          { src: 'uploads/5_2Cl6Q2reoYpsc1DYFPcNVQ.webp', cap: { en: 'Departmental Manager landing console: assigned checklists.', pt: 'Console inicial do Gestor Departamental: checklists atribuídos.' } }
+        ] },
+        { h: 'Bifurcação de acessos', ps: [
+          'Durante a validação em média fidelidade emergiu um requisito com impacto direto no modelo de segurança e governança. As primeiras sessões sugeriam uma estrutura de cinco níveis, mas uma auditoria interna sobre sustentabilidade de longo prazo evidenciou uma discrepância: checklists departamentais e corporativos seguem trajetórias de validação diferentes.',
+          'Para acomodar essa divergência, o papel de Secretaria foi bifurcado em dois perfis. Avaliações departamentais exigem apreciação concorrente em ambos os níveis para garantir acurácia na origem; auditorias corporativas são verificadas exclusivamente pela Secretaria Corporativa, simplificando a governança em alto nível.',
+          'Do ponto de vista de UX, a bifurcação reduziu ruído informacional: cada perfil passou a operar sobre um dataset curado, evitando que o nível Master se tornasse gargalo e preservando um ciclo de validação eficiente.'
+        ], figs: [
+          { src: 'uploads/6_fDpN2R6OSgm_9EBw69cpaw.webp', cap: { en: 'Approval chain with the Secretariat split into Division and Corporate.', pt: 'Cadeia de aprovação com a Secretaria bifurcada em Divisão e Corporativa.' } },
+          { src: 'uploads/7_dOH6f5Mde5SUwLog1ZDxtw.webp', cap: { en: 'Original chain, before the Secretariat bifurcation.', pt: 'Cadeia original, antes da bifurcação da Secretaria.' } }
+        ] },
+        { h: 'Visualização de dados', ps: [
+          'Na transição para alta fidelidade, o foco passou a calibrar a interface ao modelo mental das pessoas usuárias, com ajustes na navegação global e na lógica de filtros para suportar datasets densos. Realizamos uma auditoria completa de jornadas, removendo etapas redundantes, e refinamos paleta, iconografia e tipografia sob princípios de Clean UI para reforçar legibilidade, confiança e autoridade sistêmica.',
+          'No nível de componentes, otimizamos modais e data chips, reduzindo um paredão de texto a sinais escaneáveis que aceleram decisões executivas. Chips codificados por cor permitiram management by exception, deixando o Master Admin priorizar entradas não conformes em um volume alto de dados.'
+        ], figs: [
+          { src: 'uploads/8_Prl6VDKdRd0jCif6c-DcZA.webp', cap: { en: 'Checklist administration table with status and traceability chips.', pt: 'Tabela de administração de checklists com chips de status e rastreabilidade.' } },
+          { src: 'uploads/9_Dny_l-wtI8AHNncHenpNig.webp', cap: { en: 'Departmental answering flow and the tier console side by side.', pt: 'Fluxo de resposta departamental e o console do nível, lado a lado.' } }
+        ] },
+        { h: 'Trade-offs táticos', ps: [
+          'O sucesso dependia da transição de um fluxo legado fragmentado, baseado em planilhas, para um ecossistema unificado centrado em um componente de grid. Meu conceito inicial priorizava fluxos de input individualizados, mas a escala operacional de mais de 200 itens exigiu o pivô para um grid modular.',
+          'A solução integrou auto-save assíncrono, acompanhamento persistente de progresso e protocolos de reset com confirmação, mitigando carga cognitiva e protegendo a integridade dos dados em ciclos longos de avaliação.'
+        ], bullets: [
+          { k: 'Auto-save', t: 'Salvamento assíncrono e indicadores de progresso para reduzir ansiedade e evitar perda de dados.' },
+          { k: 'Ações em lote', t: 'Validação em massa para aumentar o throughput operacional em checklists de 200+ itens.' },
+          { k: 'Reset contextual', t: 'Reiniciar escopos específicos sem comprometer a integridade do dataset como um todo.' }
+        ]},
+        { h: 'A solução', ps: [
+          'O ecossistema entregue evoluiu para um motor de compliance centralizado, capaz de orquestrar e automatizar ciclos de auditoria corporativa, substituindo um fluxo legado fragmentado e dependente de planilhas. A plataforma acomodou acessos multinível e cadências recorrentes de auditoria em um ambiente unificado.',
+          'A arquitetura foi ancorada em um framework granular de permissões em sete níveis, mapeando papéis a responsabilidades operacionais definidas — da entrada primária de dados à revisão por pares e à síntese executiva. Isso garantiu aderência à topologia estrutural da organização, preservando a soberania dos dados e restringindo informação sensível às pessoas autorizadas em cada etapa de validação.',
+          'Modularizar o grid em um componente master com processamento em lote consolidou a lógica de negócio em uma única fonte de verdade: em vez de construir visões sob medida por perfil, a engenharia passou a usar um componente configurável que atende múltiplos fluxos — e as correções se propagam uniformemente pela aplicação.'
+        ], figs: [
+          { src: 'uploads/10_Ae-EvJa7OdxcLfZIXlVxDQ.webp', cap: { en: 'Secretariat review and the consolidated multi-division grid.', pt: 'Revisão da Secretaria e o grid consolidado entre divisões.' } },
+          { src: 'uploads/11_DJ0loiFeD6yMRFlpZ0IK1Q.webp', cap: { en: 'Master grid component: single answer column.', pt: 'Componente de grid master: coluna única de resposta.' } },
+          { src: 'uploads/12_wvmmKa3Wg6qkwUH1LEYllg.webp', cap: { en: 'Same component with cross-permission columns.', pt: 'Mesmo componente com colunas entre permissões.' } }
+        ] },
+        { h: 'Reflexões', ps: [
+          'Arquitetar um ecossistema de compliance enterprise reforçou um aprendizado crítico: em contextos de Enterprise UX, decisões de design precisam estar estritamente alinhadas às estruturas organizacionais e aos protocolos de governança.',
+          'O modelamento de fluxos assistido por IA acelerou a validação da lógica central antes do investimento em UI de alta fidelidade; ainda assim, sem uma base rigorosa de arquitetura da informação e diretrizes de governança, metodologias orientadas por IA se tornam insustentáveis.'
+        ]}
+      ]
+    }
+  },
+  {
+    id: 'w2', num: '02', year: '2025',
+    title: { en: "Women's Safety App", pt: 'App de Segurança para a Mulher' },
+    tags: { en: 'Govtech · Accessibility', pt: 'Govtech · Acessibilidade' },
+    read: { en: '9 min read', pt: '9 min de leitura' },
+    desc: {
+      en: 'A mission-critical mobile alert for women with active police reports — stealth UI, silent triggers and a real-time feedback loop with the Municipal Guard.',
+      pt: 'Um alerta mobile crítico para mulheres com boletim de ocorrência ativo — UI camuflada, acionamento silencioso e feedback em tempo real com a Guarda Municipal.'
+    },
+    kicker: {
+      en: 'PRODUCT DESIGN · UX STRATEGY · GOVTECH · ACCESSIBILITY · LEAD PRODUCT DESIGNER',
+      pt: 'PRODUCT DESIGN · ESTRATÉGIA DE UX · GOVTECH · ACESSIBILIDADE · LEAD PRODUCT DESIGNER'
+    },
+    intro: {
+      en: 'A mobile application developed in 2025 for a Govtech specializing in digital solutions for municipal public safety, enabling women with active police reports to alert the Municipal Guard during critical risk situations.',
+      pt: 'Aplicativo mobile desenvolvido em 2025 para uma Govtech especializada em soluções digitais de segurança pública municipal, permitindo que mulheres com boletim de ocorrência ativo acionem a Guarda Municipal em situações críticas de risco.'
+    },
+    meta: {
+      en: [{k:'Role',v:'Lead Product Designer'},{k:'Year',v:'2025'},{k:'Sector',v:'Public safety'},{k:'Scope',v:'Four weeks'}],
+      pt: [{k:'Papel',v:'Lead Product Designer'},{k:'Ano',v:'2025'},{k:'Setor',v:'Segurança pública'},{k:'Escopo',v:'Quatro semanas'}]
+    },
+    sections: {
+      en: [
+        { h: 'Context', ps: [
+          'The brief required a platform enabling women with active police reports to alert the Municipal Guard during critical risk situations. The project was integrated into a broader organizational ecosystem for the Guard, being designed simultaneously by the team.',
+          'As Lead Product Designer in a high-velocity environment, I collaborated directly with the Tech Lead to deliver this mission-critical solution within a four-week timeframe. My responsibilities spanned end-to-end product strategy through final high-fidelity interactive design.'
+        ]},
+        { h: 'Problem', ps: [
+          'As part of a larger institutional delivery, the project was bound by significant scope, technical and business constraints. As design lead, I facilitated the initial stakeholder session to qualitatively validate research-based hypotheses and refine the roadmap.',
+          'Through discovery it became clear that the core challenge extended beyond the alert mechanism itself: it resided in response latency and the lack of real-time feedback for users in a state of panic. I identified the systemic fragmentation between the mobile application and the Guard\'s dispatch system as the primary UX risk of the project.'
+        ], bullets: [
+          { k: 'What', t: 'Lack of safety for women with pre-existing police reports.' },
+          { k: 'Who', t: 'Women in risk situations with active police reports.' },
+          { k: 'Where', t: 'Municipal Guard service area; product solved via mobile application.' },
+          { k: 'Why', t: 'The Municipal Guard needs to access and monitor end-users in risk situations related to police reports.' },
+          { k: 'When', t: 'Irregularly — whenever a woman is in danger and needs to alert dispatch.' }
+        ] },
+        { h: 'Process', ps: [
+          'The initial scope defined three primary user flows: login, home and emergency activation. To structure solutions within the briefing constraints, I identified opportunities for friction mitigation through desk research, benchmarking and cross-functional technical validation, prioritizing usability in high-stress scenarios, perceived system reliability and reduction of cognitive load.',
+          'Before design, I ran cross-functional alignment sessions with the Tech Lead and the designer leading the parallel Municipal Guard platform — mapping how panic triggers and audio captures would surface inside the Guard\'s system, validating the scalability of the component architecture, and synchronizing nomenclature and system conventions.',
+          'To navigate the compressed four-week timeline we established a Shared Component Library, securing systemic cohesion and streamlining the transition to engineering while maintaining visual integrity across products.'
+        ]},
+        { h: 'Benchmarking', ps: [
+          'The second stage mapped existing safety platforms, benchmarking Mulher Segura SP and Mulher Segura GO, prioritizing accessibility patterns under adverse conditions such as low-light environments and acute anxiety. Both use a crisis-oriented hub-and-spoke model, saturated palettes and oversized, high-contrast iconography.',
+          'Building on these insights I applied Jobs To Be Done and How Might We across three journey stages — Alert, Emergency and History — to diagnose flow bottlenecks and generate targeted solutions.'
+        ], bullets: [
+          { k: 'Alert', t: 'When I perceive suspicious behavior, I want to report it promptly and receive procedural guidance to regain control and ensure my safety.' },
+          { k: 'Emergency', t: 'When facing immediate danger, I want to initiate an alert instantly to ensure rapid response from security forces.' },
+          { k: 'History', t: 'After a critical incident, I want to access a record of the mitigation actions taken to facilitate legal proceedings or formalize reports.' }
+        ] , figStack: true, figs: [
+          { src: 'uploads/1-Benchmarking_ Functional review of Mulher Segura SP (left) and GO (right).png', cap: { en: 'Benchmarking: functional review of Mulher Segura SP (left) and GO (right).', pt: 'Benchmarking: revisão funcional dos apps Mulher Segura SP (esquerda) e GO (direita).' } },
+          { src: 'uploads/2_GRHZ2OL7UhmjrZHcMq16Lg.webp', cap: { en: 'Store review from a user of an existing safety app.', pt: 'Avaliação de uma usuária de um app de segurança existente, na loja.' } }
+        ] },
+        { h: 'Strategic levers', ps: [
+          'Following desk research and benchmarking, I structured six strategic levers bridging identified pain points with product solutions, ensuring every feature responded directly to the mapped usability and security challenges.'
+        ], bullets: [
+          { k: 'Assisted response', t: 'A Report Suspicious Behavior feature with direct chat to the Municipal Guard and contextual advice, turning the app into a real-time information hub — assisted security rather than purely reactive measures.' },
+          { k: 'Support network', t: 'A protection ecosystem spanning psychological, social and judicial spheres, connecting public agencies and NGOs to fill the post-incident support gap.' },
+          { k: 'Geofencing', t: 'A passive security layer automating alerts based on proximity to aggressors or pre-defined danger zones, reducing reliance on manual interaction.' },
+          { k: 'Silent trigger', t: 'Activation via gestures or keywords, since fine motor skills are severely compromised under extreme stress — discreet signaling that also resolves accessibility gaps.' },
+          { k: 'Data custody', t: 'Post-incident records designed as unalterable legal evidence, protected by native biometric or phone authentication and exportable for judicial or therapeutic use.' },
+          { k: 'Stealth design', t: '100% of analyzed apps used saturated pink or purple palettes, ignoring the danger of high visibility in risk contexts. I established a camouflaged UI as a core visual guideline.' }
+        ]},
+        { h: 'V1 definition', ps: [
+          'During alignment I drove a visual paradigm shift by contesting market-standard pink palettes with benchmark data, demonstrating that a camouflaged interface would mitigate physical exposure risks in high-stakes environments. This secured the adoption of Stealth Design as a competitive differentiator, and geofencing plus the minimalist UI were incorporated into the MVP after client validation.',
+          'In the Proximity Risk flow, address management was moved offline — location data must be updated in person through the official reporting authorities. To optimize the navigational footprint, Audio History was integrated directly into the recording flow as sub-navigation, secured by native biometric authentication.',
+          'The resulting V1 focused on immediate risk reduction: panic triggers with automatic location sharing, continuous one-minute audio recording and Live Status confirmation loops. Advanced features such as electronic monitor integration were deferred to future cycles.'
+        ] , figs: [
+          { src: 'uploads/3-Preliminary Information Architecture (Pre-Alignment Discovery).png', cap: { en: 'Preliminary information architecture, before alignment.', pt: 'Arquitetura da informação preliminar, antes do alinhamento.' } },
+          { src: 'uploads/4-Validated V1 Information Architecture (MVP Scope).png', cap: { en: 'Validated V1 information architecture — MVP scope.', pt: 'Arquitetura da informação validada da V1 — escopo do MVP.' } }
+        ] },
+        { h: 'Design execution', ps: [
+          'I established a strategic pivot during refinement of high-priority flows such as audio recording and proximity alerts. The initial architecture followed standard sub-page navigation, adhering to Jakob\'s Law to leverage familiar mental models — but this traditional pattern introduced critical friction during crisis scenarios.',
+          'In high-stress environments, maintaining a rapid interaction pace aligned with the Doherty Threshold is essential to prevent cognitive overload and decision paralysis. I restructured these interactions into bottom sheets rather than full-screen transitions, keeping the user within their immediate context and minimizing the perception of waiting during a life-critical event.',
+          'By applying Fitts\'s Law, I placed vital triggers within the natural thumb zone to ensure accessibility and speed. These refinements were anchored in empirical evidence from benchmarking and desk research rather than assumptions.'
+        ] , figs: [
+          { src: 'uploads/5-Initial Concept_ Standard Navigation.png', cap: { en: 'Initial concept: standard sub-page navigation.', pt: 'Conceito inicial: navegação padrão por subpáginas.' } },
+          { src: 'uploads/6-Optimized V1_ Interactive Bottom-sheets.png', cap: { en: 'Optimized V1: interactive bottom sheets.', pt: 'V1 otimizada: bottom sheets interativos.' } }
+        ] },
+        { h: 'Accessibility', ps: [
+          'Core WCAG 2.1/2.2 guidelines were integrated into the solution, specifically addressing high-stress scenarios and acute physiological responses.'
+        ], bullets: [
+          { k: 'Contrast 1.4.3', t: 'A specialized Stealth Design palette maintaining a 4.5:1 ratio for text and functional components — neutralizing visibility for third parties while preserving legibility for the beneficiary.' },
+          { k: 'Target size 2.5.8', t: 'Activation cards and the panic trigger engineered with expanded touch areas, mitigating precision failures caused by involuntary tremors or acute motor stress.' },
+          { k: 'Status 4.1.3', t: 'The Live Status card structured as a programmatic status message, communicating incident progress without requiring a change of focus.' },
+          { k: 'Auth 3.3.9', t: 'Native device authentication — biometrics, FaceID or the existing passcode — eliminating cognitive function tests such as memorizing app-specific credentials.' }
+        ] , figPlan: [{ after: 99, rows: [{ figs: [0, 1], w: 400 }, { figs: [2], w: 560 }] }], figs: [
+          { src: 'uploads/7_dxXGLZjiy_KinWuBZylIUQ.webp', cap: { en: 'Live Status components in light mode.', pt: 'Componentes de Live Status em light mode.' } },
+          { src: 'uploads/8-Live Status Components_ Dark Mode.png', cap: { en: 'Live Status components in dark mode.', pt: 'Componentes de Live Status em dark mode.' } },
+          { src: 'uploads/9_hZxIB44dmo-K-p-TdEwzSQ.webp', cap: { en: 'Native device authentication in both modes.', pt: 'Autenticação nativa do dispositivo nos dois modos.' } }
+        ] },
+        { h: 'The solution', ps: [
+          'The final deliverable is a high-fidelity system designed for mission-critical reliability, encompassing three core flows — Login, Home and Alert Trigger — fully optimized for light and dark modes. Dark Mode was architected as a Stealth Design requirement to minimize the device\'s light emission in high-risk, low-light scenarios, reducing the user\'s visual signature.',
+          'The Home screen is based on the hub-and-spoke model, centralizing core functionality for high-stress scenarios with absolute clarity regarding incident status. The alert trigger was moved from a 3D aesthetic — which introduced unnecessary cognitive friction — to a 2D flat execution, preserving its oversized scale and position slightly above center for high affordance.',
+          'The audio recorder captures a single continuous minute with no pause or edit, safeguarding forensic integrity: a dynamic countdown starts at 1:00, users can terminate manually, and the interface deliberately prevents resuming or appending. Files are archived in an authenticated history, keeping evidence admissible for legal and municipal authorities.'
+        ] , figPlan: [
+          { after: 1, rows: [{ figs: [0], w: 860 }] },
+          { after: 2, proto: 'alert', rows: [{ figs: [2], w: 520 }, { figs: [1], w: 520 }] },
+          { after: 3, rows: [{ figs: [4], w: 780 }, { figs: [5, 6], w: 380 }] }
+        ], figs: [
+          { src: 'uploads/10_FkMfA_2fGJVpYx0NhEClqQ.webp', cap: { en: 'Home in light and dark mode, hub-and-spoke model.', pt: 'Home em light e dark mode, modelo hub-and-spoke.' } },
+          { src: 'uploads/11-Alert Trigger Original Component_ 3D Representation.png', cap: { en: 'Original alert trigger: 3D representation.', pt: 'Botão de acionamento original: representação 3D.' } },
+          { src: 'uploads/12_F32B3xkkEopRq-o3A2c6nw.webp', cap: { en: 'Alert trigger reworked as a 2D flat component.', pt: 'Acionamento refeito como componente 2D flat.' } },
+          { src: 'uploads/13_tsiEa7H0nE_wu-fzm_xlMw.webp', cap: { en: 'Alert Trigger screen in light and dark mode.', pt: 'Tela de acionamento em light e dark mode.' } },
+          { src: 'uploads/14-Audio Recorder Flow in Light Mode.png', cap: { en: 'Audio recorder flow in light mode, with authentication.', pt: 'Fluxo do gravador de áudio em light mode, com autenticação.' } },
+          { src: 'uploads/15.png', cap: { en: 'Recorder component in light mode.', pt: 'Componente do gravador em light mode.' } },
+          { src: 'uploads/16_0Kj9GlUgtzERzlDHj4DK0w.webp', cap: { en: 'Recorder component in dark mode.', pt: 'Componente do gravador em dark mode.' } }
+        ] },
+        { h: 'Reflections', ps: [
+          'The solution\'s efficacy was qualitatively verified through Design Critique sessions with key stakeholders and technical leadership, earning commendation for high perceived reliability and implementation feasibility within the Municipal Guard\'s infrastructure.',
+          'Leading this project reinforced the necessity of designing for high-stakes environments, where accessibility and cognitive load reduction transcend best practices — they are non-negotiable system requirements.',
+          'Operating within the public sector provided critical insights into institutional design, where product decisions are heavily dictated by regulatory frameworks, operational limitations and multi-layered stakeholder landscapes. Active listening, negotiation and strategic design communication proved vital in synchronizing UX, engineering and business objectives.'
+        ]}
+      ],
+      pt: [
+        { h: 'Contexto', ps: [
+          'O briefing pedia uma plataforma que permitisse a mulheres com boletim de ocorrência ativo acionar a Guarda Municipal em situações críticas de risco. O projeto integrava um ecossistema organizacional mais amplo da Guarda, desenhado simultaneamente pelo time.',
+          'Como Lead Product Designer em um ambiente de alta velocidade, colaborei diretamente com o Tech Lead para entregar essa solução crítica em quatro semanas. Minhas responsabilidades foram da estratégia de produto ponta a ponta até o design interativo final em alta fidelidade.'
+        ]},
+        { h: 'Problema', ps: [
+          'Como parte de uma entrega institucional maior, o projeto tinha restrições relevantes de escopo, técnicas e de negócio. Como líder de design, conduzi a primeira sessão com stakeholders para validar qualitativamente as hipóteses da pesquisa e refinar o roadmap.',
+          'No discovery ficou claro que o desafio central ia além do mecanismo de alerta: estava na latência de resposta e na ausência de feedback em tempo real para quem está em pânico. Identifiquei a fragmentação sistêmica entre o aplicativo e o sistema de despacho da Guarda como o principal risco de UX do projeto.'
+        ], bullets: [
+          { k: 'O quê', t: 'Falta de segurança para mulheres com boletim de ocorrência prévio.' },
+          { k: 'Quem', t: 'Mulheres em situação de risco com boletim de ocorrência ativo.' },
+          { k: 'Onde', t: 'Área de atuação da Guarda Municipal; produto resolvido via aplicativo mobile.' },
+          { k: 'Por quê', t: 'A Guarda Municipal precisa acessar e monitorar usuárias em situação de risco relacionada aos boletins.' },
+          { k: 'Quando', t: 'De forma irregular — sempre que uma mulher está em perigo e precisa acionar o despacho.' }
+        ] },
+        { h: 'Processo', ps: [
+          'O escopo inicial definia três fluxos principais: login, home e acionamento de emergência. Para estruturar soluções dentro das restrições do briefing, identifiquei oportunidades de mitigação de atrito por desk research, benchmarking e validação técnica cross-funcional, priorizando usabilidade em cenários de alto estresse, confiabilidade percebida e redução de carga cognitiva.',
+          'Antes do design, conduzi sessões de alinhamento com o Tech Lead e com a designer responsável pela plataforma paralela da Guarda — mapeando como acionamentos de pânico e capturas de áudio apareceriam no sistema da Guarda, validando a escalabilidade da arquitetura de componentes e sincronizando nomenclatura e convenções.',
+          'Para dar conta das quatro semanas, estabelecemos uma biblioteca de componentes compartilhada, garantindo coesão sistêmica e um handoff mais direto para engenharia, sem perder integridade visual entre os produtos.'
+        ]},
+        { h: 'Benchmarking', ps: [
+          'A segunda etapa mapeou plataformas de segurança existentes, com benchmarking de Mulher Segura SP e Mulher Segura GO, priorizando padrões de acessibilidade em condições adversas, como ambientes de pouca luz e ansiedade aguda. Ambas usam modelo hub-and-spoke orientado a crise, paletas saturadas e iconografia superdimensionada de alto contraste.',
+          'A partir desses insights apliquei Jobs To Be Done e How Might We nas três etapas da jornada — Alerta, Emergência e Histórico — para diagnosticar gargalos e gerar soluções direcionadas.'
+        ], bullets: [
+          { k: 'Alerta', t: 'Quando percebo um comportamento suspeito, quero reportá-lo rapidamente e receber orientação para retomar o controle e garantir minha segurança.' },
+          { k: 'Emergência', t: 'Diante de perigo imediato, quero acionar um alerta instantaneamente para garantir resposta rápida das forças de segurança.' },
+          { k: 'Histórico', t: 'Depois de um incidente crítico, quero acessar o registro das ações tomadas para facilitar processos legais ou formalizar denúncias.' }
+        ] , figStack: true, figs: [
+          { src: 'uploads/1-Benchmarking_ Functional review of Mulher Segura SP (left) and GO (right).png', cap: { en: 'Benchmarking: functional review of Mulher Segura SP (left) and GO (right).', pt: 'Benchmarking: revisão funcional dos apps Mulher Segura SP (esquerda) e GO (direita).' } },
+          { src: 'uploads/2_GRHZ2OL7UhmjrZHcMq16Lg.webp', cap: { en: 'Store review from a user of an existing safety app.', pt: 'Avaliação de uma usuária de um app de segurança existente, na loja.' } }
+        ] },
+        { h: 'Alavancas estratégicas', ps: [
+          'Após desk research e benchmarking, estruturei seis alavancas estratégicas conectando dores identificadas a soluções de produto, garantindo que cada funcionalidade respondesse diretamente aos desafios de usabilidade e segurança mapeados.'
+        ], bullets: [
+          { k: 'Resposta assistida', t: 'A funcionalidade Reportar Comportamento Suspeito, com chat direto com a Guarda Municipal e orientação contextual, transforma o app em um hub de informação em tempo real — segurança assistida, e não apenas reativa.' },
+          { k: 'Rede de apoio', t: 'Um ecossistema de proteção nas esferas psicológica, social e jurídica, conectando órgãos públicos e ONGs para preencher a lacuna de suporte pós-incidente.' },
+          { k: 'Geofencing', t: 'Camada passiva de segurança que automatiza alertas por proximidade a agressores ou zonas de risco predefinidas, reduzindo a dependência de interação manual.' },
+          { k: 'Acionamento silencioso', t: 'Ativação por gestos ou palavras-chave, já que a coordenação motora fina fica severamente comprometida sob estresse extremo — sinalização discreta que também resolve lacunas de acessibilidade.' },
+          { k: 'Custódia de dados', t: 'Registros pós-incidente desenhados como prova legal inalterável, protegidos por autenticação biométrica nativa e exportáveis para uso judicial ou terapêutico.' },
+          { k: 'Stealth design', t: '100% dos aplicativos analisados usavam paletas saturadas em rosa ou roxo, ignorando o perigo da alta visibilidade em contextos de risco. Estabeleci a UI camuflada como diretriz visual central.' }
+        ]},
+        { h: 'Definição da V1', ps: [
+          'No alinhamento, conduzi uma virada de paradigma visual contestando as paletas rosas padrão de mercado com dados de benchmarking, demonstrando que uma interface camuflada mitigaria riscos de exposição física em ambientes críticos. Isso garantiu a adoção do Stealth Design como diferencial competitivo, e o geofencing junto da UI minimalista entraram no MVP após validação com o cliente.',
+          'No fluxo de Risco por Proximidade, a gestão de endereços passou a ser offline — os dados de localização precisam ser atualizados presencialmente junto aos órgãos oficiais. Para otimizar a navegação, o Histórico de Áudio foi integrado diretamente ao fluxo de gravação como subnavegação, protegido por autenticação biométrica nativa.',
+          'A V1 resultante focou na redução imediata de risco: acionamento de pânico com compartilhamento automático de localização, gravação contínua de um minuto e loops de confirmação via Live Status. Funcionalidades avançadas, como integração com monitoramento eletrônico, ficaram para ciclos futuros.'
+        ] , figs: [
+          { src: 'uploads/3-Preliminary Information Architecture (Pre-Alignment Discovery).png', cap: { en: 'Preliminary information architecture, before alignment.', pt: 'Arquitetura da informação preliminar, antes do alinhamento.' } },
+          { src: 'uploads/4-Validated V1 Information Architecture (MVP Scope).png', cap: { en: 'Validated V1 information architecture — MVP scope.', pt: 'Arquitetura da informação validada da V1 — escopo do MVP.' } }
+        ] },
+        { h: 'Execução do design', ps: [
+          'Estabeleci um pivô estratégico no refinamento de fluxos prioritários, como gravação de áudio e alertas de proximidade. A arquitetura inicial seguia navegação padrão por subpáginas, aderente à Lei de Jakob para aproveitar modelos mentais familiares — mas esse padrão introduzia atrito crítico em cenários de crise.',
+          'Em ambientes de alto estresse, manter um ritmo rápido de interação, alinhado ao Doherty Threshold, é essencial para evitar sobrecarga cognitiva e paralisia de decisão. Reestruturei essas interações em bottom sheets no lugar de transições full-screen, mantendo a usuária no contexto imediato e minimizando a percepção de espera em um evento de risco de vida.',
+          'Aplicando a Lei de Fitts, posicionei os acionamentos vitais na zona natural do polegar para garantir acessibilidade e velocidade. Esses refinamentos foram ancorados em evidência empírica de benchmarking e desk research, não em suposições.'
+        ] , figs: [
+          { src: 'uploads/5-Initial Concept_ Standard Navigation.png', cap: { en: 'Initial concept: standard sub-page navigation.', pt: 'Conceito inicial: navegação padrão por subpáginas.' } },
+          { src: 'uploads/6-Optimized V1_ Interactive Bottom-sheets.png', cap: { en: 'Optimized V1: interactive bottom sheets.', pt: 'V1 otimizada: bottom sheets interativos.' } }
+        ] },
+        { h: 'Acessibilidade', ps: [
+          'Diretrizes centrais da WCAG 2.1/2.2 foram integradas à solução, endereçando especificamente cenários de alto estresse e respostas fisiológicas agudas.'
+        ], bullets: [
+          { k: 'Contraste 1.4.3', t: 'Paleta especializada do Stealth Design mantendo razão de 4.5:1 em textos e componentes funcionais — neutraliza a visibilidade para terceiros preservando a legibilidade para a usuária.' },
+          { k: 'Área de toque 2.5.8', t: 'Cards de acionamento e botão de pânico com áreas de toque ampliadas, mitigando falhas de precisão causadas por tremores involuntários ou estresse motor agudo.' },
+          { k: 'Status 4.1.3', t: 'O card Live Status estruturado como mensagem de status programática, comunicando o andamento do incidente sem exigir mudança de foco.' },
+          { k: 'Autenticação 3.3.9', t: 'Autenticação nativa do dispositivo — biometria, FaceID ou senha do aparelho — eliminando testes de função cognitiva, como memorizar credenciais específicas do app.' }
+        ] , figPlan: [{ after: 99, rows: [{ figs: [0, 1], w: 400 }, { figs: [2], w: 560 }] }], figs: [
+          { src: 'uploads/7_dxXGLZjiy_KinWuBZylIUQ.webp', cap: { en: 'Live Status components in light mode.', pt: 'Componentes de Live Status em light mode.' } },
+          { src: 'uploads/8-Live Status Components_ Dark Mode.png', cap: { en: 'Live Status components in dark mode.', pt: 'Componentes de Live Status em dark mode.' } },
+          { src: 'uploads/9_hZxIB44dmo-K-p-TdEwzSQ.webp', cap: { en: 'Native device authentication in both modes.', pt: 'Autenticação nativa do dispositivo nos dois modos.' } }
+        ] },
+        { h: 'A solução', ps: [
+          'A entrega final é um sistema de alta fidelidade desenhado para confiabilidade crítica, com três fluxos centrais — Login, Home e Acionamento — otimizados para light e dark mode. O Dark Mode foi arquitetado como requisito de Stealth Design, minimizando a emissão de luz do aparelho em cenários de risco e pouca luz e reduzindo a assinatura visual da usuária.',
+          'A Home se baseia no modelo hub-and-spoke, centralizando as funções essenciais para cenários de alto estresse com clareza absoluta sobre o status do incidente. O botão de acionamento saiu de uma estética 3D — que introduzia atrito cognitivo desnecessário — para uma execução 2D flat, preservando escala ampliada e posição levemente acima do centro para alta affordance.',
+          'O gravador captura um minuto contínuo, sem pausa ou edição, protegendo a integridade forense: o contador começa em 1:00, a usuária pode encerrar manualmente e a interface impede retomar ou complementar o arquivo. Os registros ficam em um histórico autenticado, mantendo a prova admissível para autoridades legais e municipais.'
+        ] , figPlan: [
+          { after: 1, rows: [{ figs: [0], w: 860 }] },
+          { after: 2, proto: 'alert', rows: [{ figs: [2], w: 520 }, { figs: [1], w: 520 }] },
+          { after: 3, rows: [{ figs: [4], w: 780 }, { figs: [5, 6], w: 380 }] }
+        ], figs: [
+          { src: 'uploads/10_FkMfA_2fGJVpYx0NhEClqQ.webp', cap: { en: 'Home in light and dark mode, hub-and-spoke model.', pt: 'Home em light e dark mode, modelo hub-and-spoke.' } },
+          { src: 'uploads/11-Alert Trigger Original Component_ 3D Representation.png', cap: { en: 'Original alert trigger: 3D representation.', pt: 'Botão de acionamento original: representação 3D.' } },
+          { src: 'uploads/12_F32B3xkkEopRq-o3A2c6nw.webp', cap: { en: 'Alert trigger reworked as a 2D flat component.', pt: 'Acionamento refeito como componente 2D flat.' } },
+          { src: 'uploads/13_tsiEa7H0nE_wu-fzm_xlMw.webp', cap: { en: 'Alert Trigger screen in light and dark mode.', pt: 'Tela de acionamento em light e dark mode.' } },
+          { src: 'uploads/14-Audio Recorder Flow in Light Mode.png', cap: { en: 'Audio recorder flow in light mode, with authentication.', pt: 'Fluxo do gravador de áudio em light mode, com autenticação.' } },
+          { src: 'uploads/15.png', cap: { en: 'Recorder component in light mode.', pt: 'Componente do gravador em light mode.' } },
+          { src: 'uploads/16_0Kj9GlUgtzERzlDHj4DK0w.webp', cap: { en: 'Recorder component in dark mode.', pt: 'Componente do gravador em dark mode.' } }
+        ] },
+        { h: 'Reflexões', ps: [
+          'A eficácia da solução foi verificada qualitativamente em sessões de Design Critique com stakeholders-chave e liderança técnica, com destaque para a alta confiabilidade percebida e a viabilidade de implementação na infraestrutura da Guarda Municipal.',
+          'Liderar este projeto reforçou a necessidade de desenhar para ambientes críticos, onde acessibilidade e redução de carga cognitiva deixam de ser boas práticas e passam a ser requisitos inegociáveis de sistema.',
+          'Atuar no setor público trouxe aprendizados sobre design institucional, em que decisões de produto são fortemente ditadas por marcos regulatórios, limitações operacionais e camadas múltiplas de stakeholders. Escuta ativa, negociação e comunicação estratégica de design foram vitais para sincronizar UX, engenharia e negócio.'
+        ]}
+      ]
+    }
+  },
+  {
+    id: 'w3', num: '03', year: '2025',
+    title: { en: 'Density Without Noise', pt: 'Densidade sem Ruído' },
+    tags: { en: 'Fintech · Data viz', pt: 'Fintech · Visualização de dados' },
+    read: { en: '10 min read', pt: '10 min de leitura' },
+    desc: {
+      en: 'High-density KPI and OKR dashboards redesigned for expert users across multiple access levels inside a fintech platform.',
+      pt: 'Dashboards densos de KPIs e OKRs redesenhados para usuários experts em múltiplos níveis de acesso dentro de uma fintech.'
+    },
+    kicker: {
+      en: 'PRODUCT DESIGN · UX STRATEGY · DATA VISUALIZATION · LEAD PRODUCT DESIGNER',
+      pt: 'PRODUCT DESIGN · ESTRATÉGIA DE UX · VISUALIZAÇÃO DE DADOS · LEAD PRODUCT DESIGNER'
+    },
+    intro: {
+      en: 'Developed in 2025 for a fintech, this project redesigned the analytics platform used daily by financial advisors and their teams for KPI-driven decision-making.',
+      pt: 'Desenvolvido em 2025 para uma fintech, este projeto redesenhou a plataforma de analytics usada diariamente por assessores financeiros e seus times para decisões orientadas por KPIs.'
+    },
+    meta: {
+      en: [{k:'Role',v:'Lead Product Designer'},{k:'Year',v:'2025'},{k:'Sector',v:'Fintech'},{k:'Scope',v:'Six core flows'}],
+      pt: [{k:'Papel',v:'Lead Product Designer'},{k:'Ano',v:'2025'},{k:'Setor',v:'Fintech'},{k:'Escopo',v:'Seis fluxos centrais'}]
+    },
+    sections: {
+      en: [
+        { h: 'Context', ps: [
+          'The legacy system — an internal desktop application — suffered from information architecture discrepancies and fragmented data visualizations. These issues hindered metric interpretation and significantly increased the cognitive load required for strategic analysis.',
+          'As Lead Product Designer in an Agile environment, I mitigated project risks working in direct partnership with the Founder/Product Manager and a fellow Product Designer, spearheading stakeholder workshops and strategic flow definitions to translate product decisions into visual design guidelines.'
+        ]},
+        { h: 'Problem', ps: [
+          'During discovery we mapped the pain points of the existing system with a key stakeholder who was also an active user. This dual role added complexity to decision-making, but allowed rapid alignment between business goals and the actual user experience.',
+          'The management system lacked alignment between its information architecture and the users\' mental models, resulting in operational inefficiency. Developed without a formal UX process, the platform had accumulated systemic friction in both navigation and data interpretation.'
+        ], bullets: [
+          { k: 'What', t: 'The system\'s underlying mental model is misaligned with its end users, resulting in increased cognitive load and inefficient navigation.' },
+          { k: 'Who', t: 'Fintech advisors and managers.' },
+          { k: 'Where', t: 'Brazil — Rio Grande do Sul, São Paulo and Curitiba.' },
+          { k: 'Why', t: 'Inconsistent information architecture and high cognitive load were hindering performance and decision speed.' },
+          { k: 'When', t: 'Daily use during strategic analysis scenarios.' }
+        ] },
+        { h: 'Process', ps: [
+          'Before kick-off I led an immersion phase mapping the ecosystem of fintechs and analytics platforms to identify data visualization patterns and conventions in high-density dashboards. The findings revealed a market gap: most solutions are designed for novice users, while only 42% of the sampled platforms — 3 out of 7 — were optimized for expert users, the primary audience of this project.',
+          'This phase also proved essential for understanding domain-specific nomenclature, metric conventions and data interpretation patterns, enabling stakeholder discussions within a vocabulary aligned with the product domain.',
+          'The scope defined from these discussions involved the redesign of six interdependent core flows, all based on analytical dashboards and structured across different levels of access permissions. As a platform supporting strategic decision-making, each flow carried high business criticality.'
+        ], bullets: [
+          { k: 'Filters', t: 'Filter organization misaligned with users\' mental models.' },
+          { k: 'Charts', t: 'Graph interpretations inconsistent with the analyses required for decision-making.' },
+          { k: 'Language', t: 'Inconsistent nomenclature across the platform.' },
+          { k: 'Structure', t: 'Bottlenecks in the information architecture.' }
+        ]},
+        { h: 'Mental model', ps: [
+          'In analytical platforms, the way each metric is presented directly impacts the user\'s ability to interpret information and make decisions. During discovery we explored each system flow in depth: how metrics were calculated, which data points were prioritized, and how different permission levels should access and interpret this information.',
+          'We adopted a flow-by-flow approach following the navigation structure previously implemented by the client, deepening business rules and their visual implications in each session. In the Performance flow I used paper wireframes to quickly translate a complex mental model into interaction structures, then evolved them into mid-fidelity Figma prototypes for continuous validation.',
+          'A clear example was the Monthly Acquisition component: the underlying business rule required representing negative values along the x-axis. Ignoring the negative side of the zero line would compromise data integrity, so the chart was adjusted to support acquisition volatility, ensuring technical accuracy for financial decision-making.'
+        ] , figPlan: [
+          { after: 2, rows: [{ figs: [0], w: 720 }] },
+          { after: 3, rows: [{ figs: [1], w: 780 }] }
+        ], figs: [
+          { src: 'uploads/1-analyticsdraw.png', cap: { en: 'Paper wireframes for the Performance flow.', pt: 'Wireframes em papel do fluxo de Performance.' } },
+          { src: 'uploads/2-monthlyacquisition.png', cap: { en: 'Monthly Acquisition Evolution: negative values along the x-axis.', pt: 'Evolução da Captação Mensal: valores negativos no eixo x.' } }
+        ] },
+        { h: 'Technical validation', ps: [
+          'Screens were evaluated in Design Critique sessions bringing together the stakeholder-user and the Tech Lead responsible for implementation, validating technical feasibility, component consistency and accessibility. Whenever possible we prioritized the existing component library, proposing targeted enhancements when clarity could improve.'
+        ], bullets: [
+          { k: 'Text', t: 'Textual representations of data below charts for screen readers.' },
+          { k: 'Disclosure', t: 'Tooltips and drawers making implicit information explicit.' },
+          { k: 'Patterns', t: 'Shapes and patterns in legends to reinforce data differentiation beyond color.' },
+          { k: 'Contrast', t: 'Adequate contrast between colors and visual elements.' }
+        ] , figPlan: [{ after: 99, rows: [{ figs: [0], w: 900 }] }], figs: [
+          { src: 'uploads/3-churn.png', cap: { en: 'Churn drawer with calculation breakdown and textual description.', pt: 'Drawer de Churn com detalhamento de cálculo e descrição textual.' } }
+        ] },
+        { h: 'Wallet flow', ps: [
+          'The interactive table in the Wallet flow serves as the analytical core of the platform, concentrating a large portion of the comparative analyses performed by advisors. Data was organized into tabs to segment complexity, and drag-and-drop plus a Column Manager let advisors customize their working view.',
+          'The challenge: the fixed first column — essential for identifying groups — occupied a significant portion of the viewport on lower-resolution devices, compromising visibility of the comparative metrics that are the core of the analysis. The solution was a collapse/expand mechanism for the group identification column.',
+          'Trade-off: we prioritized task efficiency over context persistence. The minor interaction cost of an extra click freed space for up to three additional data columns, reducing horizontal scrolling and improving scanability — validated for an expert analytical profile, where simultaneous visibility of as many KPIs as possible delivers greater value.'
+        ] , figs: [
+          { src: 'uploads/5-tablecomponent.png', cap: { en: 'Metric Comparison table with collapsible identification column.', pt: 'Tabela de Comparação de Métricas com coluna de identificação colapsável.' } }
+        ] },
+        { h: 'OKR flows', ps: [
+          'Managerial OKRs: managing a massive volume of OKR data without causing analysis paralysis. We structured navigation with tabs — a strategic choice preserving continuity with the previous platform\'s mental model — and used side drawers for technical details and formulas. Progressive disclosure kept the primary interface focused on macro-level results while offering depth on demand, avoiding context switching and minimizing unnecessary data fetching.',
+          'Executive OKRs: the primary need was cross-team comparison, so I proposed a competitive ranking inspired by leaderboard structures, centered on the delta — the absolute gap to the next performance tier. A technical table below the ranking provides nominal and percentage metrics, and clicking a team opens a side drawer with all specific OKRs and real-time status.',
+          'Trade-off: the focus shifted toward actionable insight. Rather than merely reporting the status quo, the interface communicates the exact effort required to improve performance, enabling leadership to allocate resources toward teams closest to shifting tiers.'
+        ] , figPlan: [
+          { after: 1, rows: [{ figs: [0], w: 900 }] },
+          { after: 2, rows: [{ figs: [1], w: 900 }] }
+        ], figs: [
+          { src: 'uploads/6-Managerial OKRs flow - Comercial Intensity side drawer.png', cap: { en: 'Managerial OKRs: Comercial Intensity side drawer.', pt: 'OKRs gerenciais: side drawer de Intensidade Comercial.' } },
+          { src: 'uploads/10-Executive OKRs flow - Team Manhattan side drawer.png', cap: { en: 'Executive OKRs: Team Manhattan side drawer.', pt: 'OKRs executivos: side drawer do time Manhattan.' } }
+        ] },
+        { h: 'The solution', ps: [
+          'The platform was redesigned around clear data hierarchy, task-oriented organization and consistency in nomenclature and components across Performance, Wallet, Intensities, Managerial OKRs and Executive OKRs.'
+        ], bullets: [
+          { k: 'Scanability', t: 'Dashboards readable at a glance, with density serving analysis rather than decoration.' },
+          { k: 'Scalability', t: 'An architecture that holds as the company grows.' },
+          { k: 'Decisions', t: 'Data analysis oriented toward decision-making, not reporting.' },
+          { k: 'Consistency', t: 'Systemic coherence across flows and visualizations.' }
+        ] , figPlan: [{ after: 99, rows: [{ figs: [0], w: 900 }, { figs: [1], w: 900 }] }], figs: [
+          { src: 'uploads/7-OKR Cards Component - Market and Clients tab.png', cap: { en: 'OKR cards component, Market and Clients tab.', pt: 'Componente de cards de OKRs, aba Mercado e Clientes.' } },
+          { src: 'uploads/9-Teams OKRs Comparison component.png', cap: { en: 'Teams OKRs Comparison component.', pt: 'Componente de Comparação de OKRs entre times.' } }
+        ] },
+        { h: 'Reflections', ps: [
+          'This project consolidated my practice as a designer working within data-driven and strategy-oriented contexts, strengthening corporate diplomacy, leadership and strategic communication. I acted as a bridge between business, product and engineering — balancing operational needs, technical feasibility and experience quality.',
+          'The stakeholder-user consistently validated the reduction in cognitive load throughout the iterative process, highlighting improved clarity in data interpretation and increased efficiency navigating the platform.'
+        ]}
+      ],
+      pt: [
+        { h: 'Contexto', ps: [
+          'O sistema legado — uma aplicação desktop interna — tinha discrepâncias de arquitetura da informação e visualizações de dados fragmentadas. Isso dificultava a interpretação das métricas e aumentava significativamente a carga cognitiva exigida na análise estratégica.',
+          'Como Lead Product Designer em ambiente Agile, mitiguei riscos do projeto em parceria direta com o Founder/Product Manager e outra Product Designer, conduzindo workshops com stakeholders e a definição estratégica dos fluxos para traduzir decisões de produto em diretrizes de design visual.'
+        ]},
+        { h: 'Problema', ps: [
+          'No discovery, mapeamos as dores do sistema existente com um stakeholder que também era usuário ativo. Esse papel duplo adicionou complexidade à tomada de decisão, mas permitiu alinhamento rápido entre objetivos de negócio e a experiência real de uso.',
+          'O sistema de gestão não tinha alinhamento entre sua arquitetura da informação e os modelos mentais das pessoas usuárias, resultando em ineficiência operacional. Desenvolvida sem processo formal de UX, a plataforma acumulava atrito sistêmico tanto na navegação quanto na interpretação dos dados.'
+        ], bullets: [
+          { k: 'O quê', t: 'O modelo mental do sistema está desalinhado das pessoas usuárias, gerando aumento de carga cognitiva e navegação ineficiente.' },
+          { k: 'Quem', t: 'Assessores e gestores de uma fintech.' },
+          { k: 'Onde', t: 'Brasil — Rio Grande do Sul, São Paulo e Curitiba.' },
+          { k: 'Por quê', t: 'Arquitetura da informação inconsistente e alta carga cognitiva prejudicavam a performance e a velocidade de decisão.' },
+          { k: 'Quando', t: 'Uso diário em cenários de análise estratégica.' }
+        ] },
+        { h: 'Processo', ps: [
+          'Antes do kick-off conduzi uma imersão mapeando o ecossistema de fintechs e plataformas de analytics para identificar padrões de visualização e convenções em dashboards de alta densidade. Os achados revelaram uma lacuna de mercado: a maioria das soluções é desenhada para pessoas iniciantes, e apenas 42% das plataformas analisadas — 3 de 7 — eram otimizadas para usuários experts, o público principal deste projeto.',
+          'Essa etapa também foi essencial para entender nomenclatura de domínio, convenções de métricas e padrões de interpretação de dados, permitindo conversas com stakeholders em um vocabulário alinhado ao produto.',
+          'O escopo definido envolveu o redesign de seis fluxos centrais interdependentes, todos baseados em dashboards analíticos e estruturados em diferentes níveis de permissão. Como plataforma de apoio à decisão estratégica, cada fluxo tinha alta criticidade de negócio.'
+        ], bullets: [
+          { k: 'Filtros', t: 'Organização de filtros desalinhada dos modelos mentais das pessoas usuárias.' },
+          { k: 'Gráficos', t: 'Interpretações inconsistentes com as análises necessárias para decidir.' },
+          { k: 'Linguagem', t: 'Nomenclatura inconsistente ao longo da plataforma.' },
+          { k: 'Estrutura', t: 'Gargalos na arquitetura da informação.' }
+        ]},
+        { h: 'Modelo mental', ps: [
+          'Em plataformas analíticas, a forma como cada métrica é apresentada impacta diretamente a capacidade de interpretar informação e decidir. No discovery exploramos cada fluxo em profundidade: como as métricas eram calculadas, quais dados eram priorizados na análise e como diferentes níveis de permissão deveriam acessar e ler essas informações.',
+          'Adotamos uma abordagem fluxo a fluxo, seguindo a estrutura de navegação já implementada pelo cliente e aprofundando regras de negócio e suas implicações visuais em cada sessão. No fluxo de Performance usei wireframes em papel para traduzir rapidamente um modelo mental complexo em estruturas de interação, evoluindo depois para protótipos de média fidelidade no Figma.',
+          'Um exemplo claro foi o componente de Captação Mensal: a regra de negócio exigia representar valores negativos no eixo x. Ignorar o lado negativo da linha zero comprometeria a integridade dos dados, então o gráfico foi ajustado para suportar a volatilidade da captação, garantindo acurácia técnica para decisões financeiras.'
+        ] , figPlan: [
+          { after: 2, rows: [{ figs: [0], w: 720 }] },
+          { after: 3, rows: [{ figs: [1], w: 780 }] }
+        ], figs: [
+          { src: 'uploads/1-analyticsdraw.png', cap: { en: 'Paper wireframes for the Performance flow.', pt: 'Wireframes em papel do fluxo de Performance.' } },
+          { src: 'uploads/2-monthlyacquisition.png', cap: { en: 'Monthly Acquisition Evolution: negative values along the x-axis.', pt: 'Evolução da Captação Mensal: valores negativos no eixo x.' } }
+        ] },
+        { h: 'Validação técnica', ps: [
+          'As telas foram avaliadas em sessões de Design Critique reunindo o stakeholder-usuário e o Tech Lead responsável pela implementação, validando viabilidade técnica, consistência de componentes e acessibilidade. Sempre que possível priorizamos a biblioteca de componentes existente, propondo melhorias pontuais quando havia ganho de clareza.'
+        ], bullets: [
+          { k: 'Texto', t: 'Representações textuais dos dados abaixo dos gráficos para leitores de tela.' },
+          { k: 'Disclosure', t: 'Tooltips e drawers tornando explícita a informação implícita.' },
+          { k: 'Padrões', t: 'Formas e texturas nas legendas para reforçar a diferenciação além da cor.' },
+          { k: 'Contraste', t: 'Contraste adequado entre cores e elementos de interface.' }
+        ] , figPlan: [{ after: 99, rows: [{ figs: [0], w: 900 }] }], figs: [
+          { src: 'uploads/3-churn.png', cap: { en: 'Churn drawer with calculation breakdown and textual description.', pt: 'Drawer de Churn com detalhamento de cálculo e descrição textual.' } }
+        ] },
+        { h: 'Fluxo Wallet', ps: [
+          'A tabela interativa do fluxo Wallet é o núcleo analítico da plataforma e concentra grande parte das análises comparativas feitas pelos assessores. Os dados foram organizados em abas para segmentar complexidade, e drag-and-drop com um gerenciador de colunas permitiu customizar a visão de trabalho.',
+          'O desafio: a primeira coluna fixa — essencial para identificar grupos — ocupava boa parte da viewport em telas de menor resolução, comprometendo a visibilidade das métricas comparativas, que são o centro da análise. A solução foi um mecanismo de colapsar/expandir dessa coluna.',
+          'Trade-off: priorizamos eficiência de tarefa sobre persistência de contexto. O custo de um clique extra liberou espaço para até três colunas adicionais, reduzindo o scroll horizontal e melhorando a escaneabilidade — validado para um perfil analítico experiente, em que ver o máximo de KPIs simultaneamente entrega mais valor.'
+        ] , figs: [
+          { src: 'uploads/5-tablecomponent.png', cap: { en: 'Metric Comparison table with collapsible identification column.', pt: 'Tabela de Comparação de Métricas com coluna de identificação colapsável.' } }
+        ] },
+        { h: 'Fluxos de OKRs', ps: [
+          'OKRs gerenciais: administrar um volume massivo de dados sem causar paralisia de análise. Estruturamos a navegação com abas — escolha estratégica para preservar a continuidade do modelo mental da plataforma anterior — e usamos side drawers para detalhes técnicos e fórmulas. O progressive disclosure manteve a interface principal focada em resultados macro, oferecendo profundidade sob demanda, evitando troca de contexto e reduzindo fetches desnecessários.',
+          'OKRs executivos: a necessidade principal era comparação entre times, então propus um ranking competitivo inspirado em leaderboards, centrado no delta — a distância absoluta até a próxima faixa de performance. Uma tabela técnica abaixo do ranking traz métricas nominais e percentuais, e clicar em um time abre um drawer com todos os OKRs e status em tempo real.',
+          'Trade-off: o foco passou a ser o insight acionável. Em vez de apenas reportar o status quo, a interface comunica exatamente o esforço necessário para melhorar a performance, permitindo à liderança alocar recursos nos times mais próximos de mudar de faixa.'
+        ] , figPlan: [
+          { after: 1, rows: [{ figs: [0], w: 900 }] },
+          { after: 2, rows: [{ figs: [1], w: 900 }] }
+        ], figs: [
+          { src: 'uploads/6-Managerial OKRs flow - Comercial Intensity side drawer.png', cap: { en: 'Managerial OKRs: Comercial Intensity side drawer.', pt: 'OKRs gerenciais: side drawer de Intensidade Comercial.' } },
+          { src: 'uploads/10-Executive OKRs flow - Team Manhattan side drawer.png', cap: { en: 'Executive OKRs: Team Manhattan side drawer.', pt: 'OKRs executivos: side drawer do time Manhattan.' } }
+        ] },
+        { h: 'A solução', ps: [
+          'A plataforma foi redesenhada em torno de hierarquia clara de dados, organização orientada a tarefas e consistência de nomenclatura e componentes nos fluxos de Performance, Wallet, Intensidades, OKRs gerenciais e OKRs executivos.'
+        ], bullets: [
+          { k: 'Escaneabilidade', t: 'Dashboards legíveis à primeira vista, com densidade a serviço da análise e não da decoração.' },
+          { k: 'Escalabilidade', t: 'Uma arquitetura que se sustenta conforme a empresa cresce.' },
+          { k: 'Decisão', t: 'Análise de dados orientada à tomada de decisão, não ao relatório.' },
+          { k: 'Consistência', t: 'Coerência sistêmica entre fluxos e visualizações.' }
+        ] , figPlan: [{ after: 99, rows: [{ figs: [0], w: 900 }, { figs: [1], w: 900 }] }], figs: [
+          { src: 'uploads/7-OKR Cards Component - Market and Clients tab.png', cap: { en: 'OKR cards component, Market and Clients tab.', pt: 'Componente de cards de OKRs, aba Mercado e Clientes.' } },
+          { src: 'uploads/9-Teams OKRs Comparison component.png', cap: { en: 'Teams OKRs Comparison component.', pt: 'Componente de Comparação de OKRs entre times.' } }
+        ] },
+        { h: 'Reflexões', ps: [
+          'Este projeto consolidou minha prática como designer em contextos data-driven e orientados a estratégia, fortalecendo diplomacia corporativa, liderança e comunicação estratégica. Atuei como ponte entre negócio, produto e engenharia, equilibrando necessidades operacionais, viabilidade técnica e qualidade de experiência.',
+          'O stakeholder-usuário validou de forma consistente a redução de carga cognitiva ao longo do processo iterativo, destacando mais clareza na interpretação dos dados e mais eficiência na navegação.'
+        ]}
+      ]
+    }
+  }
+];
+
+const HG_STATUS = {
+  CMP: { label: 'CMP', color: '#00AB9B' },
+  NC: { label: 'NC', color: '#E61E32' },
+  'N/A': { label: 'N/A', color: '#FF850A' }
+};
+const HG_ROWS = [
+  { n: 1, component: 'Compliant Candidate Vetting', question: 'Are internal controls reviewed annually?', statuses: ['CMP','CMP','CMP','CMP','CMP','CMP','CMP','CMP','CMP'] },
+  { n: 2, component: 'Compliant Candidate Vetting', question: 'Does the company have a documented risk management policy?', statuses: ['NC','NC','NC','NC','NC','NC','N/A','N/A','N/A'] },
+  { n: 3, component: 'Compliant Candidate Vetting', question: 'Is there a formally constituted risk committee?', statuses: ['CMP','CMP','CMP','CMP','CMP','CMP','NC','NC','NC'] },
+  { n: 4, component: 'Compliant Candidate Vetting', question: 'Are internal controls reviewed annually?', statuses: ['N/A','N/A','N/A','CMP','CMP','CMP','CMP','CMP','CMP'] },
+  { n: 5, component: 'Compliant Candidate Vetting', question: 'Does the company have a documented risk management policy?', statuses: ['CMP','CMP','NC','CMP','CMP','NC','CMP','CMP','NC'] },
+  { n: 6, component: 'Compliant Candidate Vetting', question: 'Is there a formally constituted risk committee?', statuses: ['CMP','NC','CMP','CMP','CMP','CMP','CMP','NC','CMP'] }
+];
+function hgCellList() {
+  const out = [];
+  HG_ROWS.forEach(row => {
+    out.push({ isNum: true, label: '#' + row.n, bg: row.n === 1 ? '#F3F4F6' : '#FFFFFF' });
+    out.push({ isQ: true, component: row.component, question: row.question });
+    row.statuses.forEach(code => {
+      const s = HG_STATUS[code];
+      out.push({ isStatus: true, label: s.label, color: s.color });
+    });
+  });
+  return out;
+}
+
+const SC_NAME = 'Georgia Hoffmann';
+const SC_POOL = '!<>-_\\/[]{}=+*^?#@$%&~';
+const SC_FONTS = [
+  { family: "'IBM Plex Mono', ui-monospace, Menlo, monospace", weight: '600' },
+  { family: "'Bitcount Prop Single', monospace", weight: '600' },
+  { family: "'Pixelify Sans', sans-serif", weight: '600' }
+];
+
+function startScramble(loaderEl) {
+  const SCRAMBLE_MS = 1200, READ_MS = 690, GLITCH_MS = 250, GLITCH_FRAME_MS = 45, LOOPS = 1;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const ri = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+  const rc = () => SC_POOL[ri(0, SC_POOL.length - 1)];
+  const sample = (pool, n) => { const a = pool.slice(), o = []; while (o.length < n && a.length) o.push(a.splice(ri(0, a.length - 1), 1)[0]); return o; };
+
+  loaderEl.innerHTML = '';
+  const frame = document.createElement('div');
+  frame.style.cssText = "display:flex;align-items:baseline;justify-content:center;gap:.12em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-weight:750;font-size:clamp(24px,6vw,64px);color:#111111;letter-spacing:-.01em;white-space:nowrap;max-width:100%;padding:0 16px";
+  const bracket = txt => { const s = document.createElement('span'); s.textContent = txt; s.style.flex = 'none'; return s; };
+  const word = document.createElement('span');
+  word.style.cssText = 'display:inline-flex;pointer-events:auto;cursor:default';
+  word.setAttribute('data-flk', '1');
+  word.setAttribute('data-flk-orig', JSON.stringify([...SC_NAME]));
+  frame.appendChild(bracket('['));
+  frame.appendChild(word);
+  frame.appendChild(bracket(']'));
+  loaderEl.appendChild(frame);
+
+  const chars = [...SC_NAME];
+  const spans = chars.map(ch => {
+    const s = document.createElement('span');
+    s.style.cssText = 'display:inline-block;text-align:center;min-width:' + (ch === ' ' ? '.45em' : '.15em');
+    s.textContent = ch === ' ' ? ' ' : '';
+    word.appendChild(s);
+    return s;
+  });
+  const idx = chars.map((ch, i) => (ch === ' ' ? -1 : i)).filter(i => i !== -1);
+
+  let playing = false, hovering = false, hoverLoop = false;
+  const applyFont = font => idx.forEach(i => { spans[i].style.fontFamily = font.family; spans[i].style.fontWeight = font.weight; });
+  const reset = () => idx.forEach(i => { spans[i].textContent = ''; spans[i].style.fontFamily = ''; spans[i].style.fontWeight = ''; });
+
+  function scrambleWrite(font, dur, active) {
+    return new Promise(resolve => {
+      applyFont(font);
+      const total = idx.length, t0 = Date.now();
+      const iv = setInterval(() => {
+        if (active && !active()) { clearInterval(iv); return resolve(); }
+        const el = Date.now() - t0;
+        let done = true;
+        idx.forEach((ci, order) => {
+          if (el >= ((order + 1) / total) * dur) spans[ci].textContent = chars[ci];
+          else { done = false; spans[ci].textContent = rc(); }
+        });
+        if (done) { clearInterval(iv); resolve(); }
+      }, 32);
+    });
+  }
+
+  function midGlitch(font, dur, frameMs, active) {
+    return new Promise(resolve => {
+      const mid = Math.floor(idx.length / 2);
+      const win = idx.filter(i => Math.abs(idx.indexOf(i) - mid) <= 3);
+      const n = ri(2, Math.min(3, (win.length || idx.length)));
+      const chosen = sample(win.length >= n ? win : idx, n);
+      let el = 0;
+      const iv = setInterval(() => {
+        if (active && !active()) { clearInterval(iv); return resolve(); }
+        chosen.forEach(i => { spans[i].style.fontFamily = font.family; spans[i].style.fontWeight = font.weight; spans[i].textContent = rc(); });
+        el += frameMs;
+        if (el >= dur) { clearInterval(iv); resolve(); }
+      }, frameMs);
+    });
+  }
+
+  async function playLoop() {
+    playing = true;
+    for (let loop = 0; loop < LOOPS; loop++) {
+      if (loop > 0) reset();
+      for (let i = 0; i < SC_FONTS.length; i++) {
+        if (!(loop === 0 && i === 0)) await midGlitch(SC_FONTS[i], GLITCH_MS, GLITCH_FRAME_MS);
+        await scrambleWrite(SC_FONTS[i], SCRAMBLE_MS);
+        await sleep(READ_MS);
+      }
+    }
+    playing = false;
+  }
+
+  async function hoverLoopRun() {
+    if (playing || hoverLoop) return;
+    hoverLoop = true;
+    let fi = 0;
+    while (hovering) {
+      const font = SC_FONTS[fi % SC_FONTS.length];
+      if (fi > 0) { await midGlitch(font, GLITCH_MS, GLITCH_FRAME_MS, () => hovering); if (!hovering) break; }
+      await scrambleWrite(font, SCRAMBLE_MS, () => hovering);
+      if (!hovering) break;
+      await sleep(READ_MS);
+      fi++;
+    }
+    hoverLoop = false;
+  }
+
+  word.addEventListener('mouseenter', () => { if (playing) return; hovering = true; hoverLoopRun(); });
+  word.addEventListener('mouseleave', () => { hovering = false; });
+
+  (async () => {
+    try { await Promise.all(SC_FONTS.map(f => document.fonts.load(f.weight + ' 32px ' + f.family))); await document.fonts.ready; } catch (e) {}
+    if (window.__ghIntroDone) playLoop(); else window.__ghIntroStart = playLoop;
+  })();
+}
+
+
+const A_POOL = ' .```^:-=+*!?%$0369ABNOWX#/<>|';
+const arc = () => A_POOL[(Math.random() * A_POOL.length) | 0];
+
+const DX_POOL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&/\\<>*+=-_';
+const dxr = () => DX_POOL[(Math.random() * DX_POOL.length) | 0];
+const dxScramble = s => { let o = ''; for (const c of s) o += /\s/.test(c) ? c : dxr(); return o; };
+
+// Collects raw text nodes (keeps <br> and inline markup intact), stores the
+// original value on the node and paints a scrambled placeholder immediately.
+function dxCollect(scope) {
+  const groups = new Map();
+  const w = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) {
+    const n = w.currentNode;
+    if (n.__dx || !n.nodeValue || !n.nodeValue.trim() || n.nodeValue.length > 700) continue;
+    const p = n.parentElement;
+    if (!p || p.closest('[data-no-dx]')) continue;
+    if (p.closest('[data-dx-done="1"]')) continue;
+    n.__dx = { full: n.nodeValue };
+    n.nodeValue = dxScramble(n.nodeValue);
+    if (!groups.has(p)) groups.set(p, []);
+    groups.get(p).push(n);
+  }
+  const els = [];
+  groups.forEach((nodes, el) => { el._dxNodes = (el._dxNodes || []).concat(nodes); el.dataset.dxKind = 't'; els.push(el); });
+  scope.querySelectorAll('img,[data-dxs]').forEach(el => {
+    if (el.dataset.dxKind || el.closest('[data-no-dx]')) return;
+    el.dataset.dxKind = 's';
+    el.style.opacity = '0';
+    els.push(el);
+  });
+  return els;
+}
+
+function dxRevealText(el) {
+  const nodes = (el._dxNodes || []).filter(n => n.__dx && n.isConnected);
+  el._dxNodes = null;
+  if (!nodes.length) { el.dataset.dxDone = '1'; return; }
+  const len = Math.max(...nodes.map(n => n.__dx.full.length));
+  const per = Math.max(1, Math.ceil(len / 16));
+  let done = 0;
+  const t = setInterval(() => {
+    done += per;
+    nodes.forEach(n => {
+      const full = n.__dx.full;
+      let o = '';
+      for (let i = 0; i < full.length; i++) o += (i < done || /\s/.test(full[i])) ? full[i] : dxr();
+      n.nodeValue = o;
+    });
+    if (done >= len) { clearInterval(t); nodes.forEach(n => { n.nodeValue = n.__dx.full; }); el.dataset.dxDone = '1'; }
+  }, 34);
+}
+
+// Block dissolve for images and shapes: a grid of background-coloured cells
+// that drop out in random order.
+function dxRevealShape(el, bg) {
+  const host = el.tagName === 'IMG' ? (el.parentElement || el) : el;
+  const r = host.getBoundingClientRect();
+  el.style.transition = 'opacity .2s ease';
+  el.style.opacity = '1';
+  if (!r.width || !r.height || host === el && el.tagName === 'IMG') return;
+  if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+  const cols = Math.max(2, Math.min(28, Math.round(r.width / 30)));
+  const rows = Math.max(2, Math.min(28, Math.round(r.height / 30)));
+  const ov = document.createElement('div');
+  ov.setAttribute('data-no-dx', '1');
+  ov.setAttribute('data-no-reveal', '1');
+  ov.style.cssText = 'position:absolute;inset:0;z-index:6;pointer-events:none;display:grid;grid-template-columns:repeat(' + cols + ',1fr);grid-template-rows:repeat(' + rows + ',1fr)';
+  const cells = [];
+  for (let i = 0; i < cols * rows; i++) {
+    const c = document.createElement('span');
+    c.style.cssText = 'background:' + bg + ';transition:opacity .18s linear';
+    ov.appendChild(c);
+    cells.push(c);
+  }
+  host.appendChild(ov);
+  const order = cells.map((c, i) => i);
+  for (let i = order.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; const tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
+  const step = 560 / order.length;
+  order.forEach((idx, k) => setTimeout(() => { cells[idx].style.opacity = '0'; }, k * step));
+  setTimeout(() => ov.remove(), 900);
+}
+
+const FIELD_SVGS = ['uploads/1.svg', 'uploads/2.svg', 'uploads/3.svg'];
+function startField(canvas) {
+  const SP = 34, SIZE = 13, BULGE = 67, GLOW = 160, A_MIN = 0.13, A_MAX = 0.9;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const glyph = document.createElement('canvas');
+  let ready = false;
+  const img = new Image();
+  img.onload = () => {
+    const s = 128;
+    glyph.width = glyph.height = s;
+    glyph.getContext('2d').drawImage(img, 0, 0, s, s);
+    ready = true;
+  };
+  img.src = FIELD_SVGS[Math.floor(Math.random() * FIELD_SVGS.length)];
+
+  let w = 0, h = 0, cols = 0, rows = 0, ox = 0, oy = 0, dpr = 1;
+  const resize = () => {
+    const r = canvas.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = r.width; h = r.height;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(w / SP) + 1; rows = Math.ceil(h / SP) + 1;
+    ox = (w - (cols - 1) * SP) / 2; oy = (h - (rows - 1) * SP) / 2;
+  };
+  resize();
+
+  const p = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
+  const mm = e => {
+    const r = canvas.getBoundingClientRect();
+    p.tx = e.clientX - r.left; p.ty = e.clientY - r.top;
+    if (p.x < -5000) { p.x = p.tx; p.y = p.ty; }
+  };
+  const out = e => { if (e && e.relatedTarget) return; p.tx = -9999; p.ty = -9999; };
+  window.addEventListener('mousemove', mm, { passive: true });
+  document.addEventListener('mouseleave', out, { passive: true });
+  window.addEventListener('resize', resize);
+
+  let raf = 0;
+  const frame = () => {
+    raf = requestAnimationFrame(frame);
+    if (!w || !h) { resize(); return; }
+    p.x += (p.tx - p.x) * 0.16; p.y += (p.ty - p.y) * 0.16;
+    ctx.clearRect(0, 0, w, h);
+    if (!ready) return;
+    for (let c = 0; c < cols; c++) {
+      const bx = ox + c * SP;
+      for (let r = 0; r < rows; r++) {
+        const by = oy + r * SP;
+        const dx = bx - p.x, dy = by - p.y;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        let x = bx, y = by, sz = SIZE, a = A_MIN;
+        if (d < GLOW) {
+          const f = (1 - d / GLOW) * (1 - d / GLOW);
+          const push = f * BULGE * 0.38, inv = d || 1;
+          x += (dx / inv) * push; y += (dy / inv) * push;
+          sz = SIZE * (1 + f * 0.9);
+          a = A_MIN + f * (A_MAX - A_MIN);
+        }
+        ctx.globalAlpha = a;
+        ctx.drawImage(glyph, x - sz / 2, y - sz / 2, sz, sz);
+      }
+    }
+  };
+  raf = requestAnimationFrame(frame);
+  return () => {
+    cancelAnimationFrame(raf);
+    delete canvas.dataset.fieldStarted;
+    window.removeEventListener('mousemove', mm);
+    document.removeEventListener('mouseleave', out);
+    window.removeEventListener('resize', resize);
+  };
+}
+
+class Component extends DCLogic {
+  state = { route: 'home', hover: null, clock: '', lang: 'en', scrolled: false, navTone: 'light', flickRow: null, hoverRow: null };
+
+  tick = () => {
+    const s = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: true
+    }).format(new Date());
+    this.setState({ clock: s.toUpperCase() });
+  };
+
+  reveal = (sec) => {
+    if (sec.dataset.revealed) return;
+    sec.dataset.revealed = '1';
+    const kids = sec.querySelectorAll(':scope > div > *, :scope > div > div > *');
+    const seen = new Set();
+    let i = 0;
+    kids.forEach(el => {
+      if (seen.has(el) || el.closest('[data-no-reveal]')) return;
+      seen.add(el);
+      el.style.animation = `revealDown 600ms cubic-bezier(.22,.85,.24,1) ${Math.min(i * 30, 240)}ms both`;
+      i++;
+    });
+  };
+
+  _introOn = true;
+
+  dxBg = (el) => {
+    let n = el;
+    while (n && n.nodeType === 1) {
+      const c = getComputedStyle(n).backgroundColor;
+      if (c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c;
+      n = n.parentElement;
+    }
+    return '#F3F0E9';
+  };
+
+  dxQueue = (fn, k) => {
+    const run = () => setTimeout(fn, Math.min(k * 55, 420));
+    if (this._introOn) (this._dxQ = this._dxQ || []).push(run);
+    else run();
+  };
+
+  dxFlush = () => {
+    this._introOn = false;
+    window.__ghIntroDone = true;
+    if (window.__ghIntroStart) { const f = window.__ghIntroStart; window.__ghIntroStart = null; f(); }
+    const q = this._dxQ || [];
+    this._dxQ = null;
+    q.forEach((fn, i) => setTimeout(fn, i * 45));
+  };
+
+  initDx = () => {
+    const root = this.scope();
+    if (!root) return;
+    if (!this._dxio) {
+      this._dxio = new IntersectionObserver(entries => {
+        let k = 0;
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          const el = e.target;
+          this._dxio.unobserve(el);
+          if (el.dataset.dxKind === 's') this.dxQueue(() => dxRevealShape(el, this.dxBg(el.parentElement || el)), k++);
+          else this.dxQueue(() => dxRevealText(el), k++);
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+    }
+    dxCollect(root).forEach(el => this._dxio.observe(el));
+  };
+
+  initReveal = () => {
+    const root = this.scope();
+    if (!root || this._io) return;
+    const nav = this.navRef.current;
+    if (nav) this.reveal(nav);
+    this._io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { this.reveal(e.target); this._io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    this.observeSections();
+  };
+
+  rootRef = { current: null };
+  navRef = { current: null };
+  wheelRef = { current: null };
+  cursorRef = { current: null };
+  introRef = { current: null };
+  cursorLabelRef = { current: null };
+  frameRef = { current: null };
+  frameHostRef = { current: null };
+  frameImgRef = { current: null };
+  frameTagsRef = { current: null };
+  wheelSel = 2;
+
+  // OptionWheel: arc geometry (tilt/curve), rAF exponential smoothing, soft click tick.
+  WCFG = { gap: 16, curve: 1, tilt: 6, blur: 2, fade: 0.25, minOpacity: 0.05, smoothing: 200, loop: true, draggable: true, soundUrl: '/assets/sounds/click-soft.mp3', soundVolume: 0.5 };
+  wheelPos = 9;
+  wheelTarget = 9;
+
+  wItems = () => {
+    const box = this.wheelRef.current;
+    return box ? [...box.querySelectorAll('[data-wi]')] : [];
+  };
+
+  wTick = () => {
+    const { soundUrl, soundVolume } = this.WCFG;
+    if (!soundUrl) return;
+    const now = performance.now();
+    if (now - (this._tickAt || 0) < 70) return;
+    this._tickAt = now;
+    if (!this._audio) { this._audio = new Audio(soundUrl); this._audio.preload = 'auto'; }
+    try { this._audio.volume = soundVolume; this._audio.currentTime = 0; const p = this._audio.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+  };
+
+  setProto = (mode, phase, msg) => {
+    const p = Object.assign({}, this.state.protoPhase || {});
+    const m = Object.assign({}, this.state.protoMsg || {});
+    p[mode] = phase;
+    m[mode] = msg;
+    this.setState({ protoPhase: p, protoMsg: m });
+  };
+
+  toggleProto = (mode) => {
+    clearTimeout(this['_pp_' + mode]);
+    clearTimeout(this['_pt_' + mode]);
+    if ((this.state.protoPhase || {})[mode]) { this.setProto(mode, 0, null); return; }
+    this.setProto(mode, 1, null);
+    this['_pp_' + mode] = setTimeout(() => {
+      if (!(this.state.protoPhase || {})[mode]) return;
+      this.setProto(mode, 2, true);
+      this['_pt_' + mode] = setTimeout(() => {
+        const m = Object.assign({}, this.state.protoMsg || {});
+        m[mode] = null;
+        this.setState({ protoMsg: m });
+      }, 3200);
+    }, 600);
+  };
+
+  startCycle = (img, seq) => {
+    if (!img || !seq || seq.length < 2) return;
+    clearInterval(img._cyT);
+    img.style.transition = 'opacity .26s ease';
+    let k = 0;
+    img._cyT = setInterval(() => {
+      k = (k + 1) % seq.length;
+      img.style.opacity = '0';
+      clearTimeout(img._cyF);
+      img._cyF = setTimeout(() => { img.src = seq[k]; img.style.opacity = '1'; }, 260);
+    }, 860);
+  };
+
+  stopCycle = (img, seq) => {
+    if (!img) return;
+    clearInterval(img._cyT);
+    clearTimeout(img._cyF);
+    img.style.opacity = '1';
+    if (seq && seq[0]) img.src = seq[0];
+  };
+
+  attachTilt = (el) => {
+    if (!el || el.dataset.tilt === '1') return;
+    el.dataset.tilt = '1';
+    const inner = el.firstElementChild;
+    if (!inner) return;
+    const amp = 12, sc = 1.06;
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      inner.style.transform = 'rotateY(' + (px * amp).toFixed(2) + 'deg) rotateX(' + (-py * amp).toFixed(2) + 'deg) scale(' + sc + ')';
+    });
+    el.addEventListener('mouseleave', () => { inner.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)'; });
+  };
+
+  restoreHome = () => {
+    const y = this._homeY || 0;
+    if (this._lenis && this._lenis.scrollTo) this._lenis.scrollTo(y, { immediate: true });
+    else window.scrollTo(0, y);
+  };
+
+  playIntro = (root) => {
+    if (this._skipIntro) { root.style.opacity = '0'; root.style.display = 'none'; this.dxFlush(); return; }
+    // The clock lands one tick after the first commit; snapshotting before it
+    // would freeze the left line as "BRAZIL " with no time.
+    if (!this.state.clock) { setTimeout(() => this.playIntro(root), 60); return; }
+    // Sequential decrypt: left line resolves and stays, then centre, then right.
+    // The asterisk then flies in from the bottom-left, lands above the centre
+    // line for 300ms and grows while spinning until it becomes the first section.
+    const SPEED = 50, HOLD = 336, POOL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+/';
+    const wrap = root.querySelector('[data-intro-text]');
+    const ast = root.querySelector('[data-intro-ast]');
+    const rnd = () => POOL[Math.floor(Math.random() * POOL.length)];
+    const lines = wrap ? [...wrap.querySelectorAll('div > span')].map(sp => {
+      const full = sp.textContent;
+      sp.textContent = '';
+      return { sp, full, done: 0 };
+    }) : [];
+    const paint = l => {
+      let out = '';
+      for (let i = 0; i < l.full.length; i++) {
+        const ch = l.full[i];
+        out += i < l.done ? ch : (ch === ' ' ? ' ' : rnd());
+      }
+      l.sp.textContent = out;
+    };
+    const decrypt = (l, done) => {
+      paint(l);
+      this._decT = setInterval(() => {
+        l.done++;
+        paint(l);
+        if (l.done >= l.full.length) {
+          clearInterval(this._decT);
+          l.sp.textContent = l.full;
+          setTimeout(done, HOLD);
+        }
+      }, SPEED);
+    };
+    const finish = () => {
+      if (this._introFin) return;
+      this._introFin = true;
+      clearInterval(this._decT);
+      lines.forEach(l => { l.sp.textContent = l.full; });
+      this.flyAst(root, wrap, ast);
+    };
+    const chain = i => { if (i < lines.length) decrypt(lines[i], () => chain(i + 1)); else finish(); };
+    chain(0);
+    setTimeout(finish, 4200);
+    setTimeout(() => {
+      if (window.__ghIntroDone) return;
+      root.style.opacity = '0';
+      root.style.display = 'none';
+      this.dxFlush();
+    }, 7000);
+  };
+
+  flyAst = (root, wrap, ast) => {
+    if (!ast) { root.style.display = 'none'; this.dxFlush(); return; }
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const mid = wrap ? wrap.querySelectorAll('div > span')[1] : null;
+    const r = mid ? mid.getBoundingClientRect() : { top: vh / 2, height: 16 };
+    const lx = vw / 2, ly = r.top - 20 - 26;
+    const at = (x, y, rot, sc) => `translate(${x}px, ${y}px) translate(-50%,-50%) rotate(${rot}deg) scale(${sc})`;
+    ast.style.left = '0px';
+    ast.style.top = '0px';
+    ast.style.margin = '0';
+    ast.style.fontSize = '64px';
+    ast.style.display = 'block';
+    ast.style.transformOrigin = 'center';
+    ast.style.transform = at(-70, vh + 90, -160, 1);
+    requestAnimationFrame(() => {
+      ast.style.transition = 'transform 784ms cubic-bezier(.19,.9,.26,1)';
+      ast.style.transform = at(lx, ly, 0, 1);
+      setTimeout(() => {
+        if (wrap) { wrap.style.transition = 'opacity .44s ease'; wrap.style.opacity = '0'; }
+        ast.style.transition = 'transform 1520ms cubic-bezier(.55,.06,.28,1)';
+        ast.style.transform = at(lx, vh / 2, 420, 46);
+        setTimeout(() => {
+          root.style.transition = 'opacity .48s ease';
+          root.style.opacity = '0';
+          this.dxFlush();
+          setTimeout(() => { root.style.display = 'none'; }, 512);
+        }, 1200);
+      }, 1024);
+    });
+  };
+
+
+  bindCursor = (el) => {
+    if (this._curEl === el) return;
+    if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
+    this._curEl = el;
+    if (this._curAbort) this._curAbort.abort();
+    const ac = new AbortController(), signal = ac.signal;
+    this._curAbort = ac;
+    this._cx = this._mx = -200; this._cy = this._my = -200;
+    const frame = () => {
+      const k = 0.22;
+      this._cx += (this._mx - this._cx) * k;
+      this._cy += (this._my - this._cy) * k;
+      const x = this._cx, y = this._cy, lab = this.cursorLabelRef.current;
+      el.style.transform = `translate3d(${(x - 7).toFixed(1)}px, ${(y - 7).toFixed(1)}px, 0)`;
+      if (lab) lab.style.transform = `translate3d(${(x + 18).toFixed(1)}px, ${(y - 13).toFixed(1)}px, 0)`;
+      const done = Math.abs(this._mx - x) < 0.2 && Math.abs(this._my - y) < 0.2;
+      this._curRaf = done ? null : requestAnimationFrame(frame);
+    };
+    document.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      this._mx = e.clientX; this._my = e.clientY;
+      el.style.visibility = 'visible';
+      const hit = e.target && e.target.closest ? e.target.closest('[data-cursor]') : null;
+      const raw = hit ? hit.getAttribute('data-cursor') : '';
+      const txt = this.state.lang === 'pt' ? (CURSOR_PT[raw] || raw) : raw;
+      const l = this.cursorLabelRef.current;
+      if (this._introOn) { if (l) { l.textContent = ''; l.style.display = 'none'; } }
+      else if (l && l.textContent !== txt) { l.textContent = txt; l.style.display = txt ? 'block' : 'none'; }
+      if (l) {
+        const tn = e.target && e.target.closest ? e.target.closest('[data-nav-tone]') : null;
+        const onDark = tn && tn.getAttribute('data-nav-tone') === 'light';
+        if (this._curTone !== (onDark ? 'd' : 'l')) {
+          this._curTone = onDark ? 'd' : 'l';
+          l.style.color = onDark ? '#FDFCF8' : '#1A1B14';
+          l.style.background = onDark ? 'rgba(253,252,248,.16)' : 'rgba(253,252,248,.62)';
+          l.style.borderColor = onDark ? 'rgba(253,252,248,.4)' : 'rgba(17,17,17,.18)';
+        }
+      }
+      if (this._curRaf == null) this._curRaf = requestAnimationFrame(frame);
+    }, { signal });
+    const flash = () => {
+      el.style.mixBlendMode = 'normal';
+      el.style.background = '#F36685';
+      clearTimeout(this._curFlash);
+      this._curFlash = setTimeout(() => { el.style.background = '#FFFFFF'; el.style.mixBlendMode = 'difference'; }, 280);
+    };
+    document.addEventListener('pointerdown', flash, { signal });
+    window.addEventListener('blur', () => { el.style.visibility = 'hidden'; }, { signal });
+    document.addEventListener('mouseleave', () => { el.style.visibility = 'hidden'; }, { signal });
+  };
+
+  layoutWheel = () => {
+    const items = this.wItems();
+    if (!items.length) return;
+    const c = this.WCFG, n = items.length, pos = this.wheelPos, INSET = 56;
+    const rowH = Math.max(...items.map(el => el.offsetHeight)) + c.gap;
+    const tiltRad = c.tilt * Math.PI / 180;
+    const R = tiltRad > 0.0005 ? rowH / tiltRad : 0;
+    const sel = ((Math.round(pos) % n) + n) % n;
+    const P = items.map((el, i) => {
+      let d = i - pos;
+      if (c.loop && n > 1) { d = ((d % n) + n) % n; if (d > n / 2) d -= n; }
+      let x = 0, y = d * rowH, rot = 0;
+      if (R > 0) {
+        const ang = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, d * tiltRad));
+        y = R * Math.sin(ang);
+        x = -R * (1 - Math.cos(ang)) * c.curve;
+        rot = ang * 180 / Math.PI;
+      }
+      return { el, i, d, x, y, rot };
+    });
+    P.forEach(p => {
+      const dist = Math.abs(p.d), el = p.el;
+      el.style.transition = 'color .25s ease';
+      el.style.transform = `translate(${(p.x + INSET).toFixed(2)}px, calc(${p.y.toFixed(2)}px - 50%)) rotate(${p.rot.toFixed(3)}deg)`;
+      el.style.opacity = String(Math.max(c.minOpacity, 1 - dist * c.fade));
+      el.style.filter = c.blur > 0 ? `blur(${(dist * c.blur).toFixed(2)}px)` : 'none';
+      el.style.color = el.dataset.wHov === '1' ? LIME : (p.i === sel ? '#F3F0E9' : '#6E6F69');
+      el.style.zIndex = String(20 - Math.round(dist));
+    });
+    this.wheelSel = sel;
+  };
+
+  wFrame = (now) => {
+    const c = this.WCFG;
+    const dt = Math.min((now - (this._wLast || now)) / 1000, 0.05);
+    this._wLast = now;
+    const k = 1 - Math.exp(-dt / (Math.max(c.smoothing, 1) / 1000));
+    let next = this.wheelPos + (this.wheelTarget - this.wheelPos) * k;
+    const settled = Math.abs(this.wheelTarget - next) < 0.001;
+    if (settled) next = this.wheelTarget;
+    this.wheelPos = next;
+    this.layoutWheel();
+    this._wRaf = settled ? null : requestAnimationFrame(this.wFrame);
+  };
+
+  wApply = (v, snap) => {
+    const c = this.WCFG, n = this.wItems().length || 1;
+    if (!c.loop) v = Math.min(Math.max(v, 0), n - 1);
+    if (snap) v = Math.round(v);
+    this.wheelTarget = v;
+    const idx = ((Math.round(v) % n) + n) % n;
+    if (idx !== this._wSelIdx) { this._wSelIdx = idx; this.wTick(); }
+    // Keep one live loop: re-requesting per pointermove reset dt to ~0 and pinned wheelPos.
+    if (this._wRaf == null) {
+      this._wLast = performance.now();
+      this._wRaf = requestAnimationFrame(this.wFrame);
+    }
+  };
+
+  wGoTo = (i) => {
+    if (this._wDragged) return false;
+    const n = this.wItems().length || 1, cur = this.wheelTarget;
+    const curIdx = ((Math.round(cur) % n) + n) % n;
+    if (curIdx === i) return false;
+    let d = i - curIdx;
+    if (this.WCFG.loop && n > 1) { if (d > n / 2) d -= n; else if (d < -n / 2) d += n; }
+    this.wApply(Math.round(cur) + d, true);
+    return true;
+  };
+
+  bindWheel = (el) => {
+    if (!el || this._wEl === el) return;
+    if (this._wAbort) this._wAbort.abort();
+    this._wEl = el;
+    const ac = new AbortController(), signal = ac.signal;
+    this._wAbort = ac;
+    delete el.dataset.wBound;
+    el.setAttribute('tabindex', '0');
+    const rowH = () => {
+      const items = this.wItems();
+      return Math.max(1, Math.max(...items.map(x => x.offsetHeight)) + this.WCFG.gap);
+    };
+    el.addEventListener('keydown', e => {
+      const d = (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : null;
+      if (d == null) return;
+      e.preventDefault();
+      this.wApply(Math.round(this.wheelTarget) + d, true);
+    }, { signal });
+    let drag = null;
+    el.style.touchAction = 'none';
+    el.addEventListener('dragstart', e => e.preventDefault(), { signal });
+    el.addEventListener('pointerdown', e => {
+      this._wDragged = false;
+      if (!this.WCFG.draggable) return;
+      e.preventDefault();
+      drag = { y: e.clientY, start: this.wheelTarget };
+    }, { signal });
+    const move = e => {
+      if (!drag) return;
+      const dy = e.clientY - drag.y;
+      if (!this._wDragged && Math.abs(dy) > 6) { this._wDragged = true; el.style.cursor = 'grabbing'; }
+      // Gentler ratio: a full row needs ~1.5 rows of travel, so the reel eases with the hand.
+      if (this._wDragged) this.wApply(drag.start - dy / (rowH() * 1.5), false);
+    };
+    const up = () => {
+      el.style.cursor = 'grab';
+      if (drag && this._wDragged) this.wApply(this.wheelTarget, true);
+      drag = null;
+      setTimeout(() => { this._wDragged = false; }, 0);
+    };
+    el.addEventListener('pointermove', move, { signal });
+    window.addEventListener('pointermove', move, { signal });
+    window.addEventListener('pointerup', up, { signal });
+    window.addEventListener('pointercancel', up, { signal });
+    this.wApply(this.wheelTarget, true);
+  };
+
+  showFigs = (idx, imgs, kw) => {
+    const frame = this.frameRef.current, img = this.frameImgRef.current, box = this.wheelRef.current, host = this.frameHostRef.current;
+    if (!frame || !img) return;
+    const list = imgs || [];
+    clearInterval(this._figT);
+    const tags = this.frameTagsRef.current;
+    if (tags) {
+      tags.textContent = '';
+      if (kw) {
+        const track = document.createElement('div');
+        track.style.cssText = 'display:flex;gap:28px;width:max-content;animation:kwMarq 16s linear infinite';
+        for (let j = 0; j < 2; j++) {
+          const sp = document.createElement('span');
+          sp.textContent = kw;
+          track.appendChild(sp);
+        }
+        tags.appendChild(track);
+      }
+    }
+    const items = box ? [...box.querySelectorAll('[data-wi]')] : [];
+    const el = items[idx];
+    if (el && host) {
+      const hr = host.getBoundingClientRect(), r = el.getBoundingClientRect();
+      const top = Math.max(0, Math.min(hr.height - frame.offsetHeight, r.top + r.height / 2 - hr.top - frame.offsetHeight / 2));
+      frame.style.top = top + 'px';
+      frame.style.transform = 'none';
+    }
+    let k = 0;
+    img.style.display = list.length ? 'block' : 'none';
+    if (list.length) img.src = list[0];
+    frame.style.transition = 'none';
+    frame.style.opacity = '0';
+    frame.style.marginTop = '-10px';
+    void frame.offsetHeight;
+    frame.style.transition = 'opacity 600ms cubic-bezier(.22,.85,.24,1), margin-top 600ms cubic-bezier(.22,.85,.24,1)';
+    frame.style.opacity = '1';
+    frame.style.marginTop = '0px';
+    if (list.length > 1) this._figT = setInterval(() => { k = (k + 1) % list.length; img.src = list[k]; }, 1200);
+  };
+
+  hideFigs = () => {
+    clearInterval(this._figT);
+    const frame = this.frameRef.current;
+    if (!frame) return;
+    frame.style.transition = 'opacity 300ms ease';
+    frame.style.opacity = '0';
+  };
+
+  scope = () => {
+    const r = this.rootRef.current;
+    if (r && r.isConnected) return r;
+    const n = this.navRef.current;
+    if (n && n.isConnected) { const p = n.closest('div'); if (p) { this.rootRef.current = p; return p; } }
+    return document.body;
+  };
+
+  asciiFlick = (el, frames) => {
+    if (!el || el._afx || el.children.length) return;
+    if (el.dataset.dxKind === 't' && el.dataset.dxDone !== '1') return;
+    if (!el.dataset.afxOrig) {
+      if (el.dataset.flkOrig) el.dataset.afxOrig = JSON.parse(el.dataset.flkOrig).join('');
+      else {
+        const tn = [...el.childNodes].filter(n => n.nodeType === 3 && n.nodeValue.trim());
+        el.dataset.afxOrig = tn.map(n => (n.__dx && n.__dx.full) || n.nodeValue).join('');
+      }
+    }
+    const orig = el.dataset.afxOrig;
+    if (!orig || !orig.trim()) return;
+    el._afx = true;
+    const total = frames || 6;
+    let f = 0;
+    const stop = () => { clearInterval(t); el.textContent = el.dataset.afxOrig; el._afx = false; };
+    const t = setInterval(() => {
+      if (++f >= total) { stop(); return; }
+      el.textContent = orig.replace(/[^\s]/g, ch => Math.random() > 0.42 ? ch : arc());
+    }, 45);
+    setTimeout(stop, total * 45 + 300);
+  };
+
+  buildAscii = (slot) => {
+    const r = slot.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const CW = 5, CH = 8;
+    const cols = Math.max(8, Math.round(r.width / CW)), rows = Math.max(4, Math.round(r.height / CH));
+    const ov = document.createElement('div');
+    ov.setAttribute('data-no-dx', '1');
+    ov.setAttribute('data-no-reveal', '1');
+    const dark = slot.dataset.asciiTone === 'dark';
+    ov.style.cssText = "position:absolute;inset:0;z-index:3;pointer-events:none;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:8px;line-height:8px;white-space:pre;overflow:hidden;color:" + (dark ? 'rgba(17,17,17,.72)' : 'rgba(243,240,233,.62)') + ';background:' + (dark ? 'transparent' : '#2B2C28');
+    let html = '';
+    for (let i = 0; i < cols * rows; i++) {
+      html += '<span style="display:inline-block;width:' + CW + 'px;transition:opacity .18s linear">' + arc() + '</span>';
+      if ((i + 1) % cols === 0) html += '<br>';
+    }
+    ov.innerHTML = html;
+    slot.appendChild(ov);
+    slot._ascii = ov;
+  };
+
+  runAscii = (slot) => {
+    if (slot.dataset.asciiHold !== '1') {
+      setTimeout(() => {
+        const ov = slot._ascii, img = slot.querySelector('img');
+        if (ov && ov.isConnected) ov.remove();
+        if (img) { img.style.transition = 'opacity .9s ease'; img.style.opacity = '1'; }
+      }, 4000);
+    }
+    const start = () => {
+      const ov = slot._ascii, img = slot.querySelector('img');
+      if (slot.dataset.asciiHold === '1') return;
+      if (img) { img.style.transition = 'opacity .9s ease'; img.style.opacity = '1'; }
+      if (!ov) return;
+      setTimeout(() => { if (ov.isConnected) ov.remove(); if (img) img.style.opacity = '1'; }, 2600);
+      const cells = [...ov.querySelectorAll('span')];
+      if (!cells.length) { ov.remove(); return; }
+      let f = 0;
+      const flick = setInterval(() => {
+        for (let k = 0; k < cells.length / 5; k++) cells[(Math.random() * cells.length) | 0].textContent = arc();
+        if (++f > 7) clearInterval(flick);
+      }, 55);
+      const order = cells.map((c, i) => i);
+      for (let i = order.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; const tm = order[i]; order[i] = order[j]; order[j] = tm; }
+      const step = 900 / order.length;
+      order.forEach((idx, k) => setTimeout(() => { cells[idx].style.opacity = '0'; }, k * step));
+      setTimeout(() => ov.remove(), 1500);
+    };
+    if (this._introOn) setTimeout(start, 500); else start();
+  };
+
+  initAscii = () => {
+    const root = this.scope();
+    if (!root) return;
+    root.querySelectorAll('[data-ascii]').forEach(sl => {
+      if (sl.dataset.aOn !== '1') { sl.dataset.aOn = '1'; this.buildAscii(sl); }
+    });
+    clearInterval(this._aTick);
+    this._aTick = setInterval(this.pumpAscii, 200);
+    this.pumpAscii();
+  };
+
+  revealDx = (el) => {
+    const live = () => {
+      const out = [];
+      const walk = n => { n.childNodes.forEach(c => { if (c.nodeType === 3 && c.__dx) out.push(c); else if (c.nodeType === 1) walk(c); }); };
+      walk(el);
+      return out;
+    };
+    el._dxNodes = null;
+    const first = live();
+    if (!first.length) { el.dataset.dxDone = '1'; return; }
+    clearInterval(el._dxT);
+    el._dxBusy = Date.now();
+    const POOL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%*+=&$/';
+    const len = Math.max(...first.map(n => n.__dx.full.length));
+    const per = Math.max(1, Math.ceil(len / 16));
+    let done = 0;
+    el._dxT = setInterval(() => {
+      done += per;
+      const ns = live();
+      const finish = done >= len;
+      ns.forEach(n => {
+        const full = n.__dx.full;
+        if (finish) { n.nodeValue = full; return; }
+        let o = '';
+        for (let i = 0; i < full.length; i++) o += (i < done || /\s/.test(full[i])) ? full[i] : POOL[(Math.random() * POOL.length) | 0];
+        n.nodeValue = o;
+      });
+      if (finish) {
+        clearInterval(el._dxT);
+        el._dxBusy = 0;
+        el.dataset.dxDone = '1';
+      }
+    }, 34);
+  };
+
+  flkTick = () => {
+    if (!window.__ghIntroDone) return;
+    if (!this._flkReady) { this._flkReady = Date.now(); return; }
+    if (Date.now() - this._flkReady < 2600) return;
+    const root = this.scope();
+    if (!root) return;
+    const els = [...root.querySelectorAll('[data-flk]')].filter(e => {
+      const r = e.getBoundingClientRect();
+      return r.height && r.bottom > 0 && r.top < window.innerHeight;
+    });
+    if (!els.length) return;
+    const el = els[(Math.random() * els.length) | 0];
+    const nodes = [];
+    const walk = n => { n.childNodes.forEach(c => { if (c.nodeType === 3 && c.nodeValue.trim()) nodes.push(c); else if (c.nodeType === 1) walk(c); }); };
+    walk(el);
+    if (!nodes.length) return;
+    if (!el.dataset.flkOrig) {
+      if (el.dataset.dxKind === 't' && el.dataset.dxDone !== '1') return;
+      const isInterp = nodes.every(n => n.parentElement && n.parentElement.classList.contains('sc-interp'));
+      if (!isInterp) el.dataset.flkOrig = JSON.stringify(nodes.map(n => (n.__dx && n.__dx.full) || n.nodeValue));
+    }
+    const seed = el.dataset.flkOrig ? JSON.parse(el.dataset.flkOrig) : null;
+    const idx = (Math.random() * nodes.length) | 0;
+    const n = nodes[idx];
+    if (n.parentElement && n.parentElement.closest('.sc-interp')) return;
+    const orig = seed ? seed[idx] : null;
+    if (orig == null || n.nodeValue !== orig) return;
+    const hits = [];
+    for (let i = 0; i < orig.length; i++) if (orig[i] !== ' ') hits.push(i);
+    if (!hits.length) return;
+    const chars = orig.split('');
+    const howMany = Math.min(hits.length, 1 + ((Math.random() * 2) | 0));
+    for (let k = 0; k < howMany; k++) chars[hits[(Math.random() * hits.length) | 0]] = arc();
+    const scr = chars.join('');
+    if (scr === orig) return;
+    n.nodeValue = scr;
+    setTimeout(() => { if (n.nodeValue === scr) n.nodeValue = orig; }, 120);
+  };
+
+  pumpAscii = () => {
+    const root = this.scope();
+    if (!root) return;
+    root.querySelectorAll('[data-ascii]').forEach(sl => {
+      if (sl.dataset.aRun === '1') return;
+      const r = sl.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight || !r.height) return;
+      sl.dataset.aRun = '1';
+      this.runAscii(sl);
+    });
+    try {
+      root.querySelectorAll('[data-dx-kind="t"]').forEach(el => {
+        if (el.dataset.dxDone === '1') return;
+        if (el._dxBusy && Date.now() - el._dxBusy < 1500) return;
+        const r = el.getBoundingClientRect();
+        if (!r.height || r.bottom < 0 || r.top > window.innerHeight) return;
+        if (this._dxio) this._dxio.unobserve(el);
+        this.revealDx(el);
+      });
+    } catch (err) { console.warn('dx pump', err); }
+    try { this.flkTick(); } catch (err) { console.warn('flk', err); }
+    this._holdTick = (this._holdTick || 0) + 1;
+    if (this._holdTick % 2) return;
+    root.querySelectorAll('[data-ascii][data-ascii-hold="1"]').forEach(sl => {
+      const ov = sl._ascii;
+      if (!ov || !ov.isConnected) return;
+      const cs = ov.querySelectorAll('span');
+      if (!cs.length) return;
+      for (let k = 0; k < 4; k++) {
+        const c = cs[(Math.random() * cs.length) | 0];
+        c.textContent = arc();
+        c.style.opacity = Math.random() > .5 ? '1' : '.45';
+      }
+    });
+  };
+
+  bootFx = () => {
+    if (this._boot) clearTimeout(this._boot);
+    this._boot = setTimeout(() => {
+      this._boot = null;
+      this.rootRef.current = this.scope();
+      this.initReveal();
+      this.initDx();
+      this.observeSections();
+      this.syncNav();
+      this.syncFx();
+      this.initAscii();
+      const sc = this.scope();
+      if (sc && !this._afxOn) {
+        this._afxOn = true;
+        sc.addEventListener('mouseover', e => {
+          const t = e.target.closest && e.target.closest('[data-afx]');
+          if (t && !t.contains(e.relatedTarget)) this.asciiFlick(t);
+        });
+      }
+    });
+  };
+
+  grainURL = (light) => {
+    const lum = light ? 1 : 0;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 ${lum} 0 0 0 0 ${lum} 0 0 0 0 ${lum} 1 0 0 0 0"/><feComponentTransfer><feFuncA type="linear" slope="1.6" intercept="-0.25"/></feComponentTransfer></filter><rect width="200" height="200" filter="url(#n)"/></svg>`;
+    return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+  };
+
+  addGrain = (sec) => {
+    const V = '7';
+    if (sec.closest && sec.closest('[data-case-view]') && !sec.hasAttribute('data-grain-host')) {
+      const g0 = sec.querySelector(':scope > [data-grain]');
+      if (g0) g0.remove();
+      return;
+    }
+    const old = sec.querySelector(':scope > [data-grain]');
+    if (old && old.getAttribute('data-grain') === V) return;
+    if (old) old.remove();
+    const light = sec.getAttribute('data-nav-tone') === 'light';
+    const g = document.createElement('div');
+    g.setAttribute('data-grain', V);
+    g.setAttribute('data-no-reveal', '1');
+    const inCase = !!(sec.closest && sec.closest('[data-case-view]'));
+    if (inCase) {
+      g.setAttribute('data-no-dx', '1');
+      g.style.cssText = 'position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:multiply;opacity:.10;background-image:' + this.grainURL(false) + ';background-repeat:repeat';
+      if (getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
+      sec.insertBefore(g, sec.firstChild);
+      return;
+    }
+    g.style.cssText = `position:absolute;inset:-120px;z-index:40;pointer-events:none;mix-blend-mode:${light ? 'screen' : 'multiply'};opacity:${light ? .16 : .10};background-image:${this.grainURL(light)};background-repeat:repeat;animation:grainDrift 6s steps(6,end) infinite;will-change:background-position`;
+    if (getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
+    sec.appendChild(g);
+  };
+
+  syncFx = () => {
+    const root = this.scope();
+    if (!root) return;
+    const vh = window.innerHeight;
+    root.querySelectorAll('section').forEach(sec => {
+      if (sec.closest && sec.closest('[data-case-view]')) {
+        sec.querySelectorAll(':scope > *').forEach(el => { if (el.style.filter) el.style.removeProperty('filter'); });
+        return;
+      }
+      const r = sec.getBoundingClientRect();
+      const span = Math.min(r.height, vh) || 1;
+      const visible = Math.max(0, Math.min(vh, r.bottom) - Math.max(0, r.top));
+      const out = Math.min(1, Math.max(0, 1 - visible / span));
+      const t = out > 0.4 ? (out - 0.4) / 0.6 : 0;
+      const f = t > 0 ? `blur(${(t * 10).toFixed(2)}px)` : null;
+      sec.querySelectorAll(':scope > *:not([data-grain])').forEach(el => {
+        if (f === null) { if (el.style.filter) el.style.removeProperty('filter'); }
+        else if (el.style.filter !== f) el.style.filter = f;
+      });
+    });
+  };
+
+  observeSections = () => {
+    const root = this.scope();
+    if (!root || !this._io) return;
+    root.querySelectorAll('[data-grain-host]').forEach(this.addGrain);
+    root.querySelectorAll('section').forEach(s => {
+      this.addGrain(s);
+      if (s.dataset.revealed || s.dataset.revObserved) return;
+      s.dataset.revObserved = '1';
+      this._io.observe(s);
+    });
+  };
+
+  syncNav = () => {
+    const nav = this.navRef.current;
+    const root = this.scope();
+    if (!nav || !root) return;
+    const secs = root.querySelectorAll('section[data-nav-tone]');
+    const probe = nav.getBoundingClientRect().bottom - 8;
+    let tone = 'dark';
+    secs.forEach(s => {
+      const r = s.getBoundingClientRect();
+      if (r.top <= probe && r.bottom > probe) tone = s.getAttribute('data-nav-tone');
+    });
+    if (this.state.navTone !== tone) this.setState({ navTone: tone });
+  };
+
+  componentDidMount() {
+    this.tick(); this.bootFx(); this._i = setInterval(this.tick, 10000);
+    const q = new URLSearchParams(window.location.search || '');
+    const ql = q.get('lang');
+    if (ql === 'en' || ql === 'pt') this.setState({ lang: ql });
+    const h = (window.location.hash || '').replace('#', '');
+    if (h === 'w2' || h === 'w3') this.setState({ route: h });
+    if (q.get('back') === '1') {
+      const y = parseInt(sessionStorage.getItem('gh:homeY') || '0', 10) || 0;
+      this._homeY = y;
+      this._skipIntro = true;
+      if (y && h !== 'w2' && h !== 'w3') setTimeout(() => this.restoreHome(), 140);
+    }
+    const boot = () => {
+      if (this._lenis) return;
+      const L = window.Lenis;
+      if (!L) { this._lenisT = setTimeout(boot, 150); return; }
+      const l = new L({ duration: 1.1, smoothWheel: true, wheelMultiplier: 0.9, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+      this._lenis = l;
+      const raf = t => { l.raf(t); this._lRaf = requestAnimationFrame(raf); };
+      this._lRaf = requestAnimationFrame(raf);
+    };
+    boot();
+    this._mouse = { x: -9999, y: -9999 };
+    this._mm = e => { this._mouse = { x: e.clientX, y: e.clientY }; this._mDirty = true; };
+    window.addEventListener('mousemove', this._mm);
+    if (!this._topPoll) {
+      this._topPoll = setInterval(() => {
+        const on = (window.scrollY || document.documentElement.scrollTop || 0) > 500;
+        if (on !== this.state.scrolled) this.setState({ scrolled: on });
+      }, 220);
+    }
+    this._sc = () => {
+      const on = window.scrollY > 500;
+      if (on !== this.state.scrolled) this.setState({ scrolled: on });
+      this.syncNav();
+      if (!this._fxq) { this._fxq = setTimeout(() => { this._fxq = null; this.syncFx(); }, 16); }
+    };
+    window.addEventListener('scroll', this._sc, { passive: true });
+    const RADIUS = 170, FROM = 400, TO = 900;
+    this._cache = null;
+    this._bust = () => { this._cache = null; this._mDirty = true; };
+    window.addEventListener('resize', this._bust);
+    const loop = () => {
+      if (document.hidden || !this._mDirty) return;
+      this._mDirty = false;
+      const root = this.rootRef.current;
+      if (!root || !root.isConnected || root === document.body) return;
+      if (!this._cache) {
+        const nodes = vpSplit(root);
+        if (!nodes.length) return;
+        this._cache = nodes.map(el => {
+          const r = el.getBoundingClientRect();
+          return { el, cx: r.left + r.width / 2, cy: r.top + r.height / 2 + window.scrollY };
+        });
+      }
+      const { x, y } = this._mouse, sy = window.scrollY;
+      this._cache.forEach(({ el, cx, cy }) => {
+        const d = Math.hypot(x - cx, y - (cy - sy));
+        const fall = d >= RADIUS ? 0 : Math.exp(-((d / (RADIUS / 2)) ** 2) / 2);
+        const w = Math.round((FROM + (TO - FROM) * fall) / 100) * 100;
+        const s = String(Math.max(400, Math.min(900, w)));
+        if (el.style.fontWeight !== s) el.style.fontWeight = s;
+      });
+    };
+    this._wl = setInterval(loop, 60);
+    this._vis = () => { this.bootFx(); this.syncFx(); };
+    document.addEventListener('visibilitychange', this._vis);
+  }
+  componentDidUpdate() { if (this._bust) this._bust(); this.bootFx(); }
+  componentWillUnmount() { if (this._fieldStop) { this._fieldStop(); this._fieldStop = null; } if (this._dxio) { this._dxio.disconnect(); this._dxio = null; } if (this._io) { this._io.disconnect(); this._io = null; } clearInterval(this._aTick); this._aTick = null; clearInterval(this._rowT); clearInterval(this._i); clearInterval(this._wl); clearTimeout(this._boot); clearTimeout(this._fxq); clearTimeout(this._hovT); clearInterval(this._figT); document.removeEventListener('visibilitychange', this._vis); window.removeEventListener('resize', this._bust); window.removeEventListener('mousemove', this._mm); window.removeEventListener('scroll', this._sc); }
+
+  renderVals() {
+    const { route, hover, lang } = this.state;
+    const L = lang || 'en';
+    const pick = v => (v && typeof v === 'object' && !Array.isArray(v) && (v.en !== undefined || v.pt !== undefined)) ? (v[L] ?? v.en) : v;
+    const cs = CASES.find(c => c.id === route) || null;
+    const accent = this.props.accentText ?? LIME;
+    const origins = ['bottom left', 'bottom center', 'bottom right'];
+    const t = T[L];
+    return {
+      clock: this.state.clock,
+      rootRef: el => { if (el) { this.rootRef.current = el; this.bootFx(); } },
+      navRef: el => { if (el) { this.navRef.current = el; this.bootFx(); } },
+      fieldRef: el => { if (el && !el.dataset.fieldStarted) { el.dataset.fieldStarted = '1'; this._fieldStop = startField(el); } },
+      loaderRef: el => { if (el && !el.dataset.scStarted) { el.dataset.scStarted = '1'; startScramble(el); } },
+      navInk: this.state.navTone === 'light' ? '#F3F0E9' : '#111111',
+      tx: hover ? accent : '#111111',
+      acc: accent,
+      lime: this.props.limeColor ?? '#CDFF3E',
+      hs: String(this.props.hoverScale ?? 1.25),
+      dur: (this.props.hoverDuration ?? 0.45) + 's',
+      t,
+      isEN: L === 'en',
+      isPT: L === 'pt',
+      setEN: () => this.setState({ lang: 'en' }),
+      setPT: () => this.setState({ lang: 'pt' }),
+      showTop: this.state.scrolled,
+      toTop: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
+      isHome: route === 'home',
+      isCase: !!cs,
+      cs: cs ? {
+        num: cs.num,
+        navTitle: pick(NAVTITLE[cs.id]) || pick(cs.title),
+        title: pick(cs.title), read: pick(cs.read), kicker: pick(cs.kicker),
+        intro: pick(cs.intro), meta: pick(cs.meta),
+        sections: (pick(cs.sections) || []).map((sec, si) => {
+          const stack = !!sec.figStack;
+          const stackW = [640, 520];
+          const plan = sec.figPlan && sec.figPlan.length ? sec.figPlan : null;
+          const figs = (sec.figs || []).filter(f => f && f.src).map((f, fi) => {
+            const url = f.src.replace(/ /g, '%20');
+            const grow = 0;
+            return {
+              cap: pick(f.cap),
+              spanRef: el => {
+                if (!el) return;
+                if (stack) { el.style.flex = 'none'; el.style.width = 'min(100%,' + (stackW[fi] || 520) + 'px)'; el.style.minWidth = '0'; }
+                else if (grow) { el.style.flex = grow + ' 1 0'; el.style.minWidth = '0'; }
+              },
+              setSrc: el => { if (el && el.getAttribute('src') !== url) el.src = url; },
+              fitRef: el => {
+                if (!el) return;
+                const img = el.querySelector('img');
+                if (!img) return;
+                const apply = () => {
+                  const wide = img.naturalWidth >= img.naturalHeight * 1.15;
+                  el.style.width = wide ? '100vw' : '100%';
+                  el.style.marginLeft = wide ? 'calc(50% - 50vw)' : '0';
+                  el.style.alignItems = 'flex-start';
+                  img.style.alignSelf = 'flex-start';
+                  img.style.objectFit = 'fill';
+                  img.style.maxHeight = 'none';
+                  img.style.height = 'auto';
+                  img.style.width = wide ? '100%' : 'min(100%,520px)';
+                  el.querySelector('figcaption').style.padding = wide ? '0 28px' : '0';
+                };
+                if (img.complete && img.naturalWidth) apply();
+                else img.addEventListener('load', apply, { once: true });
+              }
+            };
+          });
+          const bullets = (sec.bullets || []).map(x => ({ k: pick(x.k), t: pick(x.t) }));
+          const ps = (sec.ps || []).map(x => ({ t: pick(x) }));
+          const statement = !figs.length && !bullets.length && ps.length <= 2;
+          const PC = L === 'pt'
+            ? { hint: 'Clique no acionador', caution: 'Atenção!', body: 'Ao acionar, sua localização em tempo real e o áudio são compartilhados com a Central', toastH: 'Sucesso ao Ativar!', toastT: 'Os guardas foram notificados.' }
+            : { hint: 'Click the trigger', caution: 'Caution!', body: 'Activating this alert shares real-time location and audio data with Dispatch', toastH: 'Successfully activated!', toastT: 'The guards have been notified.' };
+          const pPh = this.state.protoPhase || {};
+          const pMsg = this.state.protoMsg || {};
+          const group = g => ({
+            isP: false, isFigs: !g.proto, isProto: !!g.proto,
+            hint: PC.hint, caution: PC.caution, body: PC.body,
+            onLight: pPh.light === 2, onDark: pPh.dark === 2,
+            armLight: pPh.light === 1, armDark: pPh.dark === 1,
+            offLight: !pPh.light, offDark: !pPh.dark,
+            hasMsgLight: !!pMsg.light, hasMsgDark: !!pMsg.dark,
+            toastH: PC.toastH, toastT: PC.toastT,
+            blendRef: el => { if (el) el.style.setProperty('background-blend-mode', 'plus-lighter, normal'); },
+            clickLight: () => this.toggleProto('light'),
+            clickDark: () => this.toggleProto('dark'),
+            rows: (g.rows || []).map(r => ({
+              figs: (r.figs || []).map(fi2 => Object.assign({}, figs[fi2], {
+                sizeRef: el => { if (el) el.style.width = 'min(' + (r.w || 520) + 'px, calc((100% - ' + (32 * ((r.figs || []).length - 1)) + 'px) / ' + (r.figs || []).length + '))'; }
+              }))
+            }))
+          });
+          const blocks = [];
+          const tailBlocks = [];
+          ps.forEach((pp, pi) => {
+            blocks.push({ isP: true, isFigs: false, t: pp.t });
+            if (plan) plan.filter(g => g.after === pi + 1).forEach(g => blocks.push(group(g)));
+          });
+          if (plan) plan.filter(g => g.after > ps.length).forEach(g => tailBlocks.push(group(g)));
+          return {
+            n: String(si + 1).padStart(2, '0'), h: sec.h, ps, blocks, tailBlocks, bullets,
+            rowRef: el => { if (el && stack) { el.style.flexDirection = 'column'; el.style.alignItems = 'center'; el.style.flexWrap = 'nowrap'; } },
+            hasBullets: bullets.length > 0,
+            isStatement: statement, isBody: !statement,
+            figs, hasRows: !plan && figs.length > 1,
+            bleed: !plan && figs.length === 1 ? figs[0] : null, hasBleed: !plan && figs.length === 1
+          };
+        })
+      } : {},
+      caseCards: CASES.map(c => ({
+        num: c.num, tag: pick(NAVTITLE[c.id]) || '', title: pick(c.title),
+        setSrc: el => { const u = CARDIMG[c.id]; if (el && u && el.getAttribute('src') !== u) el.src = u; },
+        tiltRef: el => this.attachTilt(el),
+        enter: e => this.startCycle(e.currentTarget.querySelector('img'), CARDSEQ[c.id] || []),
+        leave: e => this.stopCycle(e.currentTarget.querySelector('img'), CARDSEQ[c.id] || []),
+        open: () => {
+          if (c.id === 'w1') { sessionStorage.setItem('gh:homeY', String(this._homeY || 0)); window.location.href = 'Honda%20Case%20Prototype.dc.html?lang=' + L; return; }
+          this.setState({ route: c.id, hover: null });
+          window.scrollTo(0, 0);
+        }
+      })),
+      goHome: () => { this.setState({ route: 'home', hover: null }); setTimeout(this.restoreHome, 0); },
+      introRef: el => { if (el && !el.dataset.done) { el.dataset.done = '1'; this.introRef.current = el; this.playIntro(el); } },
+      cursorRef: el => { if (el) { this.cursorRef.current = el; this.bindCursor(el); } },
+      cursorLabelRef: el => { if (el) this.cursorLabelRef.current = el; },
+      wheelRef: el => { if (el) { this.wheelRef.current = el; this.bindWheel(el); setTimeout(this.layoutWheel, 0); } },
+      frameRef: el => { if (el) this.frameRef.current = el; },
+      frameHostRef: el => { if (el) this.frameHostRef.current = el; },
+      frameImgRef: el => { if (el) this.frameImgRef.current = el; },
+      frameTagsRef: el => { if (el) this.frameTagsRef.current = el; },
+      caseList: WHEEL.map((w, i) => {
+        const fxRow = this.state.flickRow;
+        const scrTxt = t => t.replace(/[^\s\u2022]/g, ch => Math.random() > 0.42 ? ch : arc());
+        const c = w.caseId ? CASES.find(x => x.id === w.caseId) : null;
+        const imgs = c ? (CARDSEQ[c.id] || []) : [];
+        const parts = pick(w.title).split('\u2022');
+        return {
+          num: String(i + 1).padStart(3, '0'),
+          tint: this.state.hoverRow === i ? accent : '#111111',
+          pre: fxRow === i ? scrTxt(parts[0] + '\u2022 ') : parts[0] + '\u2022 ',
+          post: fxRow === i ? scrTxt((parts[1] || '').trim()) : (parts[1] || '').trim(),
+          year: c ? c.year : 'SOON',
+          cursor: w.caseId ? 'OPEN CASE' : 'SOON',
+          hasImgs: imgs.length > 0,
+          setSrc: el => { if (el && imgs.length && !el.getAttribute('src')) el.src = imgs[0]; },
+          slotRef: el => { if (el && !imgs.length) el.dataset.asciiHold = '1'; },
+          enter: e => {
+            const row = e.currentTarget;
+            clearInterval(this._flkT);
+            const tok = (this._flkTok || 0) + 1;
+            this._flkTok = tok;
+            let f = 0;
+            this.setState({ flickRow: i, hoverRow: i });
+            this._flkT = setInterval(function (self) {
+              if (self._flkTok !== tok) { return; }
+              if (++f >= 7) { clearInterval(self._flkT); self.setState({ flickRow: null }); return; }
+              self.forceUpdate();
+            }, 45, this);
+            const img = row.querySelector('img');
+            clearInterval(this._rowT);
+            if (!img || imgs.length < 2) return;
+            let k = 0;
+            this._rowT = setInterval(() => { k = (k + 1) % imgs.length; img.src = imgs[k]; }, 600);
+          },
+          leave: e => {
+            const row = e.currentTarget;
+            clearInterval(this._flkT);
+            this.setState({ flickRow: null, hoverRow: null });
+            clearInterval(this._rowT);
+            const img = row.querySelector('img');
+            if (img && imgs.length) img.src = imgs[0];
+          },
+          open: () => {
+            if (!w.caseId) return;
+            this._homeY = window.scrollY;
+            if (w.caseId === 'w1') { sessionStorage.setItem('gh:homeY', String(this._homeY)); window.location.href = 'Honda%20Case%20Prototype.dc.html?lang=' + L; return; }
+            this.setState({ route: w.caseId, hover: null });
+            window.scrollTo(0, 0);
+          }
+        };
+      }),
+      wheel: WREEL.map((w, i) => {
+        const c = w.caseId ? CASES.find(x => x.id === w.caseId) : null;
+        const imgs = c ? (CARDSEQ[c.id] || []) : [];
+        const parts = pick(w.title).split('•');
+        return {
+          title: pick(w.title),
+          pre: parts[0] + '• ',
+          post: (parts[1] || '').trim(),
+          cursor: w.caseId ? 'OPEN CASE' : 'SOON',
+          enter: (e) => {
+            const el = e.currentTarget;
+            el.dataset.wHov = '1';
+            el.style.color = LIME;
+            this.showFigs(i, imgs, w.kw || '');
+          },
+          leave: (e) => {
+            const el = e.currentTarget;
+            delete el.dataset.wHov;
+            this.hideFigs();
+            this.layoutWheel();
+          },
+          open: (e) => {
+            if (this.wGoTo(i)) { if (e && e.currentTarget) e.currentTarget.style.color = LIME; return; }
+            if (!w.caseId) return;
+            this.hideFigs();
+            if (w.caseId === 'w1') { sessionStorage.setItem('gh:homeY', String(window.scrollY)); window.location.href = 'Honda%20Case%20Prototype.dc.html?lang=' + L; return; }
+            this.setState({ route: w.caseId, hover: null });
+            window.scrollTo(0, 0);
+          }
+        };
+      }),
+      cards: CASES.map((c, i) => ({
+        num: c.num, year: c.year,
+        title: pick(c.title), tags: pick(c.tags), desc: pick(c.desc),
+        openLabel: t.open,
+        origin: origins[i] || 'bottom center',
+        isHover: hover === c.id,
+        enter: () => this.setState({ hover: c.id }),
+        leave: () => this.setState({ hover: null }),
+        open: () => { if (c.id === 'w1') { sessionStorage.setItem('gh:homeY', String(window.scrollY)); window.location.href = 'Honda%20Case%20Prototype.dc.html?lang=' + L; return; } this.setState({ route: c.id, hover: null }); window.scrollTo(0, 0); }
+      }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>
