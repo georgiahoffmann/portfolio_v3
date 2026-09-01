@@ -109,7 +109,7 @@ function renderFooterCards() {
         <img class="cyc-img" src="${url(seq[0] || c.img)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
         <div class="footer-case-card-copy" style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:6px;padding:14px 16px;background:rgba(255,255,248,.9);border-top:1px solid rgba(17,17,17,.12)">
           <span class="footer-case-card-meta" style="font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6C7411">${c.num} · ${bi(c.tag.en, c.tag.pt)}</span>
-          <span class="footer-case-card-title" style="font-family:'IBM Plex Sans',sans-serif;font-size:15px;font-weight:400;line-height:1.3;text-wrap:pretty">${bi(c.title.en, c.title.pt)}</span>
+          <span class="footer-case-card-title" style="font-family:'IBM Plex Sans',sans-serif;font-size:16.5px;font-weight:500;line-height:1.3;text-wrap:pretty">${bi(c.title.en, c.title.pt)}</span>
         </div>
       </div>
     </a>`;

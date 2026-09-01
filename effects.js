@@ -162,12 +162,12 @@ function bindCaseImageModal(scope) {
 
 // --- Grain overlay: a repeating SVG-noise layer over a section. -----------
 function grainURL(light) {
-  const lum = light ? 1 : 0;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 ${lum} 0 0 0 0 ${lum} 0 0 0 0 ${lum} 1 0 0 0 0"/><feComponentTransfer><feFuncA type="linear" slope="1.6" intercept="-0.25"/></feComponentTransfer></filter><rect width="200" height="200" filter="url(#n)"/></svg>`;
+  const lum = light ? 1 : 0.48;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="250" height="250"><filter id="n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 ${lum} 0 0 0 0 ${lum} 0 0 0 0 ${lum} 1 0 0 0 0"/><feComponentTransfer><feFuncA type="linear" slope="1.6" intercept="-0.25"/></feComponentTransfer></filter><rect width="250" height="250" filter="url(#n)"/></svg>`;
   return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
 }
 function addGrain(sec) {
-  const V = '7';
+  const V = '8';
   // Case-study pages (Honda's whole page, and the w2/w3 case template) never
   // get the grain texture — it read as an unwanted greyish film over the
   // content, not the intended subtle paper-grain accent.
@@ -183,7 +183,7 @@ function addGrain(sec) {
   const g = document.createElement('div');
   g.setAttribute('data-grain', V);
   g.setAttribute('data-no-reveal', '1');
-  g.style.cssText = `position:absolute;inset:-120px;z-index:40;pointer-events:none;mix-blend-mode:${light ? 'screen' : 'multiply'};opacity:${light ? .16 : .10};background-image:${grainURL(light)};background-repeat:repeat;animation:grainDrift 6s steps(6,end) infinite;will-change:background-position`;
+  g.style.cssText = `position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:${light ? 'screen' : 'multiply'};opacity:.15;background-image:${grainURL(light)};background-repeat:repeat;background-size:250px 250px;animation:grainDrift .22s steps(2,end) infinite;will-change:background-position`;
   if (getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
   sec.appendChild(g);
 }
@@ -1056,6 +1056,10 @@ function flyAst(root, wrap, ast, onDone) {
   ast.style.top = '0px';
   ast.style.margin = '0';
   ast.style.fontSize = '64px';
+  if (mobile) {
+    ast.style.width = '64px';
+    ast.style.height = '64px';
+  }
   ast.style.display = 'block';
   ast.style.transformOrigin = 'center';
   ast.style.transform = at(-70, vh + 90, -160, 1);
@@ -1064,8 +1068,17 @@ function flyAst(root, wrap, ast, onDone) {
     ast.style.transform = at(lx, ly, 0, 1);
     setTimeout(() => {
       if (wrap) { wrap.style.transition = 'opacity .44s ease'; wrap.style.opacity = '0'; }
-      ast.style.transition = 'transform 1520ms cubic-bezier(.55,.06,.28,1)';
-      ast.style.transform = at(lx, vh / 2, 420, 46);
+      if (mobile) {
+        // Grow the SVG's actual box so the browser re-renders its vectors at
+        // every size instead of enlarging a cached 64px compositor texture.
+        ast.style.transition = 'transform 1520ms cubic-bezier(.55,.06,.28,1), width 1520ms cubic-bezier(.55,.06,.28,1), height 1520ms cubic-bezier(.55,.06,.28,1)';
+        ast.style.width = '2944px';
+        ast.style.height = '2944px';
+        ast.style.transform = at(lx, vh / 2, 420, 1);
+      } else {
+        ast.style.transition = 'transform 1520ms cubic-bezier(.55,.06,.28,1)';
+        ast.style.transform = at(lx, vh / 2, 420, 46);
+      }
       setTimeout(() => {
         root.style.transition = 'opacity .48s ease';
         root.style.opacity = '0';
@@ -1110,11 +1123,27 @@ function vpSplit(root) {
       });
       el.dataset.vpDone = '1';
     }
-    el.querySelectorAll('[data-vp-l]').forEach(l => out.push(l));
+    el.querySelectorAll('[data-vp-l]').forEach(l => {
+      if (!l.dataset.vpWidthLocked) {
+        const width = l.getBoundingClientRect().width;
+        if (width > 0) {
+          l.style.width = `${width.toFixed(2)}px`;
+          l.style.textAlign = 'center';
+          l.dataset.vpWidthLocked = '1';
+        }
+      }
+      out.push(l);
+    });
   });
   return out;
 }
 function startTypeMorph(rootGetter) {
+  const capability = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)');
+  if (capability && !capability.matches) {
+    const stop = () => {};
+    stop.refresh = () => {};
+    return stop;
+  }
   const RADIUS = 170, FROM = 400, TO = 900;
   let cache = null, dirty = false, mouse = { x: -9999, y: -9999 };
   const mm = e => { mouse = { x: e.clientX, y: e.clientY }; dirty = true; };

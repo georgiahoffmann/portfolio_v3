@@ -45,37 +45,33 @@ function buildWorkList() {
     // the title permanently stuck on that garbage.
     const enPre = esc(parts.en[0]) + '• ', enPost = esc((parts.en[1] || '').trim());
     const ptPre = esc(parts.pt[0]) + '• ', ptPost = esc((parts.pt[1] || '').trim());
-    return `<div data-row="${i}" data-case="${w.caseId || ''}" data-cursor="${cursor}" class="h-row work-row"
-        style="display:grid;grid-template-columns:64px minmax(0,1fr) clamp(160px,20vw,300px) 72px;align-items:center;gap:clamp(12px,1.8vw,28px);padding:0 4px;border-bottom:1px solid rgba(17,17,17,.14);cursor:${w.caseId ? 'pointer' : 'default'};transition:background .4s ease;height:200px">
-      <span class="work-row-num" style="font-size:12px;letter-spacing:.1em;opacity:.5;font-variant-numeric:tabular-nums;color:#111111">${String(i + 1).padStart(3, '0')}</span>
+    return `<div data-row="${i}" data-case="${w.caseId || ''}" data-cursor="${cursor}" class="h-row work-row${w.caseId ? '' : ' is-coming-soon'}">
+      <span class="work-row-num">${String(i + 1).padStart(3, '0')}</span>
       <span class="row-title">
-        <span data-l="en"><span data-orig="${enPre}" style="font-weight:300;white-space:nowrap">${enPre}</span><span data-orig="${enPost}" style="font-weight:500;white-space:nowrap">${enPost}</span></span>
-        <span data-l="pt"><span data-orig="${ptPre}" style="font-weight:300;white-space:nowrap">${ptPre}</span><span data-orig="${ptPost}" style="font-weight:500;white-space:nowrap">${ptPost}</span></span>
+        <span data-l="en"><span data-orig="${enPre}" class="row-title-prefix">${enPre}</span><span data-orig="${enPost}" class="row-title-emphasis">${enPost}</span></span>
+        <span data-l="pt"><span data-orig="${ptPre}" class="row-title-prefix">${ptPre}</span><span data-orig="${ptPost}" class="row-title-emphasis">${ptPost}</span></span>
       </span>
-      <div class="row-slot work-row-slot" data-no-dx="1" style="position:relative;width:100%;height:140px;overflow:hidden;background:transparent;border:none">
-        ${c ? `<img class="row-img" alt="" style="width:100%;height:100%;object-fit:cover;object-position:${CARD_FOCUS[c.id] || 'center'};display:block;opacity:1;border:none" src="${url(CARDSEQ[c.id][0])}">` : ''}
+      <div class="row-slot work-row-slot" data-no-dx="1">
+        ${c ? `<img class="row-img" alt="" src="${url(CARDSEQ[c.id][0])}">` : ''}
       </div>
-      <span class="work-row-year" style="font-size:12px;letter-spacing:.1em;opacity:.55;text-align:right;font-variant-numeric:tabular-nums;color:#111111">${c ? c.year : 'SOON'}</span>
+      <span class="work-row-year">${c ? c.year : 'SOON'}</span>
     </div>`;
   }).join('');
 
   list.querySelectorAll('[data-row]').forEach(row => {
     const caseId = row.dataset.case;
-    const img = row.querySelector('.row-img');
     const titleEl = row.querySelector('.row-title');
     if (!caseId) buildAsciiPlaceholder(row.querySelector('.row-slot'), 1600);
     const activate = () => {
       row.style.background = 'rgba(17,17,17,.035)';
       if (caseId) {
         titleEl.style.color = '#A8CE00';
-        startCycle(img, CARDSEQ[caseId], 1200);
         flickerRowTitle(titleEl);
       }
     };
     const deactivate = () => {
       row.style.background = '';
       titleEl.style.color = '#111111';
-      if (caseId) stopCycle(img, CARDSEQ[caseId]);
     };
     row.addEventListener('mouseenter', activate);
     row.addEventListener('mouseleave', deactivate);
@@ -151,7 +147,7 @@ function buildCaseView(id) {
       </div>
     </nav>
 
-    <section data-grain-host="1" style="position:relative;width:100%;background:#F3F0E9;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(140px,20vh,200px) 28px clamp(52px,8vh,88px)">
+    <section data-grain-host="1" style="position:relative;width:100%;background:#FFFFF8;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(140px,20vh,200px) 28px clamp(52px,8vh,88px)">
       <div style="width:100%;max-width:1262px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(28px,4vh,44px)">
         <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase">
           <span style="color:#6C7411;white-space:nowrap">[CASE ${cs.num}]</span>
@@ -192,7 +188,7 @@ function buildCaseView(id) {
                 <img class="cyc-img" src="${url(CARDSEQ[c.id][0])}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
                 <div class="footer-case-card-copy" style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:6px;padding:14px 16px;background:rgba(255,255,248,.9);border-top:1px solid rgba(17,17,17,.12)">
                   <span class="footer-case-card-meta" style="font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6C7411">${c.num} · ${bi(pick(NAVTITLE[c.id], 'en'), pick(NAVTITLE[c.id], 'pt'))}</span>
-                  <span class="footer-case-card-title" style="font-family:'IBM Plex Sans',sans-serif;font-size:15px;font-weight:400;line-height:1.3;text-wrap:pretty">${bi(pick(c.title, 'en'), pick(c.title, 'pt'))}</span>
+                  <span class="footer-case-card-title" style="font-family:'IBM Plex Sans',sans-serif;font-size:16.5px;font-weight:500;line-height:1.3;text-wrap:pretty">${bi(pick(c.title, 'en'), pick(c.title, 'pt'))}</span>
                 </div>
               </div>
             </div>`).join('')}
@@ -456,9 +452,9 @@ let ioReveal = null, dxPump = null;
 
 function bootFx() {
   const scope = document.body;
-  // The portfolio uses clean color layers. Removing the texture overlays
-  // prevents grey seams where adjacent full-bleed sections meet.
-  scope.querySelectorAll('[data-grain]').forEach(el => el.remove());
+  // The grain stays behind each section's z-indexed content, so images,
+  // navigation and the pointer retain their original rendering.
+  document.querySelectorAll('.home-view > section').forEach(section => addGrain(section));
 
   if (!ioReveal) {
     ioReveal = new IntersectionObserver(entries => {
