@@ -10,7 +10,7 @@ This mobile application was **developed in 2025** for a **Govtech** speciali
 
 The brief required a platform enabling **women with active police reports** to **alert the** **Municipal Guard during critical risk situations.** The project was integrated into a **broader organizational ecosystem for the Guard**, which was being designed simultaneously by the team.
 
-As the **Lead Product Designer** in a high-velocity environment, I collaborated directly with the Tech Lead to deliver this mission-critical solution within a four-week timeframe. My responsibilities spanned from **end-to-end product strategy** to the final high-fidelity interactive design.
+As the **Product Designer** in a high-velocity environment, I collaborated directly with the Tech Lead to deliver this mission-critical solution within a four-week timeframe. My responsibilities spanned from **end-to-end product strategy** to the final high-fidelity interactive design.
 
 # **The Problem**
 

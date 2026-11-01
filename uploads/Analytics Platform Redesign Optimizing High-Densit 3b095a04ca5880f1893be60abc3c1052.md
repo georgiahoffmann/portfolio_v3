@@ -10,7 +10,7 @@
 
 The legacy system — an internal desktop application — suffered from **information architecture discrepancies** and **fragmented data visualizations**. These issues hindered metric interpretation and significantly increased the cognitive load required for strategic analysis.
 
-As the **Lead Product Designer** in an Agile environment, I mitigated project risks by working in direct partnership with the Founder/Product Manager and a fellow Product Designer.
+As the **Product Designer** in an Agile environment, I mitigated project risks by working in direct partnership with the Founder/Product Manager and a fellow Product Designer.
 
 I spearheaded stakeholder workshops and strategic flow definitions to translate product decisions into visual design guidelines.
 

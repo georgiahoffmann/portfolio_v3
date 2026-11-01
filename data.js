@@ -61,8 +61,8 @@ const CASES = [
       pt: 'Compliance assistido por IA para uma gigante automotiva japonesa: um ecossistema substituindo planilhas de auditoria descentralizadas em sete níveis de acesso.'
     },
     kicker: {
-      en: 'AI-ASSISTED COMPLIANCE · ENTERPRISE · MULTI-ACCESS · LEAD PRODUCT DESIGNER',
-      pt: 'COMPLIANCE ASSISTIDO POR IA · ENTERPRISE · MULTIACESSO · LEAD PRODUCT DESIGNER'
+      en: 'AI-ASSISTED COMPLIANCE · ENTERPRISE · MULTI-ACCESS · PRODUCT DESIGNER',
+      pt: 'COMPLIANCE ASSISTIDO POR IA · ENTERPRISE · MULTIACESSO · PRODUCT DESIGNER'
     },
     intro: {
       en: 'Architectural design of an internal compliance ecosystem for a Japanese automotive multinational — replacing a workflow sustained by decentralized spreadsheets across multiple layers of hierarchy with a single digital hub with reliable audit trails.',
@@ -78,7 +78,7 @@ const CASES = [
         { h: 'Context', ps: [
           'This project involved the architectural design of an internal corporate compliance ecosystem for a Japanese multinational in the automotive industry. Over the course of a quarter, the platform was conceived to replace an existing workflow sustained by decentralized spreadsheets distributed across multiple layers of hierarchy.',
           'The need for change became clear as operational friction increased and data fragmented across global subsidiaries, undermining traceability and consistency. The core goal was to reduce decision-making latency and strengthen governance — transforming a manual, error-prone process into a single digital hub with reliable audit trails.',
-          'As Lead Product Designer in an Agile environment, I orchestrated the design strategy in direct alignment with product leadership (Founder/Product Manager), two Product Designers and the QA team. Direct stakeholder engagement was maintained with the platform\'s System Administrator (SME) to ensure the information architecture and validation flows met audit requirements.'
+          'As Product Designer in an Agile environment, I orchestrated the design strategy in direct alignment with product leadership (Founder/Product Manager), two Product Designers and the QA team. Direct stakeholder engagement was maintained with the platform\'s System Administrator (SME) to ensure the information architecture and validation flows met audit requirements.'
         ]},
         { h: 'Problem', ps: [
           'The discovery phase was dedicated to mapping extensive business rules and defining a scalable Information Architecture. In collaboration with the Product Manager and key stakeholders, we identified the fundamental systemic bottlenecks.'
@@ -157,7 +157,7 @@ const CASES = [
         { h: 'Contexto', ps: [
           'Este projeto consistiu no desenho de um ecossistema interno de compliance corporativo para uma multinacional japonesa do setor automotivo. Ao longo de um trimestre, a plataforma foi concebida para substituir um fluxo já existente e sustentado por planilhas descentralizadas, distribuídas por múltiplas camadas hierárquicas.',
           'A necessidade de mudança ficou evidente à medida que o atrito operacional aumentava e os dados se fragmentavam entre subsidiárias globais, comprometendo a rastreabilidade e a consistência das informações. O objetivo central foi reduzir a latência na tomada de decisão e fortalecer a governança, transformando um processo manual e suscetível a erros em um hub digital único, com trilhas de auditoria confiáveis.',
-          'Atuei como Lead Product Designer em um contexto Agile, conduzindo a estratégia de design em alinhamento direto com a liderança de produto (Founder/Product Manager), duas Product Designers e o time de QA. Mantivemos comunicação contínua com o System Administrator (SME) da plataforma para garantir que a arquitetura da informação e os fluxos de validação atendessem às exigências de auditoria.'
+          'Atuei como Product Designer em um contexto Agile, conduzindo a estratégia de design em alinhamento direto com a liderança de produto (Founder/Product Manager), duas Product Designers e o time de QA. Mantivemos comunicação contínua com o System Administrator (SME) da plataforma para garantir que a arquitetura da informação e os fluxos de validação atendessem às exigências de auditoria.'
         ]},
         { h: 'Problema', ps: [
           'As etapas de discovery foram dedicadas a mapear regras de negócio extensas e a definir uma Arquitetura da Informação escalável. Em colaboração com o Product Manager e stakeholders-chave, consolidamos os principais gargalos sistêmicos.'
@@ -244,8 +244,8 @@ const CASES = [
       pt: 'Um alerta mobile crítico para mulheres com boletim de ocorrência ativo — UI camuflada, acionamento silencioso e feedback em tempo real com a Guarda Municipal.'
     },
     kicker: {
-      en: 'PRODUCT DESIGN · UX STRATEGY · GOVTECH · ACCESSIBILITY · LEAD PRODUCT DESIGNER',
-      pt: 'PRODUCT DESIGN · ESTRATÉGIA DE UX · GOVTECH · ACESSIBILIDADE · LEAD PRODUCT DESIGNER'
+      en: 'PRODUCT DESIGN · UX STRATEGY · GOVTECH · ACCESSIBILITY · PRODUCT DESIGNER',
+      pt: 'PRODUCT DESIGN · ESTRATÉGIA DE UX · GOVTECH · ACESSIBILIDADE · PRODUCT DESIGNER'
     },
     intro: {
       en: 'A mobile application developed in 2025 for a Govtech specializing in digital solutions for municipal public safety, enabling women with active police reports to alert the Municipal Guard during critical risk situations.',
@@ -259,7 +259,7 @@ const CASES = [
       en: [
         { h: 'Context', ps: [
           'The brief required a platform enabling women with active police reports to alert the Municipal Guard during critical risk situations. The project was integrated into a broader organizational ecosystem for the Guard, being designed simultaneously by the team.',
-          'As Lead Product Designer in a high-velocity environment, I collaborated directly with the Tech Lead to deliver this mission-critical solution within a four-week timeframe. My responsibilities spanned end-to-end product strategy through final high-fidelity interactive design.'
+          'As Product Designer in a high-velocity environment, I collaborated directly with the Tech Lead to deliver this mission-critical solution within a four-week timeframe. My responsibilities spanned end-to-end product strategy through final high-fidelity interactive design.'
         ]},
         { h: 'Problem', ps: [
           'As part of a larger institutional delivery, the project was bound by significant scope, technical and business constraints. As design lead, I facilitated the initial stakeholder session to qualitatively validate research-based hypotheses and refine the roadmap.',
@@ -351,7 +351,7 @@ const CASES = [
       pt: [
         { h: 'Contexto', ps: [
           'O briefing pedia uma plataforma que permitisse a mulheres com boletim de ocorrência ativo acionar a Guarda Municipal em situações críticas de risco. O projeto integrava um ecossistema organizacional mais amplo da Guarda, desenhado simultaneamente pelo time.',
-          'Como Lead Product Designer em um ambiente de alta velocidade, colaborei diretamente com o Tech Lead para entregar essa solução crítica em quatro semanas. Minhas responsabilidades foram da estratégia de produto ponta a ponta até o design interativo final em alta fidelidade.'
+          'Como Product Designer em um ambiente de alta velocidade, colaborei diretamente com o Tech Lead para entregar essa solução crítica em quatro semanas. Minhas responsabilidades foram da estratégia de produto ponta a ponta até o design interativo final em alta fidelidade.'
         ]},
         { h: 'Problema', ps: [
           'Como parte de uma entrega institucional maior, o projeto tinha restrições relevantes de escopo, técnicas e de negócio. Como líder de design, conduzi a primeira sessão com stakeholders para validar qualitativamente as hipóteses da pesquisa e refinar o roadmap.',
@@ -452,8 +452,8 @@ const CASES = [
       pt: 'Dashboards densos de KPIs e OKRs redesenhados para usuários experts em múltiplos níveis de acesso dentro de uma fintech.'
     },
     kicker: {
-      en: 'PRODUCT DESIGN · UX STRATEGY · DATA VISUALIZATION · LEAD PRODUCT DESIGNER',
-      pt: 'PRODUCT DESIGN · ESTRATÉGIA DE UX · VISUALIZAÇÃO DE DADOS · LEAD PRODUCT DESIGNER'
+      en: 'PRODUCT DESIGN · UX STRATEGY · DATA VISUALIZATION · PRODUCT DESIGNER',
+      pt: 'PRODUCT DESIGN · ESTRATÉGIA DE UX · VISUALIZAÇÃO DE DADOS · PRODUCT DESIGNER'
     },
     intro: {
       en: 'Developed in 2025 for a fintech, this project redesigned the analytics platform used daily by financial advisors and their teams for KPI-driven decision-making.',
@@ -467,7 +467,7 @@ const CASES = [
       en: [
         { h: 'Context', ps: [
           'The legacy system — an internal desktop application — suffered from information architecture discrepancies and fragmented data visualizations. These issues hindered metric interpretation and significantly increased the cognitive load required for strategic analysis.',
-          'As Lead Product Designer in an Agile environment, I mitigated project risks working in direct partnership with the Founder/Product Manager and a fellow Product Designer, spearheading stakeholder workshops and strategic flow definitions to translate product decisions into visual design guidelines.'
+          'As Product Designer in an Agile environment, I mitigated project risks working in direct partnership with the Founder/Product Manager and a fellow Product Designer, spearheading stakeholder workshops and strategic flow definitions to translate product decisions into visual design guidelines.'
         ]},
         { h: 'Problem', ps: [
           'During discovery we mapped the pain points of the existing system with a key stakeholder who was also an active user. This dual role added complexity to decision-making, but allowed rapid alignment between business goals and the actual user experience.',
@@ -547,7 +547,7 @@ const CASES = [
       pt: [
         { h: 'Contexto', ps: [
           'O sistema legado — uma aplicação desktop interna — tinha discrepâncias de arquitetura da informação e visualizações de dados fragmentadas. Isso dificultava a interpretação das métricas e aumentava significativamente a carga cognitiva exigida na análise estratégica.',
-          'Como Lead Product Designer em ambiente Agile, mitiguei riscos do projeto em parceria direta com o Founder/Product Manager e outra Product Designer, conduzindo workshops com stakeholders e a definição estratégica dos fluxos para traduzir decisões de produto em diretrizes de design visual.'
+          'Como Product Designer em ambiente Agile, mitiguei riscos do projeto em parceria direta com o Founder/Product Manager e outra Product Designer, conduzindo workshops com stakeholders e a definição estratégica dos fluxos para traduzir decisões de produto em diretrizes de design visual.'
         ]},
         { h: 'Problema', ps: [
           'No discovery, mapeamos as dores do sistema existente com um stakeholder que também era usuário ativo. Esse papel duplo adicionou complexidade à tomada de decisão, mas permitiu alinhamento rápido entre objetivos de negócio e a experiência real de uso.',
