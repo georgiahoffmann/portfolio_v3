@@ -8,7 +8,7 @@ COLL = "ZENI_cenas"
 ASPECTO = 16 / 9
 MARGEM = 1.2
 LENTE = 50.0
-PREVIEW_CENA = None
+PREVIEW_CENA = "final"
 
 CORTE_Y = 0.0
 LED_MATERIAL = "ZENI_mat_icone_led"

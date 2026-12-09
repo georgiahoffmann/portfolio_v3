@@ -14,6 +14,11 @@ export const clock = {
   rawDt: 0.016, // s do último frame, sem clamp (para medir performance)
   frame: 0,
   visible: !document.hidden,
+  // O stage marca `rendered` quando desenhou neste frame. O custo de um
+  // render aparece no dt do frame SEGUINTE, por isso a qualidade olha
+  // `prevRendered` para medir só frames em que a GPU trabalhou.
+  rendered: false,
+  prevRendered: false,
 };
 
 const subs = []; // { fn, order }
@@ -27,6 +32,8 @@ function tick(timeSec) {
   clock.dt = Math.min(raw, MAX_DT);
   clock.time += clock.dt;
   clock.frame++;
+  clock.prevRendered = clock.rendered;
+  clock.rendered = false;
   if (!sorted) {
     subs.sort((a, b) => a.order - b.order);
     sorted = true;

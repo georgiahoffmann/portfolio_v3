@@ -60,8 +60,10 @@ export const quality = state;
 let t = 0, probeSum = 0, probeN = 0, below = 0, cooldown = 0;
 if (!forced) {
   onTick(c => {
-    // Quadros de aba oculta/engasgo longo não dizem nada sobre a GPU.
-    if (!c.visible || c.rawDt > 0.25) return;
+    // Só conta frames depois de um render real: com a cena parada o loop
+    // gira vazio a 60 fps e mascararia o custo. Aba oculta e engasgos
+    // longos (carregamento, compilação) também não dizem nada sobre a GPU.
+    if (!c.prevRendered || !c.visible || c.rawDt > 0.25) return;
     t += c.rawDt;
     if (t < WARMUP) return;
     state.fps += (1 / c.rawDt - state.fps) * 0.1; // média móvel

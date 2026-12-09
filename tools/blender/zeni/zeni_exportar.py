@@ -8,6 +8,7 @@ ZERAR_POSICAO = True
 CAMERAS = True
 DRACO = False
 LED_MATERIAL = "ZENI_mat_icone_led"
+CORPO = "ZENI_corpo"
 
 
 def desfazer_preview():
@@ -33,11 +34,44 @@ def desfazer_preview():
     return n
 
 
+def raiz_vazia(prod):
+    filhos = [(c, c.matrix_world.copy()) for c in prod.children]
+    mw = prod.matrix_world.copy()
+    prod.name = CORPO
+    raiz = bpy.data.objects.new(PRODUCT, None)
+    for col in prod.users_collection:
+        col.objects.link(raiz)
+    raiz.matrix_world = mw
+    prod.parent = raiz
+    prod.matrix_world = mw
+    for c, m in filhos:
+        c.parent = raiz
+        c.matrix_world = m
+    for k in list(prod.keys()):
+        if not k.startswith("_"):
+            raiz[k] = prod[k]
+    bpy.context.view_layer.update()
+    return raiz, prod, filhos
+
+
+def desfazer_raiz(raiz, prod, filhos):
+    mw = raiz.matrix_world.copy()
+    prod.parent = None
+    prod.matrix_world = mw
+    for c, m in filhos:
+        c.parent = prod
+        c.matrix_world = m
+    bpy.data.objects.remove(raiz, do_unlink=True)
+    prod.name = PRODUCT
+    bpy.context.view_layer.update()
+
+
 def main():
     if bpy.context.object and bpy.context.object.mode != "OBJECT":
         bpy.ops.object.mode_set(mode="OBJECT")
     previa = desfazer_preview()
-    prod = bpy.data.objects[PRODUCT]
+    raiz, corpo, filhos = raiz_vazia(bpy.data.objects[PRODUCT])
+    prod = raiz
     objs = [o for o in [prod] + list(prod.children_recursive) if o.type != "LIGHT"]
     if not CAMERAS:
         objs = [o for o in objs if o.type != "CAMERA"]
@@ -80,6 +114,7 @@ def main():
             o.select_set(o in sel)
         bpy.context.view_layer.objects.active = act
         bpy.context.view_layer.update()
+        desfazer_raiz(raiz, corpo, filhos)
     print("[ZENI] exportado: %s (%.1f MB, %d objetos, %d cameras%s)" % (
         path, os.path.getsize(path) / 1e6, len(objs), len(cams), ", previa desfeita" if previa else ""))
 
