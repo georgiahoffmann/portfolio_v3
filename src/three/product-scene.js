@@ -1,16 +1,17 @@
 // Monta a cena 3D de um produto no canvas da página.
 // Entra por import dinâmico (mount.js), então nada daqui pesa no
-// carregamento inicial. Nesta etapa: carrega, normaliza, ilumina e mostra
-// a primeira câmera. O controlador de cenas (scroll) entra na próxima.
+// carregamento inicial: three.js, GSAP ScrollTrigger e o controlador
+// chegam juntos neste chunk.
 import { getStage } from './stage.js';
 import { getEnvironment } from './environment.js';
 import { createLighting } from './lighting.js';
 import { parseModel } from './loader.js';
-import { framePose, fitClipping } from './framing.js';
+import { createSceneController } from './scenes/controller.js';
+import { createStory } from '../product/story.js';
 
-export async function bootProduct({ canvas, profile, buffer }) {
+export async function bootProduct({ canvas, section, profile, buffer }) {
   const stage = getStage(canvas);
-  const { renderer, scene, camera } = stage;
+  const { renderer, scene } = stage;
 
   scene.environment = getEnvironment(renderer);
   const lighting = createLighting(stage);
@@ -18,23 +19,14 @@ export async function bootProduct({ canvas, profile, buffer }) {
   const model = await parseModel(await buffer);
   scene.add(model.root);
 
-  const cam = model.cameras[0];
-  if (!cam) throw new Error(`${profile.id}: GLB sem câmeras`);
-  const pose = { position: camera.position, quaternion: camera.quaternion, fov: 0 };
-  const applyCamera = () => {
-    framePose(cam, model.target(cam), model.box, camera.aspect, pose);
-    camera.fov = pose.fov;
-    fitClipping(camera, model.box);
-    stage.invalidate();
-  };
-  stage.onResize(applyCamera);
-  stage.stats.scene = cam.userData.cena ?? cam.name;
+  const controller = createSceneController({ stage, model, lighting, profile });
+  const story = createStory({ section, controller });
 
   performance.mark('p3d:compile-start');
   await stage.compile();
   performance.mark('p3d:compile-ready');
   stage.start();
 
-  if (window.__site) window.__site.product = { id: profile.id, model, lighting };
-  return { stage, model, lighting };
+  if (window.__site) window.__site.product = { id: profile.id, model, lighting, controller, story };
+  return { stage, model, lighting, controller, story };
 }

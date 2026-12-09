@@ -458,20 +458,40 @@ html[data-route="w2"] .case-view[data-case="w2"], html[data-route="w3"] .case-vi
 }
 
 /* ============================================================
-   Páginas de produto (nido.html, …): seção 3D.
+   Páginas de produto (nido.html, …): história 3D.
+   A seção tem uma tela de scroll por cena; o palco é sticky.
    O canvas fica escondido sobre o poster até o primeiro frame;
    sem WebGL ou com erro, o poster permanece (data-state="fallback").
    ============================================================ */
-.product-stage { position: relative; height: 100svh; min-height: 420px; overflow: hidden; background: #F2F1EE; }
-.product-poster { position: absolute; inset: 0; background: #F2F1EE center / cover no-repeat; }
-.product-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .5s ease; }
-.product-stage[data-state="ready"] canvas { opacity: 1; }
+.product-story { position: relative; height: calc((var(--scenes, 1) - 1) * 90svh + 100svh); background: #F2F1EE; }
+.product-sticky { position: sticky; top: 0; height: 100svh; min-height: 420px; overflow: hidden; }
+.product-story canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .5s ease; }
+.product-story[data-state="ready"] canvas { opacity: 1; }
+/* Poster com o mesmo enquadramento do 3D: altura cheia em telas largas;
+   em tela estreita, o produto ocupa ~92% da largura (--poster-k). */
+.product-poster {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(calc(max(100svh, 420px) * 16 / 9), calc(100vw * var(--poster-k, 1))); max-width: none; height: auto;
+}
+.product-caption {
+  position: absolute; left: 28px; right: 28px; bottom: clamp(24px, 6vh, 56px);
+  display: flex; flex-direction: column; gap: 10px; pointer-events: none; color: #111111; transition: color .4s ease;
+}
+.product-count { font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; opacity: .5; font-variant-numeric: tabular-nums; }
+.product-steps { list-style: none; margin: 0; padding: 0; display: grid; }
+.product-steps li {
+  grid-area: 1 / 1; font-family: 'IBM Plex Sans', sans-serif; font-weight: 300;
+  font-size: clamp(28px, 4.4vw, 64px); line-height: 1.05; letter-spacing: -.02em;
+  opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease;
+}
+.product-steps li.is-active { opacity: 1; transform: none; }
+.product-story[data-tone="escuro"] .product-caption { color: #F2F1EE; }
 .product-status {
-  position: absolute; left: 28px; bottom: 24px;
+  position: absolute; right: 28px; bottom: 24px;
   font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
   opacity: 0; transition: opacity .3s ease; pointer-events: none;
 }
-.product-stage[data-state="loading"] .product-status { opacity: .45; }
+.product-story[data-state="loading"] .product-status { opacity: .45; }
 @media (prefers-reduced-motion: reduce) {
-  .product-stage canvas, .product-status { transition: none; }
+  .product-story canvas, .product-status, .product-caption, .product-steps li { transition: none; }
 }

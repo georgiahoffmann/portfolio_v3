@@ -10,7 +10,7 @@
 import { onTick } from '../core/ticker.js';
 
 export function mountProduct(profile) {
-  const section = document.querySelector('[data-product-stage]');
+  const section = document.querySelector('[data-product-story]');
   if (!section) return;
   const canvas = section.querySelector('canvas');
   const setState = s => { section.dataset.state = s; };
@@ -40,7 +40,7 @@ export function mountProduct(profile) {
       performance.mark('p3d:import-start');
       const { bootProduct } = await import('../three/product-scene.js');
       performance.mark('p3d:import-ready');
-      const { stage } = await bootProduct({ canvas, profile, buffer });
+      const { stage } = await bootProduct({ canvas, section, profile, buffer });
       stage.on('lost', () => setState('fallback'));
       stage.on('restored', () => setState('ready'));
       // Mostra o canvas só depois do primeiro frame desenhado (sem rAF próprio).

@@ -7,7 +7,7 @@ import { Color, DirectionalLight } from 'three';
 
 // Distâncias pensadas para o produto normalizado (maior lado = 2).
 export const PRESETS = {
-  estudio: { background: '#F2F1EE', environment: 0.7, key: 1.5, back: 0 },
+  estudio: { background: '#F2F1EE', environment: 1.2, key: 1.2, back: 0 },
   escuro: { background: '#0B0C0E', environment: 0.02, key: 0, back: 2.6 },
 };
 

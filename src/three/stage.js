@@ -107,7 +107,11 @@ function createStage(canvas) {
     /** Pede um novo frame. */
     invalidate() { dirty = true; },
     /** Mantém o render contínuo enquanto `key` estiver ativa (ex.: pulso, tween). */
-    setAnimating(key, on) { on ? animating.add(key) : animating.delete(key); dirty = true; },
+    setAnimating(key, on) {
+      if (on === animating.has(key)) return;
+      on ? animating.add(key) : animating.delete(key);
+      dirty = true;
+    },
     onBeforeRender(fn) { beforeRender.add(fn); return () => beforeRender.delete(fn); },
     onResize(fn) { resizeHooks.add(fn); if (width) fn(width, height); return () => resizeHooks.delete(fn); },
     on(evt, fn) { listeners[evt].add(fn); return () => listeners[evt].delete(fn); },

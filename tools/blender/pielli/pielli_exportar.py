@@ -9,6 +9,12 @@ TEXTURA = "pielli_gradiente.png"
 TEXTURA_TAMANHO = 2048
 UV_NOME = "Gradiente_UV"
 COLL_CENAS = "Pielli_cenas"
+LIMITE_TRIANGULOS = {
+    "Patch_Flange_Silicone_Leitoso": 60000,
+    "Patch_Cupula_Silicone_Translucido": 6000,
+    "PieliHW_SnapDome": 2500,
+    "PieliHW_Eletrodos": 3000,
+}
 
 FAZER_BAKE = True
 EXPORTAR = True
@@ -160,6 +166,28 @@ def restaurar_transparencia(guardado):
             m.surface_render_method = metodo
 
 
+def reduzir_para_site():
+    dg = bpy.context.evaluated_depsgraph_get()
+    mods = []
+    for nome, alvo in LIMITE_TRIANGULOS.items():
+        o = bpy.data.objects.get(nome)
+        if o is None or o.type != "MESH":
+            continue
+        me = o.evaluated_get(dg).to_mesh()
+        me.calc_loop_triangles()
+        n = len(me.loop_triangles)
+        o.evaluated_get(dg).to_mesh_clear()
+        if n <= alvo:
+            continue
+        m = o.modifiers.new("site_reduzir", "DECIMATE")
+        m.decimate_type = "COLLAPSE"
+        m.ratio = alvo / n
+        m.use_collapse_triangulate = True
+        mods.append((o, m))
+        print("[PIELLI GLB] %s: %d -> ~%d triangulos so no .glb" % (nome, n, alvo))
+    return mods
+
+
 def exportar(root, flange, mat_grad, img):
     ocultos = []
     for o in root.children:
@@ -208,6 +236,7 @@ def exportar(root, flange, mat_grad, img):
     sel = [o for o in bpy.context.view_layer.objects if o.select_get()]
     ativo = bpy.context.view_layer.objects.active
     caminho = os.path.join(pasta(), ARQUIVO_GLB)
+    reduzidos = reduzir_para_site()
     try:
         for o in sel:
             o.select_set(False)
@@ -232,6 +261,8 @@ def exportar(root, flange, mat_grad, img):
         )
     finally:
         restaurar_transparencia(guardado)
+        for o, m in reduzidos:
+            o.modifiers.remove(m)
         for o, h, hr in ocultos:
             o.hide_set(h)
             o.hide_render = hr

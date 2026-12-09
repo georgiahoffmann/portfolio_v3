@@ -6,14 +6,15 @@ import { resolve } from 'node:path';
 export default defineConfig({
   build: {
     target: 'es2020',
-    // O chunk do three.js (~650 KB, ~165 KB gzip) é esperado: entra só por
+    // O chunk do three.js (~700 KB, ~185 KB gzip, com ScrollTrigger) é esperado: entra só por
     // import dinâmico nas páginas de produto, nunca no carregamento inicial.
-    chunkSizeWarningLimit: 700,
+    chunkSizeWarningLimit: 750,
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         honda: resolve(import.meta.dirname, 'honda.html'),
         nido: resolve(import.meta.dirname, 'nido.html'),
+        zeni: resolve(import.meta.dirname, 'zeni.html'),
       },
     },
   },
