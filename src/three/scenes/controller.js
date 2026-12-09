@@ -13,7 +13,7 @@
 //   amortecimento nem interpolação: a cena troca em corte seco.
 // - O que é específico de cada produto (dobradiça → parâmetro, deslocamentos
 //   extras, emissões) vem do perfil.
-import { Box3, Quaternion, Vector3 } from 'three';
+import { Box3, Quaternion, Vector3, Raycaster, Vector2 } from 'three';
 import { quality } from '../../core/quality.js';
 import { framePose, fitClipping } from '../framing.js';
 import { makeKey, blendKeys } from './camera-path.js';
@@ -23,7 +23,7 @@ const AXES = { x: new Vector3(1, 0, 0), y: new Vector3(0, 1, 0), z: new Vector3(
 const DAMPING = 7; // 1/s: quanto maior, mais rápido o progresso alcança o scroll
 const _q = new Quaternion(), _v = new Vector3();
 
-export function createSceneController({ stage, model, lighting, profile }) {
+export function createSceneController({ stage, model, lighting, profile, section }) {
   const { camera } = stage;
   const scenes = model.cameras.map((cam, i) => ({
     index: i,
@@ -45,7 +45,13 @@ export function createSceneController({ stage, model, lighting, profile }) {
     if (u.visible_when) conditional.push(o);
   });
   const hiddenByName = n => model.node(n);
-  const material = profile.materials ? profile.materials(model) : null;
+  // Runtime do perfil: estados de material, deslocamentos extras e
+  // animações que acontecem DENTRO de uma cena (prensa, pulso, status).
+  // tick(dt) devolve true quando algo mudou e o estado precisa ser reaplicado.
+  const runtime = profile.setup
+    ? profile.setup({ model, stage, section, quality, reduced: () => quality.reducedMotion, pick: (e, objs) => pick(stage, e, objs) })
+    : profile.materials ? profile.materials(model) : null;
+  const offsetY = runtime?.offsetY ?? profile.offsetY;
 
   // Caixa de cada cena (com o estado dela aplicado) e a união de todas:
   // enquadramento usa a da cena; near/far usam a união (sem "pulos").
@@ -89,7 +95,7 @@ export function createSceneController({ stage, model, lighting, profile }) {
   function applyModel(p, nearScene) {
     for (const o of offsetNodes) {
       const b = o.userData.base;
-      const dy = profile.offsetY ? profile.offsetY(o, p) : (o.userData.explode_dy ?? 0) * (p.explode ?? 0);
+      const dy = offsetY ? offsetY(o, p) : (o.userData.explode_dy ?? 0) * (p.explode ?? 0);
       o.position.set(b.position.x, b.position.y + dy, b.position.z);
     }
     for (const o of hingeNodes) {
@@ -120,7 +126,7 @@ export function createSceneController({ stage, model, lighting, profile }) {
     resetListVisibility();
     applyModel(out, near);
     lighting.setMix(out.mix ?? 0);
-    material?.update(out, near);
+    runtime?.update?.(out, near, { i, j, t, scenes });
     cut?.update(out.corte ?? 0);
     blendKeys(scenes[i].pose, scenes[j].pose, t, camera);
     fitClipping(camera, model.unionBox);
@@ -138,13 +144,14 @@ export function createSceneController({ stage, model, lighting, profile }) {
       current = Math.abs(diff) < 1e-4 ? target : current + diff * (1 - Math.exp(-DAMPING * c.dt));
     }
     if ((current !== target) !== moving) { moving = !moving; stage.setAnimating('cenas', moving); }
+    if (runtime?.tick?.(c.dt, scenes[active], current)) applied = -1;
     if (current === applied) return;
     applied = current;
     apply(current);
     stage.invalidate();
   });
 
-  return {
+  const api = {
     scenes,
     cut,
     /** Progresso desejado, de 0 a N-1 (o amortecimento leva até lá). */
@@ -158,6 +165,8 @@ export function createSceneController({ stage, model, lighting, profile }) {
     get active() { return scenes[active]; },
     onSceneChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
   };
+  runtime?.attach?.(api);
+  return api;
 
   function paramsOf(data) {
     const p = {};
@@ -169,6 +178,15 @@ export function createSceneController({ stage, model, lighting, profile }) {
     p.corte = Number(data.corte) || 0;
     return p;
   }
+}
+
+const _ray = new Raycaster(), _ndc = new Vector2();
+/** Raycast de um evento de ponteiro contra `objects` (usado nas interações). */
+function pick(stage, event, objects) {
+  const r = stage.canvas.getBoundingClientRect();
+  _ndc.set(((event.clientX - r.left) / r.width) * 2 - 1, -((event.clientY - r.top) / r.height) * 2 + 1);
+  _ray.setFromCamera(_ndc, stage.camera);
+  return _ray.intersectObjects(objects, true)[0] ?? null;
 }
 
 /** Ponto enquadrado quando a câmera não traz `alvo`: o mais próximo do centro do produto sobre o eixo de visão. */

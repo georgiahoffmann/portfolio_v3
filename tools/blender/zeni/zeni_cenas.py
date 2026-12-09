@@ -8,7 +8,7 @@ COLL = "ZENI_cenas"
 ASPECTO = 16 / 9
 MARGEM = 1.2
 LENTE = 50.0
-PREVIEW_CENA = "final"
+PREVIEW_CENA = None
 
 CORTE_Y = 0.0
 LED_MATERIAL = "ZENI_mat_icone_led"
@@ -254,9 +254,12 @@ def main():
         cam["led"] = c["led"]
         cam["ocultar"] = ",".join(c["ocultar"])
         cam["alvo"] = to_three(alvo)
+        for k in ("corte_normal", "corte_distancia", "corte_plano", "corte_excluir"):
+            if k in cam.keys():
+                del cam[k]
         if c["corte"]:
-            cam["corte_normal"] = to_three(Vector((0.0, 1.0, 0.0)))
-            cam["corte_distancia"] = CORTE_Y
+            cam["corte_plano"] = [0.0, 0.0, 1.0, CORTE_Y]
+            cam["corte_excluir"] = [o.name for o in prod.children_recursive if o.type == "MESH" and o.name not in EXTERNO and not o.get(PREV)]
         cams[c["nome"]] = cam
         info[c["nome"]] = (alvo, d, (cam.matrix_basis.translation - alvo).length)
     luz = luzes(prod)

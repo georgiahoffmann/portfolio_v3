@@ -18,28 +18,20 @@ import { Plane, Vector3, Sphere, DoubleSide } from 'three';
 const INNER_SHADE = 0.45; // face de dentro = cor base × 0.45
 
 /**
- * Plano de corte de uma cena, nas coordenadas do GLB, na convenção do
- * THREE.Plane (fica o lado em que n·p + c ≥ 0). Os scripts do Blender usam
- * convenções diferentes:
- * - corte_plano [nx, ny, nz, c] (NIDO, bisect com clear_inner): a normal
- *   aponta para o lado que FICA → usado direto;
- * - corte_normal + corte_distancia (Zeni, bisect com clear_outer): a normal
- *   aponta para o lado que SAI → invertido: fica n·p ≤ d.
+ * Plano de corte de uma cena: corte_plano = [nx, ny, nz, d], já em
+ * coordenadas do three.js (do GLB) e na convenção do THREE.Plane: a normal
+ * aponta para o lado que FICA (n·p + d ≥ 0).
  */
 export function cutPlaneOf(data) {
-  if (Array.isArray(data.corte_plano)) {
-    const [x, y, z, d] = data.corte_plano;
-    return new Plane(new Vector3(x, y, z), d);
-  }
-  if (Array.isArray(data.corte_normal)) {
-    return new Plane(new Vector3().fromArray(data.corte_normal).negate(), data.corte_distancia ?? 0);
-  }
-  return null;
+  if (!Array.isArray(data.corte_plano)) return null;
+  const [x, y, z, d] = data.corte_plano;
+  return new Plane(new Vector3(x, y, z), d);
 }
 
 const nameList = v => (Array.isArray(v) ? v : String(v || '').split(',')).map(s => s.trim()).filter(Boolean);
 
 export function createCut({ model, scenes, profile }) {
+  if (profile.cut === false) return null;
   const cutScenes = scenes.filter(s => s.data.corte);
   if (!cutScenes.length) return null;
 
@@ -50,7 +42,7 @@ export function createCut({ model, scenes, profile }) {
   const baseConstant = plane.constant;
   const reach = model.unionBox.getBoundingSphere(new Sphere()).radius * 2.5;
 
-  // Peças fora do corte: corte_excluir + mostrar (NIDO), ou filtro do perfil.
+  // Peças fora do corte: corte_excluir + mostrar.
   const excluded = new Set();
   for (const s of cutScenes) {
     for (const n of [...nameList(s.data.corte_excluir), ...nameList(s.data.mostrar)]) {
@@ -58,7 +50,7 @@ export function createCut({ model, scenes, profile }) {
       if (o) o.traverse(c => excluded.add(c));
     }
   }
-  const cuttable = mesh => !excluded.has(mesh) && (profile.cutFilter ? profile.cutFilter(mesh) : true);
+  const cuttable = mesh => !excluded.has(mesh);
 
   const uniforms = { uCut: { value: 0 } };
   const clones = new Map(); // original → clone

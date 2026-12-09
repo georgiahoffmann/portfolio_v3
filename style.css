@@ -486,6 +486,15 @@ html[data-route="w2"] .case-view[data-case="w2"], html[data-route="w3"] .case-vi
 }
 .product-steps li.is-active { opacity: 1; transform: none; }
 .product-story[data-tone="escuro"] .product-caption { color: #F2F1EE; }
+/* Interação dentro de uma cena (Pielli: botão). Só aparece na cena dela. */
+.product-action {
+  display: none; margin-top: 14px; padding: 9px 14px; width: max-content; pointer-events: auto; cursor: pointer;
+  font: 400 11px/1 'IBM Plex Mono', monospace; letter-spacing: .12em; text-transform: uppercase;
+  color: inherit; background: none; border: 1px solid currentColor; border-radius: 999px;
+}
+.product-story[data-interacao="clique"] li.is-active .product-action { display: block; }
+.product-story[data-interacao="clique"] canvas { cursor: pointer; }
+.product-action:focus-visible { outline: 2px solid #8EC5FF; outline-offset: 3px; }
 .product-status {
   position: absolute; right: 28px; bottom: 24px;
   font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;

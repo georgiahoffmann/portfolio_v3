@@ -218,6 +218,9 @@ def main():
             continue
         alvo = enquadrar(cam, pts, cena)
         cam["alvo"] = [alvo.x, alvo.z, -alvo.y]
+        for k in ("corte", "corte_normal", "corte_plano", "corte_excluir"):
+            if k in cam.keys():
+                del cam[k]
         cam["cena"] = cena["nome"]
         cam["ordem"] = i
         cam["titulo"] = cena["titulo"]

@@ -71,6 +71,8 @@ export function checkContract(product, file) {
     const tag = `câmera ${c.name}`;
     for (const k of spec.cameraFields) if (!(k in x)) errors.push(`${tag} sem ${k}`);
     if (x.corte) for (const k of spec.whenCut || []) if (!(k in x)) errors.push(`${tag} tem corte=1 mas não tem ${k}`);
+    for (const k of spec.forbidden || []) if (k in x) errors.push(`${tag}: campo ${k} não faz parte do contrato`);
+    if (x.corte_plano && (!Array.isArray(x.corte_plano) || x.corte_plano.length !== 4)) errors.push(`${tag}: corte_plano não é [nx, ny, nz, d]`);
     if (spec.luz && x.luz && !spec.luz.includes(x.luz)) errors.push(`${tag}: luz "${x.luz}" fora de [${spec.luz}]`);
     if (x.alvo && (!Array.isArray(x.alvo) || x.alvo.length !== 3)) errors.push(`${tag}: alvo não é [x, y, z]`);
     if (spec.status) for (const k of ['status', 'status_antes']) if (x[k] && !spec.status.includes(x[k])) errors.push(`${tag}: ${k} "${x[k]}" desconhecido`);

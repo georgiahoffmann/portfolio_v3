@@ -19,7 +19,7 @@ export async function bootProduct({ canvas, section, profile, buffer }) {
   const model = await parseModel(await buffer);
   scene.add(model.root);
 
-  const controller = createSceneController({ stage, model, lighting, profile });
+  const controller = createSceneController({ stage, model, lighting, profile, section });
   const story = createStory({ section, controller });
 
   performance.mark('p3d:compile-start');

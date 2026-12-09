@@ -35,6 +35,10 @@ def desfazer_preview():
 
 
 def raiz_vazia(prod):
+    # O zeni_cenas.py posiciona as câmeras por matrix_basis na mesma sessão:
+    # sem este update, matrix_world ainda é a pose antiga e as câmeras saem
+    # todas na origem.
+    bpy.context.view_layer.update()
     filhos = [(c, c.matrix_world.copy()) for c in prod.children]
     mw = prod.matrix_world.copy()
     prod.name = CORPO

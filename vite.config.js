@@ -15,6 +15,7 @@ export default defineConfig({
         honda: resolve(import.meta.dirname, 'honda.html'),
         nido: resolve(import.meta.dirname, 'nido.html'),
         zeni: resolve(import.meta.dirname, 'zeni.html'),
+        pielli: resolve(import.meta.dirname, 'pielli.html'),
       },
     },
   },
