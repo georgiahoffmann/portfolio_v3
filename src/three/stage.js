@@ -44,6 +44,7 @@ function createStage(canvas) {
   const listeners = { lost: new Set(), restored: new Set() };
   let dirty = true, running = false, onScreen = false, visible = !document.hidden;
   let width = 0, height = 0, dpr = 0;
+  let pipeline = null; // render alternativo (ex.: bloom); null = renderer.render direto
 
   const stats = { renders: 0, frameMs: 0, state: 'parado', scene: '' };
 
@@ -93,7 +94,7 @@ function createStage(canvas) {
     if (!dirty && animating.size === 0) { stats.state = 'ocioso'; return; }
     dirty = false;
     const t0 = performance.now();
-    renderer.render(scene, camera);
+    if (pipeline) pipeline(); else renderer.render(scene, camera);
     stats.frameMs = performance.now() - t0; // tempo de CPU do render (a GPU roda depois)
     if (++stats.renders === 1) performance.mark('p3d:first-frame');
     stats.state = animating.size ? `animando (${[...animating].join(', ')})` : 'render';
@@ -112,6 +113,8 @@ function createStage(canvas) {
       on ? animating.add(key) : animating.delete(key);
       dirty = true;
     },
+    /** Troca o render final (pós-processamento); null volta ao render direto. */
+    setPipeline(fn) { pipeline = fn; dirty = true; },
     onBeforeRender(fn) { beforeRender.add(fn); return () => beforeRender.delete(fn); },
     onResize(fn) { resizeHooks.add(fn); if (width) fn(width, height); return () => resizeHooks.delete(fn); },
     on(evt, fn) { listeners[evt].add(fn); return () => listeners[evt].delete(fn); },

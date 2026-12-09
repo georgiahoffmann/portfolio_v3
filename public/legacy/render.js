@@ -38,33 +38,37 @@ function buildWorkList() {
   list.innerHTML = WHEEL.map((w, i) => {
     const parts = { en: pick(w.title, 'en').split('•'), pt: pick(w.title, 'pt').split('•') };
     const c = w.caseId ? CASES.find(x => x.id === w.caseId) : null;
-    const cursor = w.caseId ? 'OPEN CASE' : 'SOON';
+    const link = w.caseId || w.href;
+    const cursor = link ? 'OPEN CASE' : 'SOON';
+    const img = c ? CARDSEQ[c.id][0] : w.img;
+    const draft = w.draft && /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '<span class="work-row-draft">rascunho</span>' : '';
     // data-orig is baked in at build time — the true text, known up front —
     // rather than read live off the DOM later, which could pick up a
     // still-scrambling dx-reveal or a previous flicker mid-flight and leave
     // the title permanently stuck on that garbage.
     const enPre = esc(parts.en[0]) + '• ', enPost = esc((parts.en[1] || '').trim());
     const ptPre = esc(parts.pt[0]) + '• ', ptPost = esc((parts.pt[1] || '').trim());
-    return `<div data-row="${i}" data-case="${w.caseId || ''}" data-cursor="${cursor}" class="h-row work-row${w.caseId ? '' : ' is-coming-soon'}">
+    return `<div data-row="${i}" data-case="${w.caseId || ''}" data-href="${w.href || ''}" data-cursor="${cursor}" class="h-row work-row${link ? '' : ' is-coming-soon'}${w.href ? ' work-row--product' : ''}">
       <span class="work-row-num">${String(i + 1).padStart(3, '0')}</span>
       <span class="row-title">
         <span data-l="en"><span data-orig="${enPre}" class="row-title-prefix">${enPre}</span><span data-orig="${enPost}" class="row-title-emphasis">${enPost}</span></span>
         <span data-l="pt"><span data-orig="${ptPre}" class="row-title-prefix">${ptPre}</span><span data-orig="${ptPost}" class="row-title-emphasis">${ptPost}</span></span>
       </span>
       <div class="row-slot work-row-slot" data-no-dx="1">
-        ${c ? `<img class="row-img" alt="" src="${url(CARDSEQ[c.id][0])}">` : ''}
+        ${img ? `<img class="row-img" alt="" loading="lazy" src="${url(img)}">` : ''}
       </div>
-      <span class="work-row-year">${c ? c.year : 'SOON'}</span>
+      <span class="work-row-year">${draft}${c ? c.year : w.year || 'SOON'}</span>
     </div>`;
   }).join('');
 
   list.querySelectorAll('[data-row]').forEach(row => {
     const caseId = row.dataset.case;
+    const href = row.dataset.href;
     const titleEl = row.querySelector('.row-title');
-    if (!caseId) buildAsciiPlaceholder(row.querySelector('.row-slot'), 1600);
+    if (!caseId && !href) buildAsciiPlaceholder(row.querySelector('.row-slot'), 1600);
     const activate = () => {
       row.style.background = 'rgba(17,17,17,.035)';
-      if (caseId) {
+      if (caseId || href) {
         titleEl.style.color = '#A8CE00';
         flickerRowTitle(titleEl);
       }
@@ -78,6 +82,10 @@ function buildWorkList() {
     row.addEventListener('holdstart', activate);
     row.addEventListener('holdend', deactivate);
     if (caseId) row.addEventListener('click', () => openCase(caseId));
+    else if (href) row.addEventListener('click', () => {
+      sessionStorage.setItem('gh:homeY', String(window.scrollY || 0));
+      window.location.href = href + '?lang=' + lang;
+    });
   });
 }
 

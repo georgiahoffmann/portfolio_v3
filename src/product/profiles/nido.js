@@ -4,6 +4,9 @@ export default {
   id: 'nido',
   model: '/models/nido.glb',
 
+  // Materiais com brilho (bloom no desktop, sprites no celular).
+  glow: ['NIDO_alca_brilho', 'NIDO_LED*'],
+
   // Dobradiça → parâmetro da câmera (0 a 1) que a abre.
   hinges: { NIDO_LidHinge: 'tampa', NIDO_DoorHinge: 'porta' },
 

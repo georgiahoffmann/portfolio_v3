@@ -4,6 +4,9 @@ export default {
   id: 'zeni',
   model: '/models/zeni.glb',
 
+  // Materiais com brilho (bloom no desktop, sprites no celular).
+  glow: ['ZENI_mat_icone_led'],
+
   // Ícone do botão (dead front): acende até a força exportada com led = 1.
   materials(model) {
     const icon = model.materials.get('ZENI_mat_icone_led');

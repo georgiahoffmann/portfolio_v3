@@ -22,6 +22,9 @@ const pulse = (u, peak) => (u < peak ? Math.sin((u / peak) * Math.PI / 2) : 0.5 
 export default {
   id: 'pielli',
   model: '/models/pielli.glb',
+
+  // Materiais com brilho (bloom no desktop, sprites no celular).
+  glow: ['PieliHW_Icone_Luz', 'PieliHW_LED_Centro'],
   cut: false,
 
   setup({ model, stage, section, quality, reduced, pick }) {

@@ -7,6 +7,7 @@ import { getEnvironment } from './environment.js';
 import { createLighting } from './lighting.js';
 import { parseModel } from './loader.js';
 import { createSceneController } from './scenes/controller.js';
+import { createGlow } from './glow.js';
 import { createStory } from '../product/story.js';
 
 export async function bootProduct({ canvas, section, profile, buffer }) {
@@ -20,6 +21,7 @@ export async function bootProduct({ canvas, section, profile, buffer }) {
   scene.add(model.root);
 
   const controller = createSceneController({ stage, model, lighting, profile, section });
+  const glow = createGlow({ stage, model, profile });
   const story = createStory({ section, controller });
 
   performance.mark('p3d:compile-start');
@@ -27,6 +29,6 @@ export async function bootProduct({ canvas, section, profile, buffer }) {
   performance.mark('p3d:compile-ready');
   stage.start();
 
-  if (window.__site) window.__site.product = { id: profile.id, model, lighting, controller, story };
+  if (window.__site) window.__site.product = { id: profile.id, model, lighting, controller, story, glow };
   return { stage, model, lighting, controller, story };
 }

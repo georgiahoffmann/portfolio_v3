@@ -95,6 +95,9 @@ a:hover { color: #A8CE00; }
 .work-row[data-case="w1"] .row-img { object-position: center 46%; }
 .work-row[data-case="w2"] .row-img { object-position: center 62%; }
 .work-row[data-case="w3"] .row-img { object-position: center 30%; }
+/* Produtos 3D: poster com fundo #F2F1EE, produto centralizado. */
+.work-row--product .row-img { object-position: center 50%; background: #F2F1EE; }
+.work-row-draft { margin-right: 10px; padding: 2px 6px; border: 1px dashed currentColor; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
 .row-title-prefix { font-weight: 300; }
 .row-title-emphasis { font-weight: 500; }
 @keyframes kwMarq { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 14px)); } }
@@ -504,3 +507,12 @@ html[data-route="w2"] .case-view[data-case="w2"], html[data-route="w3"] .case-vi
 @media (prefers-reduced-motion: reduce) {
   .product-story canvas, .product-status, .product-caption, .product-steps li { transition: none; }
 }
+
+/* Seções das páginas de produto (estrutura da Honda) — placeholders. */
+.product-case { background: #FFFFF8; }
+.product-ph {
+  width: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  border: 1px dashed rgba(17,17,17,.35); background: repeating-linear-gradient(135deg, rgba(17,17,17,.035) 0 12px, transparent 12px 24px);
+  font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(17,17,17,.5);
+}
+.product-draft-tag { padding: 2px 6px; border: 1px dashed currentColor; font-size: 9px; letter-spacing: .14em; opacity: .7; }

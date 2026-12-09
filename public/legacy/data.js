@@ -8,7 +8,18 @@ const WHEEL = [
   { title: { en: 'Honda • Compliance Platform', pt: 'Honda • Plataforma de Compliance' }, caseId: 'w1', kw: 'Product Design; Enterprise Compliance; AI-Assisted; Figma; Lovable' },
   { title: { en: 'Dgt • Women\u2019s Safety App', pt: 'Dgt • App de Segurança para a Mulher' }, caseId: 'w2', kw: 'Product Design; UX Strategy; Govtech; Accessibility-driven; Figma' },
   { title: { en: 'Faz Capital • Fintech Platform', pt: 'Faz Capital • Plataforma Fintech' }, caseId: 'w3', kw: 'Product Design; Fintech Redesign; Figma' },
-  { title: { en: 'Pielli • Wearable Device', pt: 'Pielli • Dispositivo Wearable' }, caseId: null, kw: 'Product Design; UX Strategy; Brand Strategy; Healthtech IoMT' }
+  // Produtos 3D: páginas próprias (href). RASCUNHO: títulos, descrições e
+  // palavras-chave provisórios, para a Georgia revisar (draft: true mostra
+  // a etiqueta "rascunho" só no localhost).
+  { title: { en: 'NIDO • Insulin Thermal Case', pt: 'NIDO • Estojo Térmico para Insulina' }, href: 'nido.html', year: '2026', img: '/posters/nido-heroi-960.webp', draft: true,
+    desc: { en: 'Portable thermal storage case for insulin, designed for power outages during floods. Bornancini Award, electronic product design (students).', pt: 'Estojo portátil de armazenamento térmico para insulina, pensado para quedas de energia em enchentes. Prêmio Bornancini, design de produto eletrônico (estudantes).' },
+    kw: 'Product Design; Industrial Design; Healthtech; Bornancini Award; Blender; three.js' },
+  { title: { en: 'Zeni • Motor Care Device', pt: 'Zeni • Dispositivo de Cuidado Motor' }, href: 'zeni.html', year: '2026', img: '/posters/zeni-heroi-960.webp', draft: true,
+    desc: { en: 'Motor care device for people with tremors, with a companion app. PUCRS project.', pt: 'Dispositivo de cuidado motor para pessoas com tremores, com app. Projeto da PUCRS.' },
+    kw: 'Product Design; Industrial Design; Healthtech; App; PUCRS; Blender; three.js' },
+  { title: { en: 'Pielli • Allergy Test Patch', pt: 'Pielli • Patch para Teste de Alergia' }, href: 'pielli.html', year: '2026', img: '/posters/pielli-heroi-960.webp', draft: true,
+    desc: { en: 'Single-use patch that reads immediate (type I) allergies, with microneedles, impedance and BLE.', pt: 'Patch de uso único para leitura de alergias imediatas (tipo I), com microagulhas, impedância e BLE.' },
+    kw: 'Product Design; Wearable; Healthtech IoMT; Microneedles; BLE; Blender; three.js' }
 ];
 
 
