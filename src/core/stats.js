@@ -1,10 +1,3 @@
-// Overlay de dev. Só carrega com `npm run dev` ou `?stats` na URL (import
-// dinâmico em main.js, fora do bundle de produção).
-// Mostra: FPS e frame time (média e pico), nível de qualidade e DPR,
-// estado do stage (render, ocioso, fora da tela...), renders por segundo,
-// draw calls, triângulos, programas de shader, geometrias e texturas na GPU,
-// heap de JS (só Chrome), cena atual, quedas de nível e tempos de
-// carregamento da cena 3D.
 import { onTick } from './ticker.js';
 import { quality, onQualityChange } from './quality.js';
 

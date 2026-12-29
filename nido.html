@@ -25,19 +25,19 @@
         <span class="js-lang" data-lang-btn="pt" data-cursor="LER EM PORTUGUÊS" style="cursor:pointer"><b data-l="pt" style="font-weight:600">PT</b><span data-l="en" style="opacity:.4">PT</span></span>
       </span>
     </div>
-    <span hidden></span><!-- sem centro; fica no HTML porque o CSS do celular conta 3 filhos -->
+    <span hidden></span>
     <span class="case-nav-wide" style="justify-self:end;text-align:right;opacity:.55"><span data-l="en">NIDO – An Autonomy Solution for People with Diabetes</span><span data-l="pt">NIDO – Uma Solução de Autonomia para Pessoas com Diabetes</span></span>
   </div>
 </nav>
 
 <main>
-  <!-- História 3D: a seção é alta (uma tela por cena) e o palco fica preso
-       com position: sticky. --scenes = número de cenas em profiles/nido.js. -->
-  <section class="product-story" data-product-story data-state="poster" data-tone="claro" style="--scenes:6" aria-label="NIDO 3D">
+  <section class="product-story" data-product-story data-state="poster" data-tone="claro" style="--scenes:6;--scene-h:75svh;background:linear-gradient(#9C9691,#D3CDC9 68%,#DBD5D2)" aria-label="NIDO 3D">
     <div class="product-sticky">
       <picture>
-        <source type="image/avif" srcset="/posters/nido-heroi-960.avif 960w, /posters/nido-heroi-1440.avif 1440w, /posters/nido-heroi-1920.avif 1920w" sizes="(max-aspect-ratio: 16/9) 240vw, 100vw">
-        <img class="product-poster" src="/posters/nido-heroi-1920.webp" srcset="/posters/nido-heroi-960.webp 960w, /posters/nido-heroi-1440.webp 1440w, /posters/nido-heroi-1920.webp 1920w" sizes="(max-aspect-ratio: 16/9) 240vw, 100vw" width="1920" height="1080" alt="NIDO" fetchpriority="high" style="--poster-k:2.8">
+        <source media="(max-aspect-ratio: 3/4)" type="image/avif" srcset="/posters/nido-estudio-retrato-780.avif">
+        <source media="(max-aspect-ratio: 3/4)" type="image/webp" srcset="/posters/nido-estudio-retrato-780.webp">
+        <source type="image/avif" srcset="/posters/nido-estudio-largo-1280.avif 1280w, /posters/nido-estudio-largo-1920.avif 1920w" sizes="100vw">
+        <img class="product-poster product-poster--cheio" src="/posters/nido-estudio-largo-1920.webp" srcset="/posters/nido-estudio-largo-1280.webp 1280w, /posters/nido-estudio-largo-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="NIDO" fetchpriority="high">
       </picture>
       <canvas aria-hidden="true"></canvas>
       <div class="product-caption">
@@ -51,12 +51,19 @@
         <li data-cena="escuro"><span data-l="pt">No escuro</span><span data-l="en">In the dark</span></li>
         </ol>
       </div>
+      <div class="product-touch" role="group" aria-label="NIDO" data-no-dx="1">
+        <button type="button" class="glass" data-toque="tampa" aria-pressed="false"><span data-l="pt">Tampa</span><span data-l="en">Lid</span></button>
+        <button type="button" class="glass" data-toque="porta" aria-pressed="false"><span data-l="pt">Porta</span><span data-l="en">Door</span></button>
+        <button type="button" class="glass" data-toque="alca" aria-pressed="false"><span data-l="pt">Alça</span><span data-l="en">Handle</span></button>
+        <button type="button" class="glass" data-toque="explode" aria-pressed="false"><span data-l="pt">Desmontar</span><span data-l="en">Take apart</span></button>
+        <button type="button" class="glass" data-toque="luz" aria-pressed="false"><span data-l="pt">Apagar a luz</span><span data-l="en">Lights off</span></button>
+        <button type="button" class="glass" data-toque="recentrar" hidden><span data-l="pt">Recentralizar</span><span data-l="en">Reset</span></button>
+      </div>
       <span class="product-status" aria-live="polite">
         <span data-l="en">Loading 3D</span><span data-l="pt">Carregando 3D</span>
       </span>
     </div>
   </section>
-<!-- secoes:inicio — estrutura no estilo da Honda; TEXTO E IMAGENS PROVISÓRIOS (rascunho) -->
 <div class="product-case" data-rascunho>
   <section style="position:relative;width:100%;padding:clamp(90px,14vh,150px) 28px clamp(52px,8vh,88px)">
     <div style="width:100%;max-width:1262px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(28px,4vh,44px)">
@@ -176,7 +183,6 @@
     </section>
   </div>
 </div>
-<!-- secoes:fim -->
 </main>
 
 <footer style="padding:clamp(60px,9vh,100px) 28px 40px">

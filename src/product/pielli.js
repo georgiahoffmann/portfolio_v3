@@ -1,4 +1,3 @@
-// Entrada da página pielli.html.
 import '../main.js';
 import { initProductPage } from './page.js';
 import { mountProduct } from './mount.js';

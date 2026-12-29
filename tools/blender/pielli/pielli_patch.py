@@ -69,7 +69,6 @@ CENTRO_PAREDE = 0.8
 
 EPS = 0.0001
 
-# ---------------- ELETRONICA v2: anel + poke-and-patch ----------------
 NOVA_ELETRONICA = True
 PREFIXO = "PieliHW_"
 ANTIGOS = ("Patch_Camada_Alergeno", "Patch_Microagulhas", "Patch_Bateria", "Patch_Microchip", "Patch_LED", "Patch_Botao")

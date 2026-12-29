@@ -1,27 +1,20 @@
-// Relógio único do site. gsap.ticker é a ÚNICA fonte de tempo e o único rAF:
-// render do three.js, Lenis (desktop), qualidade e stats assinam aqui.
-// Nada no site deve chamar requestAnimationFrame por conta própria.
 import { gsap } from 'gsap';
 
-// Se a aba ficar travada, o GSAP "perdoa" o salto em vez de acumular tempo.
 gsap.ticker.lagSmoothing(500, 33);
 
-const MAX_DT = 0.05; // s — clamp para o movimento não explodir após um engasgo
+const MAX_DT = 0.05;
 
 export const clock = {
-  time: 0, // s desde o início (tempo de animação, já com clamp)
-  dt: 0.016, // s do último frame, sempre com clamp
-  rawDt: 0.016, // s do último frame, sem clamp (para medir performance)
+  time: 0,
+  dt: 0.016,
+  rawDt: 0.016,
   frame: 0,
   visible: !document.hidden,
-  // O stage marca `rendered` quando desenhou neste frame. O custo de um
-  // render aparece no dt do frame SEGUINTE, por isso a qualidade olha
-  // `prevRendered` para medir só frames em que a GPU trabalhou.
   rendered: false,
   prevRendered: false,
 };
 
-const subs = []; // { fn, order }
+const subs = [];
 let sorted = true;
 let last = -1;
 
@@ -42,10 +35,6 @@ function tick(timeSec) {
 }
 gsap.ticker.add(tick);
 
-/**
- * Assina o loop. `order` menor roda antes (ex.: scroll 0, animação 100,
- * render 900, stats 1000). Retorna a função de cancelar.
- */
 export function onTick(fn, order = 100) {
   const sub = { fn, order };
   subs.push(sub);
@@ -56,8 +45,6 @@ export function onTick(fn, order = 100) {
   };
 }
 
-// Aba oculta: o navegador já pausa o rAF; aqui só avisamos quem quiser parar
-// áudio/timers e zeramos a referência de tempo para não haver salto na volta.
 const visListeners = new Set();
 export function onVisibility(fn) {
   visListeners.add(fn);

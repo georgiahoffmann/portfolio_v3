@@ -1,22 +1,4 @@
 #!/usr/bin/env node
-// Otimiza os GLBs brutos (exportados do Blender) para o site.
-//
-//   npm run models                 → todos os produtos com GLB bruto disponível
-//   npm run models -- nido zeni    → só esses
-//
-// Origem: $PORTFOLIO_ASSETS/<produto>/<produto>.glb (padrão ../Portfolio_assets)
-// Destino: public/models/<produto>.glb
-//
-// Só aplica o que não toca no contrato: dedup de dados, prune de sobras,
-// weld, texturas em WebP (máx. 1024) e geometria com meshopt.
-// Fica DE FORA, de propósito: flatten (apaga hierarquia), join e palette
-// (fundem malhas e materiais que o site anima pelo nome), instance (troca nós
-// por instâncias) e simplify (a topologia é decisão do Blender).
-// O dedup não junta materiais: materiais iguais com nomes diferentes (ex.:
-// PieliHW_Gel/_Neg/_Pos) precisam continuar separados.
-//
-// Depois de escrever, compara com a origem: se algum nó, extra, câmera ou
-// material sumiu ou mudou, o arquivo NÃO vai para public/models.
 import fs from 'node:fs';
 import path from 'node:path';
 import { NodeIO, PropertyType } from '@gltf-transform/core';
@@ -56,9 +38,6 @@ for (const p of products) {
     prune({ keepLeaves: true, keepExtras: true, keepAttributes: false }),
     weld(),
     textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [1024, 1024], quality: 88 }),
-    // A quantização reescreve o transform dos nós com malha (o site anima
-    // sempre pose base + deslocamento, então isso é seguro). Um nó que tem
-    // malha E filhos ganharia um nó extra sem nome: a comparação abaixo barra.
     meshopt({ encoder: MeshoptEncoder, level: 'medium' }),
   );
   await io.write(tmp, doc);
@@ -77,6 +56,5 @@ for (const p of products) {
   console.log('  ✓ nós, extras, câmeras e materiais preservados');
   const r = checkContract(p, out);
   printReport(p, r);
-  // Divergências de contrato não bloqueiam a publicação: são assunto do Blender.
 }
 process.exit(failed ? 1 : 0);

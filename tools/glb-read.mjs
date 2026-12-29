@@ -1,6 +1,3 @@
-// Leitura crua de um .glb: JSON do glTF + chunk binário, sem decodificar
-// geometria. Serve para inspecionar contrato e orçamento, inclusive de
-// arquivos já comprimidos com meshopt (contagens ficam no JSON).
 import fs from 'node:fs';
 
 export function readGlb(file) {
@@ -13,21 +10,20 @@ export function readGlb(file) {
   return { file, bytes: buf.length, json, bin };
 }
 
-/** Mesmo saneamento de nomes que o GLTFLoader aplica (PropertyBinding.sanitizeNodeName). */
 export function threeName(name) {
   return String(name).replace(/\s/g, '_').replace(/[[\]\.:\/]/g, '');
 }
 
 export function imageSize(bytes) {
   const b = bytes;
-  if (b.readUInt32BE(0) === 0x89504e47) return [b.readUInt32BE(16), b.readUInt32BE(20)]; // PNG
+  if (b.readUInt32BE(0) === 0x89504e47) return [b.readUInt32BE(16), b.readUInt32BE(20)];
   if (b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
     const kind = b.toString('ascii', 12, 16);
     if (kind === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
     if (kind === 'VP8L') { const v = b.readUInt32LE(21); return [(v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1]; }
     if (kind === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
   }
-  if (b[0] === 0xff && b[1] === 0xd8) { // JPEG: procura o SOF
+  if (b[0] === 0xff && b[1] === 0xd8) {
     let i = 2;
     while (i < b.length) {
       const m = b[i + 1], len = b.readUInt16BE(i + 2);
@@ -38,7 +34,6 @@ export function imageSize(bytes) {
   return [0, 0];
 }
 
-/** Resumo de orçamento: triângulos, primitivas (≈ draw calls), materiais, texturas. */
 export function budget({ json: j, bin, bytes }) {
   let tris = 0, prims = 0;
   const meshTris = (j.meshes || []).map(m => m.primitives.reduce((t, p) => {

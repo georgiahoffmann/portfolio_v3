@@ -18,7 +18,6 @@ a:hover { color: #A8CE00; }
   color: #111111;
 }
 
-/* Texto longo à direita: ocupa também a coluna do centro. */
 .case-nav-wide { grid-column: 2 / -1; text-wrap: balance; }
 .case-nav-grid {
   display: grid;
@@ -64,7 +63,6 @@ a:hover { color: #A8CE00; }
   gap: 16px;
 }
 
-/* Landing work cards: class-owned layout, without inline-style overrides. */
 .work-row {
   display: grid;
   cursor: pointer;
@@ -97,7 +95,6 @@ a:hover { color: #A8CE00; }
 .work-row[data-case="w1"] .row-img { object-position: center 46%; }
 .work-row[data-case="w2"] .row-img { object-position: center 62%; }
 .work-row[data-case="w3"] .row-img { object-position: center 30%; }
-/* Produtos 3D: poster com fundo #F2F1EE, produto centralizado. */
 .work-row--product .row-img { object-position: center 50%; background: #F2F1EE; }
 .work-row-draft { margin-right: 10px; padding: 2px 6px; border: 1px dashed currentColor; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
 .row-title-prefix { font-weight: 300; }
@@ -112,10 +109,6 @@ a:hover { color: #A8CE00; }
   100% { background-position: 0 0; }
 }
 
-/* Real :hover rules standing in for the design tool's style-hover attribute.
-   !important: these elements carry an inline base color/background (e.g.
-   color:inherit), which otherwise beats a plain class rule on specificity
-   alone and the hover state would never show. */
 @media (hover: hover) {
   .h-lime:hover { color: #A8CE00 !important; }
   .h-underline-lime:hover { border-bottom-color: currentColor !important; color: #A8CE00 !important; }
@@ -125,7 +118,6 @@ a:hover { color: #A8CE00; }
   .h-lime-bg:hover { background-color: #A8CE00 !important; }
 }
 
-/* Touch devices receive the desktop hover state after a deliberate hold. */
 .is-held.h-lime { color: #A8CE00 !important; }
 .is-held.h-underline-lime { border-bottom-color: currentColor !important; color: #A8CE00 !important; }
 .is-held .h-arrow, .h-arrow.is-held { transform: translate(2px, -2px); }
@@ -219,15 +211,12 @@ a:hover { color: #A8CE00; }
 }
 [data-case-zoom] { cursor: zoom-in; }
 
-/* The globe is part of the mobile intro only; desktop keeps its original
-   three-column loading composition unchanged. */
 .intro-globe { display: none; }
 .intro-ast-vector { display: none; }
 
 @media (min-width: 769px) {
   #nav-reload { display: block !important; grid-column: 2; }
   .home-view > .hero-section { height: 100svh !important; min-height: 100svh; }
-  /* A lista de cases cresce com o conteúdo: altura fixa cortava a última linha. */
   .home-view > .work-section { height: auto !important; min-height: 100svh; overflow: visible !important; }
   .work-inner { height: auto !important; justify-content: flex-start !important; padding-bottom: 120px !important; }
   #work-list {
@@ -270,15 +259,11 @@ a:hover { color: #A8CE00; }
     height: 300px;
   }
 }
-/* Desktop: cases em fileiras de 3. Entre 769 e 1023px ficam 2 por fileira. */
 @media (min-width: 1024px) {
   #work-list { width: min(1262px, 100%); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; }
   .work-row-slot { height: auto; aspect-ratio: 4 / 3; }
 }
 
-/* Bilingual content: both languages render in the DOM, CSS toggles which
-   shows. Switching language is then a pure attribute flip — no re-render,
-   so running effects (cursor, canvas field, loader, dx-reveal) never restart. */
 html[data-lang="en"] [data-l="pt"] { display: none !important; }
 html[data-lang="pt"] [data-l="en"] { display: none !important; }
 
@@ -288,26 +273,6 @@ html[data-route="home"] .case-view { display: none; }
 html[data-route="w1"] .home-view, html[data-route="w2"] .home-view, html[data-route="w3"] .home-view { display: none; }
 html[data-route="w2"] .case-view[data-case="w2"], html[data-route="w3"] .case-view[data-case="w3"] { display: block; }
 
-/* ============================================================
-   Responsive breakpoints — everything above 768px is untouched;
-   these only narrow what would otherwise overflow or crowd on
-   tablet/phone widths. Targets classes rather than the inline
-   styles directly (index.html/honda.html/render.js/honda-render.js
-   are inline-style-heavy by convention), overriding with
-   !important since an inline style always outranks a plain class.
-
-   .home-nav-grid   — index.html home nav, 3-col grid, 24px uppercase type
-   .home-nav-right  — its 3rd column ("Brazil based" / Connect link)
-   #nav-reload      — its center column ("Georgia Hoffmann / Product Designer")
-   .work-row        — each home work-list row (4-col grid)
-   .work-row-slot   — its cover-image column
-   .work-row-year   — its year column
-   .case-nav-grid   — case-page nav, 3-col grid (both index.html cases + honda.html)
-   .case-body-grid  — case section's sidebar+content 2-col grid (220px sidebar)
-   .case-sidebar    — that grid's sticky number+heading column
-   .case-fig-bleed  — figure/phone-mockup rows that bleed past the sidebar
-                       via a negative margin sized to the 220px sidebar
-   ============================================================ */
 @media (max-width: 768px) {
   [data-vp-l] { width: auto !important; text-align: inherit !important; font-weight: 400 !important; }
   .intro-ast-glyph { display: none; }
@@ -388,7 +353,6 @@ html[data-route="w2"] .case-view[data-case="w2"], html[data-route="w3"] .case-vi
   #nav-reload { display: none !important; }
   .home-nav-right { grid-column: 2; align-items: flex-end !important; text-align: right !important; }
 
-
   .work-row { grid-template-columns: 34px minmax(0,1fr) auto; grid-template-rows: auto 180px; height: auto; gap: 16px 10px; }
   .work-row-slot { display: block; height: 180px; }
   .work-row-year { display: block; }
@@ -407,29 +371,20 @@ html[data-route="w2"] .case-view[data-case="w2"], html[data-route="w3"] .case-vi
   .case-nav-grid > *:nth-child(2) { display: none; }
   .case-nav-grid > *:nth-child(3) { grid-column: 3; justify-self: end; text-align: right; }
 
-  /* No room for a side column at all: the number+heading sit above the
-     body copy instead of sticking beside it. */
   .case-body-grid { grid-template-columns: 1fr; }
   .case-sidebar { position: static; flex-direction: row; align-items: baseline; gap: 10px; }
   .case-fig-bleed { width: 100%; margin-left: 0; }
 }
 
-/* ============================================================
-   Páginas de produto (nido.html, …): história 3D.
-   A seção tem uma tela de scroll por cena; o palco é sticky.
-   O canvas fica escondido sobre o poster até o primeiro frame;
-   sem WebGL ou com erro, o poster permanece (data-state="fallback").
-   ============================================================ */
-.product-story { position: relative; height: calc((var(--scenes, 1) - 1) * 90svh + 100svh); background: #F2F1EE; }
+.product-story { position: relative; height: calc((var(--scenes, 1) - 1) * var(--scene-h, 90svh) + 100svh); background: #F2F1EE; }
 .product-sticky { position: sticky; top: 0; height: 100svh; min-height: 420px; overflow: hidden; }
 .product-story canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .5s ease; }
 .product-story[data-state="ready"] canvas { opacity: 1; }
-/* Poster com o mesmo enquadramento do 3D: altura cheia em telas largas;
-   em tela estreita, o produto ocupa ~92% da largura (--poster-k). */
 .product-poster {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   width: min(calc(max(100svh, 420px) * 16 / 9), calc(100vw * var(--poster-k, 1))); max-width: none; height: auto;
 }
+.product-poster--cheio { inset: 0; transform: none; width: 100%; height: 100%; object-fit: cover; }
 .product-caption {
   position: absolute; left: 28px; right: 28px; bottom: clamp(24px, 6vh, 56px);
   display: flex; flex-direction: column; gap: 10px; pointer-events: none; color: #111111; transition: color .4s ease;
@@ -443,7 +398,6 @@ html[data-route="w2"] .case-view[data-case="w2"], html[data-route="w3"] .case-vi
 }
 .product-steps li.is-active { opacity: 1; transform: none; }
 .product-story[data-tone="escuro"] .product-caption { color: #F2F1EE; }
-/* Interação dentro de uma cena (Pielli: botão). Só aparece na cena dela. */
 .product-action {
   display: none; margin-top: 14px; padding: 9px 14px; width: max-content; pointer-events: auto; cursor: pointer;
   font: 400 11px/1 'IBM Plex Mono', monospace; letter-spacing: .12em; text-transform: uppercase;
@@ -458,12 +412,29 @@ html[data-route="w2"] .case-view[data-case="w2"], html[data-route="w3"] .case-vi
   opacity: 0; transition: opacity .3s ease; pointer-events: none;
 }
 .product-story[data-state="loading"] .product-status { opacity: .45; }
-body:has(.scroll-hint) .product-status { bottom: 72px; } /* sobe acima da dica fixa */
+body:has(.scroll-hint) .product-status { bottom: 72px; }
 @media (prefers-reduced-motion: reduce) {
   .product-story canvas, .product-status, .product-caption, .product-steps li { transition: none; }
 }
 
-/* Vidro: o mesmo material do label do cursor (#cursor-label). */
+.product-story:has(.product-touch) canvas { touch-action: pan-y; }
+.product-touch {
+  position: absolute; right: 28px; bottom: 68px; z-index: 2;
+  display: flex; gap: 6px; opacity: 0; visibility: hidden; transition: opacity .4s ease;
+}
+.product-story[data-state="ready"] .product-touch { opacity: 1; visibility: visible; }
+.product-touch button {
+  padding: 6px 12px 5px; border-radius: 999px; box-shadow: none; color: #1A1B14; white-space: nowrap;
+  font: 600 10.5px/1.35 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase;
+  transition: background-color .2s ease, color .2s ease;
+}
+.product-touch button[aria-pressed="true"] { background: #1A1B14; color: #FDFCF8; border-color: #1A1B14; }
+.product-story[data-tone="escuro"] .product-touch button[aria-pressed="true"] { background: #F2F1EE; color: #111111; border-color: #F2F1EE; }
+.product-touch button:focus-visible { outline: 2px solid #8EC5FF; outline-offset: 3px; }
+@media (max-width: 1100px) {
+  .product-touch { left: 0; right: 0; bottom: auto; top: 104px; padding: 0 28px; overflow-x: auto; scrollbar-width: none; }
+}
+
 .glass {
   background: rgba(253, 252, 248, .62);
   border: 1px solid rgba(17, 17, 17, .18);
@@ -472,8 +443,6 @@ body:has(.scroll-hint) .product-status { bottom: 72px; } /* sobe acima da dica f
   box-shadow: 0 1px 12px rgba(17, 17, 17, .12);
 }
 nav.glass { border-width: 0 0 1px; box-shadow: none; }
-/* Dica fixa no canto inferior direito, sempre visível. Tamanho do nível de
-   microlabel (10.5px), um degrau abaixo do label do cursor (11px). */
 .scroll-hint {
   position: fixed; right: 28px; bottom: 28px; z-index: 120; pointer-events: none;
   padding: 6px 12px 5px; border-radius: 999px; box-shadow: none;
@@ -481,7 +450,6 @@ nav.glass { border-width: 0 0 1px; box-shadow: none; }
   color: #1A1B14; white-space: nowrap;
 }
 
-/* Seções das páginas de produto (estrutura da Honda) — placeholders. */
 .product-case { background: #FFFFF8; }
 .product-ph {
   width: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box;

@@ -1,16 +1,9 @@
-// Generated from Portfolio.dc.html — case-study copy, translations, work-list data.
 const LIME = '#A8CE00';
-
-// CURSOR_PT (cursor-label PT translations) lives in effects.js — bindCursor
-// needs it and both files load on this page, so it's declared once there.
 
 const WHEEL = [
   { title: { en: 'Honda • Compliance Platform', pt: 'Honda • Plataforma de Compliance' }, caseId: 'w1', kw: 'Product Design; Enterprise Compliance; AI-Assisted; Figma; Lovable' },
   { title: { en: 'Dgt • Women\u2019s Safety App', pt: 'Dgt • App de Segurança para a Mulher' }, caseId: 'w2', kw: 'Product Design; UX Strategy; Govtech; Accessibility-driven; Figma' },
   { title: { en: 'Faz Capital • Fintech Platform', pt: 'Faz Capital • Plataforma Fintech' }, caseId: 'w3', kw: 'Product Design; Fintech Redesign; Figma' },
-  // Produtos 3D: páginas próprias (href). RASCUNHO: títulos, descrições e
-  // palavras-chave provisórios, para a Georgia revisar (draft: true mostra
-  // a etiqueta "rascunho" só no localhost).
   { title: { en: 'NIDO • Insulin Thermal Case', pt: 'NIDO • Estojo Térmico para Insulina' }, href: 'nido.html', year: '2026', img: '/posters/nido-heroi-960.webp', draft: true,
     desc: { en: 'Portable thermal storage case for insulin, designed for power outages during floods. Bornancini Award, electronic product design (students).', pt: 'Estojo portátil de armazenamento térmico para insulina, pensado para quedas de energia em enchentes. Prêmio Bornancini, design de produto eletrônico (estudantes).' },
     kw: 'Product Design; Industrial Design; Healthtech; Bornancini Award; Blender; three.js' },
@@ -21,7 +14,6 @@ const WHEEL = [
     desc: { en: 'Single-use patch that reads immediate (type I) allergies, with microneedles, impedance and BLE.', pt: 'Patch de uso único para leitura de alergias imediatas (tipo I), com microagulhas, impedância e BLE.' },
     kw: 'Product Design; Wearable; Healthtech IoMT; Microneedles; BLE; Blender; three.js' }
 ];
-
 
 const T = {
   en: {

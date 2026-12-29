@@ -1,12 +1,3 @@
-// Carrega o GLB de um produto e prepara o que o resto do site usa:
-// - escala normalizada (maior lado do produto = NORMAL_SIZE) aplicada num
-//   grupo-pai que contém tudo, câmeras inclusive. Assim explode_dy, alvo e
-//   posições de câmera continuam na mesma unidade do Blender e o fator vale
-//   para todos sem multiplicar nada à mão;
-// - pose base de cada nó (todo estado é aplicado como base + deslocamento,
-//   nunca acumulado);
-// - índices por nome (nós já com o nome saneado pelo GLTFLoader) e materiais;
-// - câmeras em ordem de `userData.ordem`.
 import { Box3, Group, Vector3 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
@@ -31,7 +22,6 @@ export async function parseModel(buffer) {
   root.name = '__produto';
   root.add(content);
 
-  // Caixa só das malhas (câmeras não têm geometria e ficam de fora).
   const raw = new Box3().setFromObject(content);
   const size = raw.getSize(new Vector3());
   const scale = NORMAL_SIZE / Math.max(size.x, size.y, size.z);
@@ -63,15 +53,12 @@ export async function parseModel(buffer) {
     root,
     content,
     scale,
-    /** Caixa no mundo, já normalizada, no estado montado e fechado. */
     box: new Box3().setFromObject(content),
     nodes,
     materials,
     cameras,
     triangles: Math.round(triangles),
-    /** Busca nó pelo nome do Blender (aplica o mesmo saneamento do GLTFLoader). */
     node(name) { return nodes.get(name) ?? nodes.get(sanitize(name)); },
-    /** `alvo` da câmera (coordenadas do GLB) convertido para o mundo. */
     target(cam, out = new Vector3()) {
       const a = cam.userData.alvo;
       return a ? out.fromArray(a).applyMatrix4(root.matrixWorld) : null;

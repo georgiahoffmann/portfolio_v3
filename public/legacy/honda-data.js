@@ -1,4 +1,3 @@
-// Generated from Honda Case Prototype.dc.html — trimmed Honda case copy and translations.
 const T = {
   en: { scroll: 'Scroll to read', lead: '[Overview]', talk: "Let's talk!", back: '← Home' },
   pt: { scroll: 'Role para ler', lead: '[Visão geral]', talk: 'Bora conversar!', back: '← Home' }
@@ -38,9 +37,6 @@ const SEQ = {
   '02': ['uploads/cover-safety.avif', 'uploads/10_FkMfA_2fGJVpYx0NhEClqQ.webp', 'uploads/14-Audio%20Recorder%20Flow%20in%20Light%20Mode.png'],
   '03': ['uploads/cover-analytics.avif', 'uploads/7-OKR%20Cards%20Component%20-%20Market%20and%20Clients%20tab.png', 'uploads/2-monthlyacquisition.png']
 };
-
-// CURSOR_PT (cursor-label PT translations) lives in effects.js — bindCursor
-// needs it and both files load on this page, so it's declared once there.
 
 const CARDS = [
   { num: '01', img: SEQ['01'][0], href: 'Honda%20Case%20Prototype.dc.html',

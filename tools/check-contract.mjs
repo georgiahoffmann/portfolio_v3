@@ -1,14 +1,4 @@
 #!/usr/bin/env node
-// Checagem de contrato e de orçamento de um GLB de produto.
-//
-//   node tools/check-contract.mjs nido                       → public/models/nido.glb
-//   node tools/check-contract.mjs nido caminho/do.glb
-//   node tools/check-contract.mjs nido otimizado.glb --against bruto.glb
-//
-// --against compara o arquivo com a origem e falha se a otimização perdeu
-// algo que o site usa: nomes e hierarquia de nós, extras, câmeras, nomes e
-// extras de materiais, e o transform de nós sem malha (dobradiças, grupos,
-// câmeras). Sai com código 1 se houver erro.
 import path from 'node:path';
 import { readGlb, threeName, budget } from './glb-read.mjs';
 import { CONTRACTS, BUDGET } from './contracts.mjs';
@@ -23,7 +13,6 @@ export function checkContract(product, file) {
   const byName = new Map(nodes.map(n => [n.name, n]));
   const threeNames = new Set(nodes.map(n => threeName(n.name)));
 
-  // Nomes que o GLTFLoader vai alterar (pontos, espaços, barras...).
   const renamed = nodes.filter(n => n.name && threeName(n.name) !== n.name).map(n => `${n.name} → ${threeName(n.name)}`);
   if (renamed.length) warnings.push(`nós renomeados pelo GLTFLoader (o site procura pelo nome saneado): ${renamed.join(', ')}`);
 
@@ -60,7 +49,6 @@ export function checkContract(product, file) {
     if (!['lid_open', 'door_open'].includes(n.extras.visible_when)) warnings.push(`${n.name}.visible_when = "${n.extras.visible_when}" (valor novo?)`);
   });
 
-  // Câmeras
   const cams = nodes.filter(n => n.camera != null).sort((a, b) => (a.extras?.ordem ?? 0) - (b.extras?.ordem ?? 0));
   const got = cams.map(c => c.extras?.cena);
   if (got.join() !== spec.scenes.join()) errors.push(`cenas na ordem: [${got.join(', ')}]; esperado: [${spec.scenes.join(', ')}]`);
@@ -77,7 +65,6 @@ export function checkContract(product, file) {
     if (x.alvo && (!Array.isArray(x.alvo) || x.alvo.length !== 3)) errors.push(`${tag}: alvo não é [x, y, z]`);
     if (spec.status) for (const k of ['status', 'status_antes']) if (x[k] && !spec.status.includes(x[k])) errors.push(`${tag}: ${k} "${x[k]}" desconhecido`);
     for (const k of ['status_cor', 'status_antes_cor']) if (x[k] && !/^#?[0-9a-f]{6}$/i.test(x[k])) errors.push(`${tag}: ${k} "${x[k]}" não é hex`);
-    // Listas de nomes precisam existir no arquivo.
     for (const k of ['corte_excluir', 'mostrar', 'ocultar']) {
       const list = Array.isArray(x[k]) ? x[k] : String(x[k] || '').split(',').map(s => s.trim()).filter(Boolean);
       const missing = list.filter(n => !byName.has(n) && !threeNames.has(threeName(n)));
@@ -85,7 +72,6 @@ export function checkContract(product, file) {
     }
   }
 
-  // Orçamento
   const b = budget(glb);
   if (b.mb > BUDGET.mb) warnings.push(`arquivo com ${b.mb.toFixed(2)} MB (orçamento ${BUDGET.mb} MB)`);
   if (b.tris > BUDGET.tris) warnings.push(`${b.tris} triângulos (orçamento ${BUDGET.tris})`);
@@ -94,11 +80,9 @@ export function checkContract(product, file) {
   return { file, errors, warnings, budget: b, cameras: cams.length, uniqueWarnings: [...new Set(warnings)] };
 }
 
-/** Diferenças que a otimização não pode introduzir. */
 export function comparePreserved(outFile, srcFile) {
   const a = readGlb(srcFile).json, b = readGlb(outFile).json;
   const errors = [];
-  // Igualdade estrutural: ignora a ordem das chaves e ruído de float.
   const eq = (x, y) => {
     if (typeof x === 'number' && typeof y === 'number') return Math.abs(x - y) <= 1e-6 * Math.max(1, Math.abs(x));
     if (x == null || y == null || typeof x !== 'object' || typeof y !== 'object') return (x ?? null) === (y ?? null);
@@ -119,7 +103,6 @@ export function comparePreserved(outFile, srcFile) {
     if (!eq(n.extras, o.n.extras)) errors.push(`extras de ${name} mudaram`);
     if ((n.camera != null) !== (o.n.camera != null)) errors.push(`câmera de ${name} sumiu`);
     if (n.camera != null && o.n.camera != null && !eq(a.cameras[n.camera], b.cameras[o.n.camera])) errors.push(`câmera ${name} mudou`);
-    // Nós sem malha guardam o transform que o site anima (dobradiças, grupos).
     if (n.mesh == null && !(near(n.translation, o.n.translation) && near(n.rotation, o.n.rotation) && near(n.scale, o.n.scale))) {
       errors.push(`transform de ${name} mudou`);
     }

@@ -1,17 +1,11 @@
-// Brilho das peças emissivas (LEDs, alça, ícones).
-// - Desktop, nível alto: bloom (pós-processamento, ver bloom.js).
-// - Celular e níveis abaixo: "sprites" — um THREE.Points aditivo por peça,
-//   filho da malha (acompanha explosão, prensa etc.), com intensidade e cor
-//   seguindo emissive × emissiveIntensity do material. Uma draw call por peça.
-// Os materiais que brilham vêm do perfil (`glow`, aceita prefixo com *).
 import {
   Points, PointsMaterial, BufferGeometry, Float32BufferAttribute, CanvasTexture,
   AdditiveBlending, SRGBColorSpace, Vector3,
 } from 'three';
 import { quality, onQualityChange } from '../core/quality.js';
 
-const MAX_POINTS = 64; // por peça
-const PULL = 0.06; // unidades do produto normalizado (maior lado = 2)
+const MAX_POINTS = 64;
+const PULL = 0.06;
 let gradient = null;
 
 function glowTexture() {
@@ -32,7 +26,7 @@ function glowTexture() {
 
 const matches = (name, patterns) => patterns.some(p => (p.endsWith('*') ? name.startsWith(p.slice(0, -1)) : name === p));
 
-export function createGlow({ stage, model, profile }) {
+export function createGlow({ stage, model, profile, lighting }) {
   const patterns = profile.glow ?? [];
   if (!patterns.length) return null;
   const meshes = [];
@@ -58,8 +52,6 @@ export function createGlow({ stage, model, profile }) {
       const small = worldR < 0.06;
       if (small) pts.push(...geo.boundingSphere.center.toArray());
       else {
-        // Grade sobre os vértices: pontos espalhados pela peça inteira (por
-        // índice eles se amontoam onde a malha é mais densa).
         const cell = geo.boundingSphere.radius / 9, seen = new Set();
         for (let i = 0; i < pos.count && pts.length < MAX_POINTS * 3; i++) {
           const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
@@ -76,20 +68,15 @@ export function createGlow({ stage, model, profile }) {
         size: small ? Math.min(0.12, Math.max(0.035, worldR * 6)) : Math.min(0.3, Math.max(0.06, worldR * 0.3)),
         sizeAttenuation: true, toneMapped: false,
       });
-      // O ponto fica na superfície (ou dentro) da peça: puxa em direção à
-      // câmera para o halo não sumir no próprio LED. Peças atrás do corpo
-      // continuam escondidas (o corpo é bem mais grosso que o PULL).
       mat.onBeforeCompile = sh => {
         sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>',
           '#include <project_vertex>\n\tmvPosition.xyz += normalize(-mvPosition.xyz) * ' + PULL.toFixed(3) + ';\n\tgl_Position = projectionMatrix * mvPosition;')
-          // size em unidades do mundo de verdade: o PointsMaterial ignora o
-          // FOV (com 23° o halo sairia ~5× menor).
           .replace('#include <logdepthbuf_vertex>', 'gl_PointSize *= projectionMatrix[1][1];\n#include <logdepthbuf_vertex>');
       };
       const p = new Points(g, mat);
       p.name = mesh.name + '__brilho';
       p.renderOrder = 10;
-      p.raycast = () => {}; // não interfere nos cliques
+      p.raycast = () => {};
       mesh.add(p);
       out.push({ p, mat, src });
     }
@@ -103,7 +90,7 @@ export function createGlow({ stage, model, profile }) {
       sprites?.forEach(s => (s.p.visible = false));
       loading ??= import('./bloom.js').then(({ createBloom }) => {
         loading = null;
-        if (mode === 'bloom') bloom = createBloom(stage, m => matches(m.name, patterns));
+        if (mode === 'bloom') bloom = createBloom(stage, m => matches(m.name, patterns), lighting?.backdrop);
       });
     } else {
       bloom?.dispose(); bloom = null;
@@ -115,7 +102,6 @@ export function createGlow({ stage, model, profile }) {
   setMode(wantBloom() ? 'bloom' : 'sprites');
   const offQuality = onQualityChange(() => setMode(wantBloom() ? 'bloom' : 'sprites'));
 
-  // Depois dos estados da cena (o controlador registrou o hook antes).
   const offHook = stage.onBeforeRender(() => {
     if (mode !== 'sprites') return;
     for (const s of sprites) {

@@ -1,22 +1,33 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
+import { readdirSync, rmSync } from 'node:fs';
 
-// Multi-page: cada HTML é uma entrada. Os scripts legados (public/legacy)
-// continuam como scripts clássicos até serem migrados para src/.
+const DRAFTS = ['nido', 'zeni', 'pielli'];
+const showDrafts = process.env.DRAFTS === '1';
+const pages = ['index', 'honda', ...(showDrafts ? DRAFTS : [])];
+
+const dropDraftAssets = {
+  name: 'drop-draft-assets',
+  apply: 'build',
+  closeBundle() {
+    if (showDrafts) return;
+    const out = this.environment.config.build.outDir;
+    for (const dir of ['models', 'posters']) {
+      const folder = resolve(import.meta.dirname, out, dir);
+      let files = [];
+      try { files = readdirSync(folder); } catch { continue; }
+      for (const f of files) if (DRAFTS.some(d => f.startsWith(d))) rmSync(resolve(folder, f));
+    }
+  },
+};
+
 export default defineConfig({
+  plugins: [dropDraftAssets],
   build: {
     target: 'es2020',
-    // O chunk do three.js (~700 KB, ~185 KB gzip, com ScrollTrigger) é esperado: entra só por
-    // import dinâmico nas páginas de produto, nunca no carregamento inicial.
     chunkSizeWarningLimit: 750,
     rollupOptions: {
-      input: {
-        main: resolve(import.meta.dirname, 'index.html'),
-        honda: resolve(import.meta.dirname, 'honda.html'),
-        nido: resolve(import.meta.dirname, 'nido.html'),
-        zeni: resolve(import.meta.dirname, 'zeni.html'),
-        pielli: resolve(import.meta.dirname, 'pielli.html'),
-      },
+      input: Object.fromEntries(pages.map(p => [p === 'index' ? 'main' : p, resolve(import.meta.dirname, `${p}.html`)])),
     },
   },
 });

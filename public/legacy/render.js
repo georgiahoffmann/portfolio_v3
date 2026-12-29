@@ -1,5 +1,3 @@
-// Page logic for index.html: home view + the w2/w3 case template, built from
-// data.js's WHEEL/CASES/PROTO_COPY and wired up with effects.js's helpers.
 'use strict';
 
 function esc(s) { return String(s); }
@@ -9,7 +7,6 @@ function bi(en, pt, tag, style) {
   return `<${tag} data-l="en"${style ? ` style="${style}"` : ''}>${esc(en)}</${tag}><${tag} data-l="pt"${style ? ` style="${style}"` : ''}>${esc(pt)}</${tag}>`;
 }
 
-// ---------------------------------------------------------------- state ---
 let lang = 'en';
 let route = 'home';
 let homeY = 0;
@@ -32,20 +29,16 @@ function tickClock() {
   if (nav) nav.textContent = (lang === 'pt' ? 'BRASIL ' : 'BRAZIL ') + clockNow();
 }
 
-// ------------------------------------------------------------ work list ---
 function buildWorkList() {
   const list = document.getElementById('work-list');
-  list.innerHTML = WHEEL.map((w, i) => {
+  const isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  list.innerHTML = WHEEL.filter(w => isLocal || !w.draft).map((w, i) => {
     const parts = { en: pick(w.title, 'en').split('•'), pt: pick(w.title, 'pt').split('•') };
     const c = w.caseId ? CASES.find(x => x.id === w.caseId) : null;
     const link = w.caseId || w.href;
     const cursor = link ? 'OPEN CASE' : 'SOON';
     const img = c ? CARDSEQ[c.id][0] : w.img;
-    const draft = w.draft && /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '<span class="work-row-draft">rascunho</span>' : '';
-    // data-orig is baked in at build time — the true text, known up front —
-    // rather than read live off the DOM later, which could pick up a
-    // still-scrambling dx-reveal or a previous flicker mid-flight and leave
-    // the title permanently stuck on that garbage.
+    const draft = w.draft ? '<span class="work-row-draft">rascunho</span>' : '';
     const enPre = esc(parts.en[0]) + '• ', enPost = esc((parts.en[1] || '').trim());
     const ptPre = esc(parts.pt[0]) + '• ', ptPost = esc((parts.pt[1] || '').trim());
     return `<div data-row="${i}" data-case="${w.caseId || ''}" data-href="${w.href || ''}" data-cursor="${cursor}" class="h-row work-row${link ? '' : ' is-coming-soon'}${w.href ? ' work-row--product' : ''}">
@@ -110,8 +103,6 @@ function openCase(id) {
     window.location.href = 'honda.html?lang=' + lang;
     return;
   }
-  // Remembered so "back to home" (from this case, or a same-session hop
-  // through another case) restores the viewport the user actually left.
   if (route === 'home') homeY = window.scrollY || 0;
   switchRoute(id);
   window.scrollTo(0, 0);
@@ -134,7 +125,6 @@ function switchRoute(r) {
   bootFx();
 }
 
-// ------------------------------------------------------------ case view ---
 function buildCaseView(id) {
   const cs = CASES.find(c => c.id === id);
   const host = document.querySelector(`.case-view[data-case="${id}"]`);
@@ -217,9 +207,6 @@ function buildCaseView(id) {
 
   bindCaseImageModal(document);
 
-  // Wired first and isolated from the case-specific blocks below: if one of
-  // those ever throws on a particular case's content, back-to-top must not
-  // be left unwired because of it.
   const toTop = host.querySelector('.to-top');
   toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   watchScrolled(on => { toTop.style.display = on ? 'flex' : 'none'; });
@@ -359,7 +346,6 @@ function renderBleedFig(f) {
   </figure>`;
 }
 
-// ------------------------------------------------------------- proto widget
 function mountPhoneWidget(slot) {
   const tpl = document.getElementById('phone-widget-tpl');
   const node = tpl.content.cloneNode(true);
@@ -367,11 +353,6 @@ function mountPhoneWidget(slot) {
   const PC = PROTO_COPY;
   const hint = wrap.querySelector('.phone-hint');
   hint.innerHTML = bi(PC.en.hint, PC.pt.hint);
-  // Matches the Figma component's own motion spec:
-  //  1. Idle is panico_off. On click, dissolve 300ms ease-out to effect_off.
-  //  2. The toast shows for 1800ms.
-  //  3. Once the toast is gone, effect_off/effect_on loop forever: after an
-  //     800ms delay, dissolve to the other state over 600ms ease-out.
   ['light', 'dark'].forEach(mode => {
     const box = wrap.querySelector(`[data-phone="${mode}"]`);
     const trigger = box.querySelector('.trigger-wrap');
@@ -426,7 +407,6 @@ function mountPhoneWidget(slot) {
   slot.replaceWith(wrap);
 }
 
-// -------------------------------------------------------------- intro/hero
 function bootHero() {
   const canvas = document.getElementById('field');
   if (canvas && !canvas.dataset.started) {
@@ -455,13 +435,10 @@ function clockNow() {
   return new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: true }).format(new Date()).toUpperCase();
 }
 
-// --------------------------------------------------------- generic boot ---
 let ioReveal = null, dxPump = null;
 
 function bootFx() {
   const scope = document.body;
-  // The grain stays behind each section's z-indexed content, so images,
-  // navigation and the pointer retain their original rendering.
   document.querySelectorAll('.home-view > section').forEach(section => addGrain(section));
 
   if (!ioReveal) {
@@ -520,15 +497,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('[data-lang-btn]').forEach(el => el.addEventListener('click', () => setLang(el.dataset.langBtn)));
 
-  // A full reload, not an in-app reset: restarts every boot step — canvas,
-  // loader, intro — exactly as if the page had just been opened.
   const navReload = document.getElementById('nav-reload');
   if (navReload) navReload.addEventListener('click', () => { window.location.href = 'index.html'; });
 
   vpStop = startTypeMorph(() => document.querySelector('.home-view'));
 
-  // Every home section shares data-nav-tone="dark" (dark ink reads fine on
-  // all three light backgrounds), so the nav's ink color never needs to flip.
   window.addEventListener('scroll', () => { syncSectionBlur(document.body); }, { passive: true });
 
   window.addEventListener('popstate', () => {

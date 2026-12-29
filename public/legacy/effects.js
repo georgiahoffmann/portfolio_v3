@@ -1,10 +1,3 @@
-// Shared runtime effects used by both index.html (home + case template) and honda.html.
-// Adapted from the Portfolio.dc.html / Honda Case Prototype.dc.html design-tool source —
-// framework glue (DCLogic refs/state) stripped out, DOM effects kept as-is.
-
-// Character set + timing match the reference DecryptedText component's
-// default (non-sequential) mode: every tick reshuffles the whole string at
-// once from this pool, rather than resolving left-to-right.
 const DX_POOL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+';
 const DX_SPEED = 50, DX_MAX_ITER = 10;
 const dxr = () => DX_POOL[(Math.random() * DX_POOL.length) | 0];
@@ -20,14 +13,17 @@ const CURSOR_PT = {
   'HOVER TO EMBOLDEN': 'PASSE PARA DESTACAR', 'BROWSE WORK': 'VEJA OS TRABALHOS',
   'OPEN CASE': 'ABRIR CASE', 'SOON': 'EM BREVE', 'BACK TO HOME': 'VOLTAR PARA HOME',
   'BACK TO TOP': 'VOLTAR AO TOPO', 'SEND EMAIL': 'ENVIAR EMAIL', 'TRIGGER': 'ACIONAR',
-  'HI :)': 'OLÁ :)'
+  'HI :)': 'OLÁ :)',
+  'DRAG TO ROTATE': 'ARRASTE PARA GIRAR', 'ROTATING': 'GIRANDO',
+  'OPEN LID': 'ABRIR TAMPA', 'CLOSE LID': 'FECHAR TAMPA', 'OPEN DOOR': 'ABRIR PORTA', 'CLOSE DOOR': 'FECHAR PORTA',
+  'TAKE APART': 'DESMONTAR', 'PUT TOGETHER': 'MONTAR', 'LIGHTS OFF': 'APAGAR A LUZ', 'LIGHTS ON': 'ACENDER A LUZ',
+  'FOLD HANDLE': 'BAIXAR ALÇA', 'RAISE HANDLE': 'LEVANTAR ALÇA', 'PUT BACK': 'GUARDAR',
+  'TAKE THE PEN': 'PEGAR A CANETA', 'TAKE THE METER': 'PEGAR O MEDIDOR', 'TAKE THE NEEDLES': 'PEGAR AS AGULHAS'
 };
 
-// --- Custom cursor: a mix-blend-mode dot that eases toward the pointer and
-// carries a text label read from the nearest [data-cursor] ancestor. -------
 function bindCursor(dotEl, labelEl, getLang, getLoadingLabel) {
   if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
-  let cx = -200, cy = -200, mx = -200, my = -200, raf = null, tone = null, flashT = null;
+  let cx = -200, cy = -200, mx = -200, my = -200, raf = null, tone = null, flashT = null, over = null;
   const frame = () => {
     const k = 0.22;
     cx += (mx - cx) * k; cy += (my - cy) * k;
@@ -40,8 +36,6 @@ function bindCursor(dotEl, labelEl, getLang, getLoadingLabel) {
     if (e.pointerType === 'touch') return;
     mx = e.clientX; my = e.clientY;
     dotEl.style.visibility = 'visible';
-    // While the site is still loading (intro playing), the label pins to a
-    // fixed "[loading...]" prompt instead of reacting to whatever it's over.
     const loadingTxt = getLoadingLabel ? getLoadingLabel() : null;
     let txt;
     if (loadingTxt != null) {
@@ -52,6 +46,7 @@ function bindCursor(dotEl, labelEl, getLang, getLoadingLabel) {
       txt = getLang() === 'pt' ? (CURSOR_PT[raw] || raw) : raw;
     }
     if (labelEl && labelEl.textContent !== txt) { labelEl.textContent = txt; labelEl.style.display = txt ? 'block' : 'none'; }
+    over = e.target;
     if (labelEl) {
       const tn = e.target && e.target.closest ? e.target.closest('[data-nav-tone]') : null;
       const onDark = tn && tn.getAttribute('data-nav-tone') === 'light';
@@ -65,6 +60,12 @@ function bindCursor(dotEl, labelEl, getLang, getLoadingLabel) {
     }
     if (raf == null) raf = requestAnimationFrame(frame);
   });
+  document.querySelectorAll('canvas[data-cursor], [data-product-story] canvas').forEach(c => new MutationObserver(() => {
+    if (over !== c || !labelEl) return;
+    const raw = c.getAttribute('data-cursor') || '';
+    labelEl.textContent = getLang() === 'pt' ? (CURSOR_PT[raw] || raw) : raw;
+    labelEl.style.display = raw ? 'block' : 'none';
+  }).observe(c, { attributes: true, attributeFilter: ['data-cursor'] }));
   const flash = () => {
     dotEl.style.mixBlendMode = 'normal';
     dotEl.style.background = '#F36685';
@@ -76,9 +77,6 @@ function bindCursor(dotEl, labelEl, getLang, getLoadingLabel) {
   document.addEventListener('mouseleave', () => { dotEl.style.visibility = 'hidden'; });
 }
 
-// --- Shared case-study image modal. ---------------------------------------
-// Only labelled editorial images are eligible, so decorative/card imagery
-// and the interactive phone prototype keep their original behavior.
 function bindCaseImageModal(scope) {
   const findCaption = img => {
     let node = img.parentElement;
@@ -160,7 +158,6 @@ function bindCaseImageModal(scope) {
   modal.addEventListener('click', event => { if (event.target === modal) close(); });
 }
 
-// --- Grain overlay: a repeating SVG-noise layer over a section. -----------
 function grainURL(light) {
   const lum = light ? 1 : 0.48;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="250" height="250"><filter id="n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 ${lum} 0 0 0 0 ${lum} 0 0 0 0 ${lum} 1 0 0 0 0"/><feComponentTransfer><feFuncA type="linear" slope="1.6" intercept="-0.25"/></feComponentTransfer></filter><rect width="250" height="250" filter="url(#n)"/></svg>`;
@@ -168,9 +165,6 @@ function grainURL(light) {
 }
 function addGrain(sec) {
   const V = '8';
-  // Case-study pages (Honda's whole page, and the w2/w3 case template) never
-  // get the grain texture — it read as an unwanted greyish film over the
-  // content, not the intended subtle paper-grain accent.
   if (sec.closest && sec.closest('[data-case-view]')) {
     const g0 = sec.querySelector(':scope > [data-grain]');
     if (g0) g0.remove();
@@ -188,8 +182,6 @@ function addGrain(sec) {
   sec.appendChild(g);
 }
 
-// --- Hover glitch on [data-afx] labels (nav toggle, section brackets): a
-// few scrambled frames of the label's own text, then it settles back. -----
 function asciiFlick(el, frames) {
   if (!el || el._afx || el.children.length) return;
   if (el.dataset.dxKind === 't' && el.dataset.dxDone !== '1') return;
@@ -216,9 +208,6 @@ function bindAsciiFlick(scope) {
   });
 }
 
-// Mirrors hover interactions on touch screens without making an ordinary tap
-// feel delayed. The state begins after 420ms and clears as soon as the finger
-// is released or moves, which also avoids sticky :hover behaviour on mobile.
 function bindHoldInteractions(scope) {
   if (!window.matchMedia || !window.matchMedia('(hover: none)').matches) return;
   const selector = '.h-lime,.h-underline-lime,.h-arrow,.h-row,.h-invert,.h-lime-bg,[data-open]';
@@ -250,9 +239,6 @@ function bindHoldInteractions(scope) {
   scope.addEventListener('touchend', () => setTimeout(clear, held ? 140 : 0), { passive: true });
 }
 
-// --- Ambient letter glitch on [data-flk] labels: unprompted, on a timer —
-// every tick, one on-screen label flashes 2 of its own letters (a different
-// pair each time) then settles back, with no hover or click involved. ------
 function flkTick(scope, isReady) {
   if (isReady && !isReady()) return;
   const els = [...scope.querySelectorAll('[data-flk]')].filter(e => {
@@ -283,8 +269,6 @@ function bindAmbientFlicker(scope, everyMs, isReady) {
   return setInterval(() => flkTick(scope, isReady), everyMs || 2000);
 }
 
-// --- Scroll-triggered decrypt reveal: text nodes scramble-in as they enter
-// the viewport; images/shapes dissolve in through a cell grid. ------------
 function dxCollect(scope) {
   const groups = new Map();
   const w = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
@@ -309,9 +293,6 @@ function dxCollect(scope) {
   });
   return els;
 }
-// Non-sequential decrypt: every tick reshuffles the entire string at once
-// (all characters, not a left-to-right sweep), for DX_MAX_ITER ticks, then
-// snaps straight to the real text — matching the reference component.
 function dxRevealText(el) {
   const nodes = (el._dxNodes || []).filter(n => n.__dx && n.isConnected);
   el._dxAll = nodes;
@@ -389,8 +370,6 @@ function dxFinish(el) {
   el.dataset.dxDone = '1';
 }
 
-// A small controller that pumps a pending set of dx elements into view as
-// they scroll on-screen, capping simultaneous image dissolves.
 function createDxPump(shapeOpts) {
   const pending = new Set(), running = new Set();
   let timer = null;
@@ -430,7 +409,6 @@ function createDxPump(shapeOpts) {
   };
 }
 
-// --- Section reveal-down on first scroll into view. -----------------------
 function revealChildren(sec) {
   if (sec.dataset.revealed) return;
   sec.dataset.revealed = '1';
@@ -445,7 +423,6 @@ function revealChildren(sec) {
   });
 }
 
-// --- 3D tilt on hover for case-card tiles. --------------------------------
 function attachTilt(el, amp, scale) {
   if (!el || el.dataset.tilt === '1') return;
   el.dataset.tilt = '1';
@@ -461,10 +438,6 @@ function attachTilt(el, amp, scale) {
   el.addEventListener('mouseleave', () => { inner.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)'; });
 }
 
-// --- "Coming soon" placeholder: fills a case-row's image slot with
-// continuously-glitching letters standing in for the future cover — a
-// deliberately imperfect grid (some cells left blank) rather than a solid
-// block, since it's only suggesting where the image will eventually sit. --
 function buildAsciiPlaceholder(slot, interval) {
   const r = slot.getBoundingClientRect();
   const CW = 7, CH = 11;
@@ -483,8 +456,6 @@ function buildAsciiPlaceholder(slot, interval) {
     cells.push(c);
   }
   slot.appendChild(ov);
-  // Each tick only re-rolls a slice of the grid, not the whole thing at
-  // once — a partial, ongoing glitch rather than a full-grid flash.
   const t = setInterval(() => {
     const n = Math.max(1, Math.round(cells.length * 0.15));
     for (let k = 0; k < n; k++) {
@@ -495,7 +466,6 @@ function buildAsciiPlaceholder(slot, interval) {
   return () => { clearInterval(t); ov.remove(); };
 }
 
-// --- Cover-image cycling on hover (case cards). ---------------------------
 function startCycle(img, seq, interval) {
   if (!img || !seq || seq.length < 2) return;
   clearInterval(img._cyT);
@@ -516,7 +486,6 @@ function stopCycle(img, seq) {
   if (seq && seq[0]) img.src = seq[0];
 }
 
-// --- Back-to-top visibility poll. ------------------------------------------
 function watchScrolled(onChange) {
   let scrolled = false;
   const check = () => {
@@ -529,8 +498,6 @@ function watchScrolled(onChange) {
   return () => { window.removeEventListener('scroll', check); clearInterval(poll); };
 }
 
-// --- Nav ink tone: probes which section sits behind the fixed nav's lower
-// edge and reports its data-nav-tone so the caller can flip nav ink color. --
 function watchNavTone(navEl, rootEl, onChange) {
   let tone = null;
   const sync = () => {
@@ -549,8 +516,6 @@ function watchNavTone(navEl, rootEl, onChange) {
   return sync;
 }
 
-// --- Blur-out on section exit: sections fade to a soft blur as they scroll
-// past the top of the viewport. ---------------------------------------------
 function syncSectionBlur(rootEl) {
   const vh = window.innerHeight;
   rootEl.querySelectorAll('section').forEach(sec => {
@@ -568,8 +533,6 @@ function syncSectionBlur(rootEl) {
   });
 }
 
-// --- Hero particle field: a glyph grid that bulges/brightens near the
-// pointer, drawn from a random SVG mark in uploads/{1,2,3}.svg. ------------
 function startField(canvas, svgUrls) {
   const SP = 34, SIZE = 13, BULGE = 67, GLOW = 160, A_MIN = 0.13, A_MAX = 0.9;
   const ctx = canvas.getContext('2d');
@@ -637,7 +600,6 @@ function startField(canvas, svgUrls) {
       touchId = null;
       touchHeld = false;
       touchOrigin = null;
-      // Unlike a mouse leaving the canvas, the last touch remains visible.
     }
   };
   window.addEventListener('mousemove', mm, { passive: true });
@@ -688,9 +650,6 @@ function startField(canvas, svgUrls) {
   };
 }
 
-// --- Hero pixel frame + fine-pointer trail. -------------------------------
-// border.svg is kept at its native 249px grid and cropped into four 60px
-// strips. Repeating those strips preserves every original 9px rect.
 function startHeroDecoration(hero, nav) {
   const frame = hero.querySelector('[data-hero-frame]');
   const trail = hero.querySelector('[data-hero-trail]');
@@ -906,8 +865,6 @@ function startHeroDecoration(hero, nav) {
   };
 }
 
-// --- Hero loader: "[Georgia Hoffmann]" scramble-writes itself in three
-// fonts, then re-plays the loop on hover. -----------------------------------
 const SC_NAME = 'Georgia Hoffmann';
 const SC_POOL = '!<>-_\\/[]{}=+*^?#@$%&~';
 const SC_FONTS = [
@@ -976,12 +933,7 @@ function startScramble(loaderEl) {
     });
   }
 
-  // Runs the font-cycle animation on an endless loop automatically — no
-  // hover needed, it just keeps decrypting through the typography set.
   async function playLoop() {
-    // Every transition — including wrapping from the last font back to the
-    // first — decrypts smoothly from whatever's on screen. Only the very
-    // first font of the very first pass has nothing to transition from.
     let first = true;
     for (;;) {
       for (let i = 0; i < SC_FONTS.length; i++) {
@@ -999,8 +951,6 @@ function startScramble(loaderEl) {
   })();
 }
 
-// --- Full-page intro: three lines decrypt in sequence, then an asterisk
-// flies in from the corner, grows and becomes the page's first section. ----
 function playIntro(root, onDone) {
   const SPEED = 50, HOLD = 336, POOL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+/';
   const wrap = root.querySelector('[data-intro-text]');
@@ -1069,8 +1019,6 @@ function flyAst(root, wrap, ast, onDone) {
     setTimeout(() => {
       if (wrap) { wrap.style.transition = 'opacity .44s ease'; wrap.style.opacity = '0'; }
       if (mobile) {
-        // Grow the SVG's actual box so the browser re-renders its vectors at
-        // every size instead of enlarging a cached 64px compositor texture.
         ast.style.transition = 'transform 1520ms cubic-bezier(.55,.06,.28,1), width 1520ms cubic-bezier(.55,.06,.28,1), height 1520ms cubic-bezier(.55,.06,.28,1)';
         ast.style.width = '2944px';
         ast.style.height = '2944px';
@@ -1089,8 +1037,6 @@ function flyAst(root, wrap, ast, onDone) {
   });
 }
 
-// --- "Morph the type": splits [data-vp] text into per-letter spans whose
-// font-weight ramps up the closer the mouse sits to them. -------------------
 function vpSplit(root) {
   const out = [];
   root.querySelectorAll('[data-vp]').forEach(el => {
@@ -1209,10 +1155,6 @@ function startTypeMorph(rootGetter) {
     });
   }, 60);
   const stop = () => { clearInterval(timer); clearTimeout(morphTimer); window.removeEventListener('mousemove', mm); window.removeEventListener('touchstart', ts); window.removeEventListener('touchmove', tm); window.removeEventListener('touchend', te); window.removeEventListener('touchcancel', te); window.removeEventListener('resize', bust); bust(); };
-  // Exposed so a language switch can force a re-measure: the cached
-  // positions were taken from whichever paragraph was visible at the time,
-  // and the other language's letters (display:none, zero-size rect) would
-  // never react to the pointer until the cache is rebuilt against reality.
   stop.refresh = bust;
   return stop;
 }

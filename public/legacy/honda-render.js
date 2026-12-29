@@ -1,5 +1,3 @@
-// Page logic for honda.html: the bespoke Honda case page, built from
-// honda-data.js and wired up with effects.js's shared helpers.
 'use strict';
 
 function esc(s) { return String(s); }
@@ -119,9 +117,6 @@ function renderFooterCards() {
   });
 }
 
-// Honda's own source only ever grains its data-grain-host elements and runs
-// the dx decrypt-reveal system — unlike Portfolio.dc.html, it has no
-// scroll-triggered revealChildren animation on its sections.
 let dxPump = null;
 function bootFx() {
   document.querySelectorAll('[data-grain-host]').forEach(el => addGrain(el));

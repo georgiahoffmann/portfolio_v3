@@ -1,27 +1,7 @@
-// Corte de seção (cenas com `corte`). Um THREE.Plane em
-// material.clippingPlanes, com a face de dentro pintada num tom chapado
-// mais escuro que o material de fora (sem tampa por stencil).
-//
-// Para não recompilar shaders no meio do scroll:
-// - os materiais cortáveis recebem o plano desde o carregamento; com o
-//   corte desligado, o plano fica longe do produto e não corta nada;
-// - a cor chapada da face de dentro é ligada por uniform, não por define.
-// O corte "varre" o produto: a constante do plano anda de fora até a
-// posição exportada conforme `corte` vai de 0 a 1.
-//
-// Materiais compartilhados entre peças cortadas e não cortadas (ex.: o aço
-// do corpo e do side_button do NIDO) são clonados: as peças cortadas usam o
-// clone. O clone copia do original, a cada atualização, o que os estados
-// animam (cor, emissão, opacidade).
 import { Plane, Vector3, Sphere, DoubleSide } from 'three';
 
-const INNER_SHADE = 0.45; // face de dentro = cor base × 0.45
+const INNER_SHADE = 0.45;
 
-/**
- * Plano de corte de uma cena: corte_plano = [nx, ny, nz, d], já em
- * coordenadas do three.js (do GLB) e na convenção do THREE.Plane: a normal
- * aponta para o lado que FICA (n·p + d ≥ 0).
- */
 export function cutPlaneOf(data) {
   if (!Array.isArray(data.corte_plano)) return null;
   const [x, y, z, d] = data.corte_plano;
@@ -35,14 +15,12 @@ export function createCut({ model, scenes, profile }) {
   const cutScenes = scenes.filter(s => s.data.corte);
   if (!cutScenes.length) return null;
 
-  // Plano em coordenadas do GLB → mundo (o grupo raiz só tem escala uniforme).
   const local = cutPlaneOf(cutScenes[0].data);
   if (!local) return null;
   const plane = local.clone().applyMatrix4(model.root.matrixWorld);
   const baseConstant = plane.constant;
   const reach = model.unionBox.getBoundingSphere(new Sphere()).radius * 2.5;
 
-  // Peças fora do corte: corte_excluir + mostrar.
   const excluded = new Set();
   for (const s of cutScenes) {
     for (const n of [...nameList(s.data.corte_excluir), ...nameList(s.data.mostrar)]) {
@@ -53,11 +31,10 @@ export function createCut({ model, scenes, profile }) {
   const cuttable = mesh => !excluded.has(mesh);
 
   const uniforms = { uCut: { value: 0 } };
-  const clones = new Map(); // original → clone
+  const clones = new Map();
   const meshes = [];
   model.content.traverse(o => { if (o.isMesh && cuttable(o)) meshes.push(o); });
 
-  // Material usado também por peça não cortada → clonar.
   const usedOutside = new Set();
   model.content.traverse(o => {
     if (o.isMesh && !meshes.includes(o)) for (const m of [].concat(o.material)) usedOutside.add(m);
@@ -89,7 +66,6 @@ export function createCut({ model, scenes, profile }) {
   return {
     plane,
     meshes,
-    /** amount: 0 = sem corte, 1 = corte na posição exportada. */
     update(amount) {
       plane.constant = baseConstant + (1 - amount) * reach;
       uniforms.uCut.value = amount > 0.001 ? 1 : 0;
