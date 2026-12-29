@@ -120,6 +120,10 @@ export function createBloom(stage, isGlow) {
     const lum = bg?.isColor ? 0.2126 * bg.r + 0.7152 * bg.g + 0.0722 * bg.b : 0;
     bloom.strength = BLOOM.strength * (1 - 0.65 * Math.min(1, lum / 0.85));
     scene.background = null; // sem fundo: preto no brilho, alfa 0 no produto
+    // O RenderPass limpa a tela antes de o three trocar a cor de limpeza: sem
+    // isto, o 1º frame depois de um render direto usa o fundo claro como
+    // "brilho" e a imagem sai lavada.
+    renderer.setClearColor(0x000000, 0);
     swapIn();
     glowComposer.render();
     swapOut();

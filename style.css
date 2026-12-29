@@ -18,6 +18,8 @@ a:hover { color: #A8CE00; }
   color: #111111;
 }
 
+/* Texto longo à direita: ocupa também a coluna do centro. */
+.case-nav-wide { grid-column: 2 / -1; text-wrap: balance; }
 .case-nav-grid {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -133,45 +135,6 @@ a:hover { color: #A8CE00; }
 .is-held > .tilt-inner { transform: scale(1.06) !important; }
 
 [data-vp-l] { display: inline-block; }
-.about-keep-desktop { white-space: nowrap; }
-.about-global {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: #4F5049;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .1em;
-  line-height: 1.35;
-  text-align: right;
-  text-transform: uppercase;
-}
-.about-global-dot {
-  position: relative;
-  z-index: 0;
-  width: 9px;
-  height: 9px;
-  flex: none;
-  border-radius: 50%;
-  background: #F36685;
-  isolation: isolate;
-}
-.about-global-dot::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: -8px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(246,213,220,.72) 0%, rgba(246,213,220,.34) 42%, rgba(246,213,220,0) 74%);
-  box-shadow: 0 0 10px rgba(246,213,220,.42);
-  animation: aboutDotAura 3.2s ease-in-out infinite;
-}
-@keyframes aboutDotAura {
-  0%, 100% { opacity: .32; transform: scale(.86); }
-  50% { opacity: .82; transform: scale(1.16); }
-}
-.about-label,
 .work-heading {
   padding-top: clamp(72px, 10vh, 120px);
   align-items: center;
@@ -263,9 +226,10 @@ a:hover { color: #A8CE00; }
 
 @media (min-width: 769px) {
   #nav-reload { display: block !important; grid-column: 2; }
-  .home-view > .hero-section,
-  .home-view > .about-section { height: 100svh !important; min-height: 100svh; }
-  .about-copy { width: min(943px, 100%) !important; font-size: 43.2px !important; }
+  .home-view > .hero-section { height: 100svh !important; min-height: 100svh; }
+  /* A lista de cases cresce com o conteúdo: altura fixa cortava a última linha. */
+  .home-view > .work-section { height: auto !important; min-height: 100svh; overflow: visible !important; }
+  .work-inner { height: auto !important; justify-content: flex-start !important; padding-bottom: 120px !important; }
   #work-list {
     width: min(900px, 100%);
     margin-inline: auto;
@@ -306,6 +270,11 @@ a:hover { color: #A8CE00; }
     height: 300px;
   }
 }
+/* Desktop: cases em fileiras de 3. Entre 769 e 1023px ficam 2 por fileira. */
+@media (min-width: 1024px) {
+  #work-list { width: min(1262px, 100%); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; }
+  .work-row-slot { height: auto; aspect-ratio: 4 / 3; }
+}
 
 /* Bilingual content: both languages render in the DOM, CSS toggles which
    shows. Switching language is then a pure attribute flip — no re-render,
@@ -330,7 +299,6 @@ html[data-route="w2"] .case-view[data-case="w2"], html[data-route="w3"] .case-vi
    .home-nav-grid   — index.html home nav, 3-col grid, 24px uppercase type
    .home-nav-right  — its 3rd column ("Brazil based" / Connect link)
    #nav-reload      — its center column ("Georgia Hoffmann / Product Designer")
-   .about-copy      — the 48px About paragraph
    .work-row        — each home work-list row (4-col grid)
    .work-row-slot   — its cover-image column
    .work-row-year   — its year column
@@ -341,10 +309,6 @@ html[data-route="w2"] .case-view[data-case="w2"], html[data-route="w3"] .case-vi
                        via a negative margin sized to the 220px sidebar
    ============================================================ */
 @media (max-width: 768px) {
-  .about-break-desktop { display: none; }
-  .about-keep-desktop { white-space: normal; }
-  .about-global { max-width: 58%; gap: 6px; font-size: 9px; }
-  .about-global-dot { width: 7px; height: 7px; }
   [data-vp-l] { width: auto !important; text-align: inherit !important; font-weight: 400 !important; }
   .intro-ast-glyph { display: none; }
   .intro-ast-vector { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -384,17 +348,12 @@ html[data-route="w2"] .case-view[data-case="w2"], html[data-route="w3"] .case-vi
   }
 
   .home-view > section { height: 840px !important; }
-  .hero-section, .about-section { touch-action: pan-y; }
+  .hero-section { touch-action: pan-y; }
   .home-nav-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important; font-size: 15px !important; gap: 14px !important; }
   .nav-globe { width: 12px !important; height: 12px !important; }
   #nav-reload { display: none !important; }
   .home-nav-right { grid-column: 2; align-items: flex-end !important; text-align: right !important; }
-  .home-view > .about-section { height: auto !important; min-height: 0; overflow: visible !important; }
-  .about-inner { height: auto !important; min-height: 0; padding: 80px 28px !important; }
-  .about-label,
   .work-heading { padding-top: 0; }
-  .about-text-wrap { flex: none !important; margin-top: 40px; }
-  .about-copy { font-size: 36px !important; }
 
   .home-view > .work-section { height: auto !important; }
   .work-inner { height: auto !important; justify-content: flex-start !important; padding: 80px 28px 34px !important; }
@@ -423,17 +382,12 @@ html[data-route="w2"] .case-view[data-case="w2"], html[data-route="w3"] .case-vi
   .case-fig-bleed { width: calc(100% + 160px + 20px); margin-left: calc(-160px - 20px); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .about-global-dot::after { animation: none; opacity: .28; }
-}
-
 @media (max-width: 480px) {
   .home-view > .hero-section { height: 100svh !important; min-height: 100svh; }
   .home-nav-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important; gap: 12px !important; font-size: 11px !important; }
   #nav-reload { display: none !important; }
   .home-nav-right { grid-column: 2; align-items: flex-end !important; text-align: right !important; }
 
-  .about-copy { font-size: 26.4px !important; }
 
   .work-row { grid-template-columns: 34px minmax(0,1fr) auto; grid-template-rows: auto 180px; height: auto; gap: 16px 10px; }
   .work-row-slot { display: block; height: 180px; }
@@ -504,8 +458,27 @@ html[data-route="w2"] .case-view[data-case="w2"], html[data-route="w3"] .case-vi
   opacity: 0; transition: opacity .3s ease; pointer-events: none;
 }
 .product-story[data-state="loading"] .product-status { opacity: .45; }
+body:has(.scroll-hint) .product-status { bottom: 72px; } /* sobe acima da dica fixa */
 @media (prefers-reduced-motion: reduce) {
   .product-story canvas, .product-status, .product-caption, .product-steps li { transition: none; }
+}
+
+/* Vidro: o mesmo material do label do cursor (#cursor-label). */
+.glass {
+  background: rgba(253, 252, 248, .62);
+  border: 1px solid rgba(17, 17, 17, .18);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  box-shadow: 0 1px 12px rgba(17, 17, 17, .12);
+}
+nav.glass { border-width: 0 0 1px; box-shadow: none; }
+/* Dica fixa no canto inferior direito, sempre visível. Tamanho do nível de
+   microlabel (10.5px), um degrau abaixo do label do cursor (11px). */
+.scroll-hint {
+  position: fixed; right: 28px; bottom: 28px; z-index: 120; pointer-events: none;
+  padding: 6px 12px 5px; border-radius: 999px; box-shadow: none;
+  font: 600 10.5px/1.35 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase;
+  color: #1A1B14; white-space: nowrap;
 }
 
 /* Seções das páginas de produto (estrutura da Honda) — placeholders. */

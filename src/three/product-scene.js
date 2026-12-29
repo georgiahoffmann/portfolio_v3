@@ -22,7 +22,7 @@ export async function bootProduct({ canvas, section, profile, buffer }) {
 
   const controller = createSceneController({ stage, model, lighting, profile, section });
   const glow = createGlow({ stage, model, profile });
-  const story = createStory({ section, controller });
+  const story = createStory({ section, controller, profile });
 
   performance.mark('p3d:compile-start');
   await stage.compile();

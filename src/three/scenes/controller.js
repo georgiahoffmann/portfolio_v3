@@ -20,14 +20,23 @@ import { makeKey, blendKeys } from './camera-path.js';
 import { createCut } from './cut.js';
 
 const AXES = { x: new Vector3(1, 0, 0), y: new Vector3(0, 1, 0), z: new Vector3(0, 0, 1) };
-const DAMPING = 7; // 1/s: quanto maior, mais rápido o progresso alcança o scroll
+const DAMPING = 7; // 1/s: quanto maior, mais rápido o progresso alcança o scroll; perfil: story.damping
 const _q = new Quaternion(), _v = new Vector3();
 
 export function createSceneController({ stage, model, lighting, profile, section }) {
   const { camera } = stage;
-  const scenes = model.cameras.map((cam, i) => ({
+  // Ordem do GLB, a menos que o perfil defina a sua (cenas fora da lista não entram).
+  const keyOf = cam => cam.userData.cena ?? cam.name;
+  const cameras = profile.scenes
+    ? profile.scenes.map(key => {
+      const cam = model.cameras.find(c => keyOf(c) === key);
+      if (!cam) throw new Error(`${profile.id}: cena "${key}" não existe no GLB`);
+      return cam;
+    })
+    : model.cameras;
+  const scenes = cameras.map((cam, i) => ({
     index: i,
-    key: cam.userData.cena ?? cam.name,
+    key: keyOf(cam),
     cam,
     data: cam.userData,
     params: paramsOf(cam.userData),
@@ -69,6 +78,7 @@ export function createSceneController({ stage, model, lighting, profile, section
   let target = 0, current = 0, applied = -1, active = 0, moving = false;
   const listeners = new Set();
   const reduced = () => quality.reducedMotion;
+  const damping = profile.story?.damping ?? DAMPING;
 
   function rebuildKeys() {
     const out = { position: new Vector3(), quaternion: new Quaternion(), fov: 0 };
@@ -141,7 +151,7 @@ export function createSceneController({ stage, model, lighting, profile, section
     if (reduced()) current = Math.round(target);
     else {
       const diff = target - current;
-      current = Math.abs(diff) < 1e-4 ? target : current + diff * (1 - Math.exp(-DAMPING * c.dt));
+      current = Math.abs(diff) < 1e-4 ? target : current + diff * (1 - Math.exp(-damping * c.dt));
     }
     if ((current !== target) !== moving) { moving = !moving; stage.setAnimating('cenas', moving); }
     if (runtime?.tick?.(c.dt, scenes[active], current)) applied = -1;

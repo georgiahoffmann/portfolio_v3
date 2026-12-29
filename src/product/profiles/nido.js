@@ -4,6 +4,14 @@ export default {
   id: 'nido',
   model: '/models/nido.glb',
 
+  // Ordem no scroll (a do GLB é outra). A "heroi" fica de fora: tem a mesma
+  // câmera e a mesma luz da "final", que agora abre a página.
+  scenes: ['final', 'explodida', 'traseira', 'nome', 'tampa', 'escuro'],
+
+  // Transições mais curtas que o padrão (hold 0.4, damping 7): a câmera
+  // passa 60% de cada trecho parada e alcança o scroll mais rápido.
+  story: { hold: 0.6, damping: 11 },
+
   // Materiais com brilho (bloom no desktop, sprites no celular).
   glow: ['NIDO_alca_brilho', 'NIDO_LED*'],
 

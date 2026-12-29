@@ -12,9 +12,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const HOLD = 0.4; // fração de cada trecho em que a câmera fica parada (metade em cada ponta)
+const HOLD = 0.4; // fração de cada trecho em que a câmera fica parada (metade em cada ponta); perfil: story.hold
 
-export function createStory({ section, controller }) {
+export function createStory({ section, controller, profile = {} }) {
+  const hold = profile.story?.hold ?? HOLD;
   const scenes = controller.scenes;
   const n = scenes.length;
   section.style.setProperty('--scenes', n);
@@ -29,7 +30,7 @@ export function createStory({ section, controller }) {
     const i = Math.min(n - 2, Math.floor(x));
     if (n < 2) return 0;
     const f = x - i;
-    const k = Math.min(1, Math.max(0, (f - HOLD / 2) / (1 - HOLD)));
+    const k = Math.min(1, Math.max(0, (f - hold / 2) / (1 - hold)));
     return i + k * k * (3 - 2 * k); // smoothstep entre as pausas
   };
 
