@@ -13,7 +13,7 @@ export function createStory({ section, controller, profile = {} }) {
 
   const steps = new Map([...section.querySelectorAll('[data-steps] [data-cena]')].map(el => [el.dataset.cena, el]));
   const missing = scenes.filter(s => !steps.has(s.key)).map(s => s.key);
-  if (missing.length && import.meta.env.DEV) console.warn('[história] cenas sem texto no HTML:', missing.join(', '));
+  if (steps.size && missing.length && import.meta.env.DEV) console.warn('[história] cenas sem texto no HTML:', missing.join(', '));
   const counter = section.querySelector('[data-step-count]');
 
   const toProgress = u => {

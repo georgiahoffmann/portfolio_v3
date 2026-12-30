@@ -5,17 +5,18 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { BACKDROP_GLSL } from './backdrop.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 
-export const BLOOM = { strength: 0.9, radius: 0.2, threshold: 0.05 };
+export const BLOOM = { strength: 0.9, radius: 0.2, threshold: 0.05, factors: [1.0, 0.55, 0.14, 0.02, 0.0] };
 
-export function createBloom(stage, isGlow, backdrop = null) {
+export function createBloom(stage, isGlow, backdrop = null, tune = {}) {
+  const { strength, radius, threshold, factors, minRatio = 0, halo = {} } = { ...BLOOM, ...tune };
   const { renderer, scene, camera } = stage;
 
   const glowRT = new WebGLRenderTarget(1, 1, { type: HalfFloatType });
   const glowComposer = new EffectComposer(renderer, glowRT);
   glowComposer.renderToScreen = false;
   glowComposer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new Vector2(1, 1), BLOOM.strength, BLOOM.radius, BLOOM.threshold);
-  bloom.compositeMaterial.uniforms.bloomFactors.value = [1.0, 0.55, 0.14, 0.02, 0.0];
+  const bloom = new UnrealBloomPass(new Vector2(1, 1), strength, radius, threshold);
+  bloom.compositeMaterial.uniforms.bloomFactors.value = factors;
   glowComposer.addPass(bloom);
 
   const baseRT = new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4 });
@@ -65,10 +66,11 @@ export function createBloom(stage, isGlow, backdrop = null) {
     return b;
   };
   const _c = new Color();
+  const haloOf = m => { for (const k in halo) if (m.name.startsWith(k)) return halo[k]; return 1; };
   const emission = m => {
     let e = emissions.get(m);
     if (!e) { e = new MeshBasicMaterial({ toneMapped: false, side: m.side, clippingPlanes: m.clippingPlanes ?? null }); emissions.set(m, e); }
-    e.color.copy(_c.copy(m.emissive).multiplyScalar(m.emissiveIntensity));
+    e.color.copy(_c.copy(m.emissive).multiplyScalar(m.emissiveIntensity * haloOf(m)));
     return e;
   };
   const swap = m => (isGlow(m) ? emission(m) : m.transparent ? null : black(m));
@@ -94,7 +96,7 @@ export function createBloom(stage, isGlow, backdrop = null) {
 
   const offResize = stage.onResize((w, h) => {
     const d = renderer.getPixelRatio();
-    glowComposer.setPixelRatio(d * 0.5);
+    glowComposer.setPixelRatio(Math.max(minRatio, d * 0.5));
     glowComposer.setSize(w, h);
     composer.setPixelRatio(d);
     composer.setSize(w, h);
@@ -103,7 +105,7 @@ export function createBloom(stage, isGlow, backdrop = null) {
   stage.setPipeline(() => {
     const bg = scene.background;
     const lum = backdrop ? backdrop.level : bg?.isColor ? 0.2126 * bg.r + 0.7152 * bg.g + 0.0722 * bg.b : 0;
-    bloom.strength = BLOOM.strength * (1 - 0.65 * Math.min(1, lum / 0.85));
+    bloom.strength = strength * (1 - 0.65 * Math.min(1, lum / 0.85));
     if (backdrop) backdrop.mesh.visible = false;
     scene.background = null;
     renderer.setClearColor(0x000000, 0);

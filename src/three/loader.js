@@ -38,7 +38,8 @@ export async function parseModel(buffer) {
       scale: o.scale.clone(),
       visible: o.visible,
     };
-    if (o.name) nodes.set(o.name, o);
+    const own = gltf.parser.associations.get(o)?.nodes !== undefined;
+    if (o.name && (own || !nodes.has(o.name))) nodes.set(o.name, o);
     if (o.isMesh) {
       for (const m of [].concat(o.material)) materials.set(m.name, m);
       const g = o.geometry;

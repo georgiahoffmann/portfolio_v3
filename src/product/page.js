@@ -17,6 +17,15 @@ export function initProductPage() {
     bindCursor(document.getElementById('cursor'), document.getElementById('cursor-label'), () => lang);
   }
 
+  document.querySelector('.scroll-hint')?.addEventListener('click', e => {
+    const target = document.getElementById('case');
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    const first = target.querySelector('section');
+    if (first && typeof revealChildren === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches) revealChildren(first);
+  });
+
   const toTop = document.querySelector('.to-top');
   if (toTop && typeof watchScrolled === 'function') {
     toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));

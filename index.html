@@ -13,13 +13,13 @@
 <body style="margin:0;position:relative;width:100%;min-height:100dvh;background:#F3F0E9;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;color:#111111;cursor:none">
 
 <div id="cursor" style="position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#FFFFFF;mix-blend-mode:difference;z-index:999;pointer-events:none;transform:translate3d(-200px,-200px,0);transition:background-color .14s ease;visibility:hidden"></div>
-<div id="cursor-label" data-no-dx="1" style="position:fixed;left:0;top:0;z-index:998;pointer-events:none;display:none;padding:7px 13px 6px;border-radius:999px;background:rgba(253,252,248,.62);border:1px solid rgba(17,17,17,.18);backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);box-shadow:0 1px 12px rgba(17,17,17,.12);font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#1A1B14;white-space:nowrap;transform:translate3d(-400px,-400px,0)"></div>
+<div id="cursor-label" data-no-dx="1" style="position:fixed;left:0;top:0;z-index:998;pointer-events:none;display:none;padding:7px 13px 6px;border-radius:999px;background:rgba(253,252,248,.62);border:1px solid rgba(17,17,17,.18);backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);box-shadow:0 1px 12px rgba(17,17,17,.12);font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;font-weight:600;letter-spacing:var(--tracking);text-transform:uppercase;color:#1A1B14;white-space:nowrap;transform:translate3d(-400px,-400px,0)"></div>
 
 <div id="intro" data-no-dx="1" style="position:fixed;inset:0;z-index:900;overflow:hidden;pointer-events:none;background:transparent">
   <div style="position:absolute;inset:0;background:#F3F0E9"></div>
   <div data-intro-ast style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.04);transform-origin:center;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:700;font-size:18vmax;line-height:.8;color:#222320;display:none"><span class="intro-ast-glyph">*</span><svg class="intro-ast-vector" viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="52" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="64" font-weight="700" fill="currentColor">*</text></svg></div>
   <div data-intro-text style="position:absolute;inset:0;display:flex;align-items:center;padding:0 28px;transition:opacity .5s ease">
-    <div class="intro-copy-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;width:100%;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#4F5049">
+    <div class="intro-copy-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;width:100%;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;font-weight:600;letter-spacing:var(--tracking);text-transform:uppercase;color:#4F5049">
       <div class="intro-location">
         <svg class="intro-globe" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.1"></circle><ellipse cx="8" cy="8" rx="2.7" ry="6.4" stroke="currentColor" stroke-width="1.1"></ellipse><line x1="1.7" y1="8" x2="14.3" y2="8" stroke="currentColor" stroke-width="1.1"></line></svg>
         <span id="intro-clock" style="font-variant-numeric:tabular-nums">BRAZIL —:—</span>
@@ -33,7 +33,7 @@
 <div class="home-view" style="position:relative;z-index:1">
 
   <nav id="home-nav" style="position:fixed;top:0;left:0;right:0;z-index:60;padding:22px 28px;color:#111111;pointer-events:none;background:rgba(255,255,248,.72);backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);border-bottom:1px solid rgba(17,17,17,.08)">
-    <div class="home-nav-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;font-size:24px;letter-spacing:.06em;text-transform:uppercase;line-height:1.55;pointer-events:auto">
+    <div class="home-nav-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;font-size:24px;letter-spacing:var(--tracking);text-transform:uppercase;line-height:1.55;pointer-events:auto">
       <div style="display:flex;align-items:flex-start;gap:8px;min-width:0">
         <div style="display:flex;flex-direction:column;gap:12px">
           <span style="display:flex;gap:8px;font-size:12px;line-height:1;align-items:center">
@@ -68,7 +68,7 @@ PRODUCT DESIGNER</span></div>
 
   <section class="work-section" data-nav-tone="dark" data-cursor="BROWSE WORK" style="position:relative;width:100%;overflow:hidden;color:#F3F0E9;height:940px;display:flex;flex-direction:column;justify-content:flex-start;background-color:#FFFFF8">
     <div class="work-inner" style="position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;padding:22px 28px 34px;height:100%">
-      <div class="work-heading" style="display:flex;justify-content:space-between;gap:24px;font-size:11px;letter-spacing:.1em;text-transform:uppercase">
+      <div class="work-heading" style="display:flex;justify-content:space-between;gap:24px;font-size:11px;letter-spacing:var(--tracking);text-transform:uppercase">
         <span style="opacity:.55;color:#1A1B14"><span data-flk data-l="en">[WORK]</span><span data-flk data-l="pt">[TRABALHOS]</span></span>
         <span data-flk style="opacity:.55;color:#1A1B14">CASE STUDIES</span>
       </div>
@@ -121,7 +121,7 @@ PRODUCT DESIGNER</span></div>
         </div>
       </div>
     </div>
-    <span class="phone-hint" style="font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.45;text-align:center"></span>
+    <span class="phone-hint" style="font-size:10px;font-weight:600;letter-spacing:var(--tracking);text-transform:uppercase;opacity:.45;text-align:center"></span>
   </div>
 </template>
 

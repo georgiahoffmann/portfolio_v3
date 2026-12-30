@@ -130,35 +130,37 @@ function buildCaseView(id) {
   const host = document.querySelector(`.case-view[data-case="${id}"]`);
   const otherCards = CASES.filter(c => c.id !== id);
   host.innerHTML = `
-    <nav data-no-dx="1" style="position:fixed;top:0;left:0;right:0;z-index:60;padding:22px 28px;background:rgba(255,255,248,.82);backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);border-bottom:1px solid rgba(17,17,17,.1)">
+    <nav class="case-nav" data-no-dx="1">
       <div class="case-nav-grid">
-        <div style="justify-self:start;display:flex;flex-direction:column;gap:7px">
-          <span data-cursor="BACK TO HOME" class="js-go-home h-lime" style="white-space:nowrap;cursor:pointer;transition:color .2s ease">← Georgia Hoffmann</span>
-          <span style="display:flex;gap:6px">
-            <span class="js-lang" data-lang-btn="en" data-cursor="READ IN ENGLISH" style="cursor:pointer"><b data-l="en" style="font-weight:700">EN</b><span data-l="pt" style="opacity:.4">EN</span></span>
-            <span style="opacity:.3">/</span>
-            <span class="js-lang" data-lang-btn="pt" data-cursor="LER EM PORTUGUÊS" style="cursor:pointer"><b data-l="pt" style="font-weight:700">PT</b><span data-l="en" style="opacity:.4">PT</span></span>
+        <div class="case-nav-left">
+          <span class="case-nav-lang">
+            <span class="js-lang h-underline-lime" data-lang-btn="en" data-cursor="READ IN ENGLISH"><b data-l="en">EN</b><span data-l="pt">EN</span></span>
+            <span class="case-nav-sep">/</span>
+            <span class="js-lang h-underline-lime" data-lang-btn="pt" data-cursor="LER EM PORTUGUÊS"><b data-l="pt">PT</b><span data-l="en">PT</span></span>
           </span>
+          <span data-cursor="BACK TO HOME" class="js-go-home h-lime">← Home</span>
         </div>
-        <span style="justify-self:center;text-align:center;opacity:.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${bi(pick(NAVTITLE[id], 'en'), pick(NAVTITLE[id], 'pt'))}</span>
-        <span style="justify-self:end;opacity:.55;white-space:nowrap">${cs.year}</span>
+        <div class="case-nav-right">
+          <span>${bi(pick(NAVTITLE[id], 'en'), pick(NAVTITLE[id], 'pt'))}</span>
+          <span>${cs.year} / Product Designer</span>
+        </div>
       </div>
     </nav>
 
     <section data-grain-host="1" style="position:relative;width:100%;background:#FFFFF8;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(140px,20vh,200px) 28px clamp(52px,8vh,88px)">
       <div style="width:100%;max-width:1262px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(28px,4vh,44px)">
-        <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase">
+        <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;font-size:11px;font-weight:600;letter-spacing:var(--tracking);text-transform:uppercase">
           <span style="color:#6C7411;white-space:nowrap">[CASE ${cs.num}]</span>
           <span style="opacity:.5">${bi(pick(cs.kicker, 'en'), pick(cs.kicker, 'pt'))}</span>
         </div>
         <h1 style="margin:0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:400;font-size:clamp(38px,7.2vw,108px);line-height:.96;letter-spacing:-.045em;max-width:1180px;text-wrap:pretty">${bi(pick(cs.title, 'en'), pick(cs.title, 'pt'))}</h1>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;padding:20px 0;border-top:1px solid rgba(17,17,17,.22);border-bottom:1px solid rgba(17,17,17,.22)">
           ${cs.meta.en.map((m, mi) => `<div style="display:flex;flex-direction:column;gap:7px">
-            <span style="font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6C7411">${bi(m.k, cs.meta.pt[mi].k)}</span>
+            <span style="font-size:10px;font-weight:600;letter-spacing:var(--tracking);text-transform:uppercase;color:#6C7411">${bi(m.k, cs.meta.pt[mi].k)}</span>
             <span style="font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:400">${bi(m.v, cs.meta.pt[mi].v)}</span>
           </div>`).join('')}
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.5">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;font-size:10.5px;font-weight:600;letter-spacing:var(--tracking);text-transform:uppercase;opacity:.5">
           <span>${bi(T.en.scroll, T.pt.scroll)}</span><span>${bi(cs.read.en, cs.read.pt)}</span>
         </div>
       </div>
@@ -166,7 +168,7 @@ function buildCaseView(id) {
 
     <section data-grain-host="1" style="position:relative;width:100%;background:#DAFA20;padding:clamp(90px,14vh,160px) 28px">
       <div style="max-width:1262px;margin:0 auto;display:flex;flex-direction:column;gap:38px">
-        <span style="font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#4F5049">${bi(T.en.lead, T.pt.lead)}</span>
+        <span style="font-size:11px;font-weight:600;letter-spacing:var(--tracking);text-transform:uppercase;color:#4F5049">${bi(T.en.lead, T.pt.lead)}</span>
         <p style="margin:0;font-family:'IBM Plex Sans',sans-serif;font-size:clamp(24px,3.4vw,48px);font-weight:400;line-height:1.24;color:#1A1B14;text-wrap:pretty" data-l="en">${cs.intro.en}</p>
         <p style="margin:0;font-family:'IBM Plex Sans',sans-serif;font-size:clamp(24px,3.4vw,48px);font-weight:400;line-height:1.24;color:#1A1B14;text-wrap:pretty" data-l="pt">${cs.intro.pt}</p>
       </div>
@@ -179,28 +181,28 @@ function buildCaseView(id) {
     <footer style="padding:clamp(60px,9vh,100px) 28px 40px">
       <div style="max-width:1262px;margin:0 auto;display:flex;flex-direction:column;gap:60px">
         <div style="display:flex;flex-direction:column;gap:24px">
-          <span style="font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6C7411">${bi(T.en.more, T.pt.more)}</span>
+          <span style="font-size:10.5px;font-weight:600;letter-spacing:var(--tracking);text-transform:uppercase;color:#6C7411">${bi(T.en.more, T.pt.more)}</span>
           <div class="footer-cards" style="display:flex;gap:clamp(14px,2vw,26px);flex-wrap:wrap;align-items:stretch">
             ${otherCards.map(c => `<div data-open="${c.id}" data-cursor="OPEN CASE" class="footer-case-card" style="flex:1 1 240px;min-width:min(100%,240px);aspect-ratio:1/1;display:block;cursor:pointer;perspective:900px">
               <div class="tilt-inner" style="position:relative;width:100%;height:100%;overflow:hidden;background:#EFEDE4;border:1px solid rgba(17,17,17,.16);transition:transform .3s cubic-bezier(.2,.8,.25,1);transform-style:preserve-3d;will-change:transform">
                 <img class="cyc-img" src="${url(CARDSEQ[c.id][0])}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
                 <div class="footer-case-card-copy" style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:6px;padding:14px 16px;background:rgba(255,255,248,.9);border-top:1px solid rgba(17,17,17,.12)">
-                  <span class="footer-case-card-meta" style="font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6C7411">${c.num} · ${bi(pick(NAVTITLE[c.id], 'en'), pick(NAVTITLE[c.id], 'pt'))}</span>
+                  <span class="footer-case-card-meta" style="font-size:9.5px;font-weight:600;letter-spacing:var(--tracking);text-transform:uppercase;color:#6C7411">${c.num} · ${bi(pick(NAVTITLE[c.id], 'en'), pick(NAVTITLE[c.id], 'pt'))}</span>
                   <span class="footer-case-card-title" style="font-family:'IBM Plex Sans',sans-serif;font-size:16.5px;font-weight:500;line-height:1.3;text-wrap:pretty">${bi(pick(c.title, 'en'), pick(c.title, 'pt'))}</span>
                 </div>
               </div>
             </div>`).join('')}
           </div>
-          <span data-cursor="BACK TO HOME" class="js-go-home h-invert" style="align-self:flex-start;cursor:pointer;padding:14px 24px;border:1px solid rgba(17,17,17,.3);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:background-color .2s ease,color .2s ease">${bi(T.en.home, T.pt.home)}</span>
+          <span data-cursor="BACK TO HOME" class="js-go-home h-invert" style="align-self:flex-start;cursor:pointer;padding:14px 24px;border:1px solid rgba(17,17,17,.3);font-size:10.5px;font-weight:600;letter-spacing:var(--tracking);text-transform:uppercase;transition:background-color .2s ease,color .2s ease">${bi(T.en.home, T.pt.home)}</span>
         </div>
-        <div style="padding-top:20px;border-top:1px solid rgba(17,17,17,.22);display:flex;justify-content:space-between;gap:24px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.5">
+        <div style="padding-top:20px;border-top:1px solid rgba(17,17,17,.22);display:flex;justify-content:space-between;gap:24px;font-size:10.5px;font-weight:600;letter-spacing:var(--tracking);text-transform:uppercase;opacity:.5">
           <span>Case ${cs.num}</span><span>Porto Alegre / BR</span>
         </div>
       </div>
     </footer>
 
     <div style="position:fixed;right:28px;bottom:28px;z-index:120;display:flex;flex-direction:row-reverse;align-items:center;gap:14px">
-      <a href="mailto:georgiahoffmann.web@gmail.com" data-no-dx="1" data-cursor="SEND EMAIL" style="height:41px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #111111;background:#DAFA20;color:#111111;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background-color .2s ease;animation:fdUp .3s ease both" class="h-lime-bg">${bi(T.en.talk, T.pt.talk)}</a>
+      <a href="mailto:georgiahoffmann.web@gmail.com" data-no-dx="1" data-cursor="SEND EMAIL" style="height:41px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #111111;background:#DAFA20;color:#111111;font-size:10.5px;font-weight:600;letter-spacing:var(--tracking);text-transform:uppercase;cursor:pointer;transition:background-color .2s ease;animation:fdUp .3s ease both" class="h-lime-bg">${bi(T.en.talk, T.pt.talk)}</a>
       <span class="to-top h-invert" data-no-dx="1" data-no-reveal="1" data-cursor="BACK TO TOP" style="display:none;width:41px;height:41px;box-sizing:border-box;flex-shrink:0;align-items:center;justify-content:center;border:1px solid #111111;background:#FFFFF8;color:#111111;cursor:pointer;transition:background-color .2s ease,color .2s ease;animation:fdUp .3s ease both"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" style="flex:none"><path d="M8 13.4V2.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M3.4 7.2 8 2.6l4.6 4.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
     </div>
   `;
@@ -253,7 +255,7 @@ function renderCaseSections(cs) {
       const psHtml = secEn.ps.map((p, pi) => bi(p, secPt.ps[pi], 'p',
         'margin:0;font-family:\'IBM Plex Sans\',sans-serif;font-size:clamp(20px,2.5vw,34px);font-weight:300;line-height:1.32;letter-spacing:-.015em;text-wrap:pretty')).join('');
       return `<section style="padding:clamp(40px,6vh,70px) 0 clamp(70px,10vh,116px);border-top:1px solid rgba(17,17,17,.5)">
-        <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(26px,4vh,44px);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase">
+        <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(26px,4vh,44px);font-size:10.5px;font-weight:600;letter-spacing:var(--tracking);text-transform:uppercase">
           <span style="color:#6C7411;font-variant-numeric:tabular-nums">${n}</span><span>${hHtml}</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:24px;max-width:1000px">${psHtml}</div>
@@ -284,8 +286,8 @@ function renderCaseSections(cs) {
     return `<section style="padding-bottom:clamp(70px,10vh,116px)">
       <div class="case-body-grid">
         <div class="case-sidebar">
-          <span style="font-size:10.5px;font-weight:600;letter-spacing:.16em;color:#6C7411;font-variant-numeric:tabular-nums">${n}</span>
-          <h2 style="margin:0;font-size:11px;font-weight:600;letter-spacing:.16em;line-height:1.5;text-transform:uppercase;text-wrap:pretty">${hHtml}</h2>
+          <span style="font-size:10.5px;font-weight:600;letter-spacing:var(--tracking);color:#6C7411;font-variant-numeric:tabular-nums">${n}</span>
+          <h2 style="margin:0;font-size:11px;font-weight:600;letter-spacing:var(--tracking);line-height:1.5;text-transform:uppercase;text-wrap:pretty">${hHtml}</h2>
         </div>
         <div style="display:flex;flex-direction:column;gap:22px;min-width:0">${blocks.join('')}${accessibilityHtml}</div>
       </div>
@@ -296,14 +298,14 @@ function renderCaseSections(cs) {
 
 function renderBullets(bEn, bPt) {
   const rows = bEn.map((b, i) => `<div style="display:grid;grid-template-columns:minmax(96px,140px) minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid rgba(17,17,17,.12)">
-    <span style="font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6C7411">${bi(b.k, bPt[i].k)}</span>
+    <span style="font-size:10.5px;font-weight:600;letter-spacing:var(--tracking);text-transform:uppercase;color:#6C7411">${bi(b.k, bPt[i].k)}</span>
     <span style="font-family:'IBM Plex Sans',sans-serif;font-size:15px;font-weight:300;line-height:1.58;text-wrap:pretty">${bi(b.t, bPt[i].t)}</span>
   </div>`).join('');
   return `<div style="display:flex;flex-direction:column;border-top:1px solid rgba(17,17,17,.2);margin-top:6px">${rows}</div>`;
 }
 
 function renderFigCaption(f) {
-  return `<figcaption style="font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.45;text-align:center;text-wrap:pretty">${bi(f.cap.en, f.cap.pt)}</figcaption>`;
+  return `<figcaption style="font-size:10px;font-weight:600;letter-spacing:var(--tracking);text-transform:uppercase;opacity:.45;text-align:center;text-wrap:pretty">${bi(f.cap.en, f.cap.pt)}</figcaption>`;
 }
 
 function renderFigGroup(g, figs) {

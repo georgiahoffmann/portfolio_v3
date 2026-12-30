@@ -35,13 +35,13 @@ function contrastScene() {
       float spot(vec3 n, vec3 c, float w) { return exp(-(1.0 - dot(n, normalize(c))) / (w * w)); }
       void main() {
         vec3 n = normalize(d);
-        vec3 wall = vec3(0.120, 0.112, 0.104);
+        vec3 wall = vec3(0.080, 0.074, 0.069);
         vec3 c = mix(vec3(0.60, 0.575, 0.555), wall, smoothstep(-0.55, 0.05, n.y));
-        c += vec3(1.0, 0.97, 0.93) * 5.0 * smoothstep(0.66, 0.86, n.y);
-        c += vec3(1.0, 0.97, 0.94) * 1.9 * spot(n, vec3(0.95, 0.72, 0.45), 0.27);
-        c += vec3(1.0, 0.97, 0.94) * 1.5 * spot(n, vec3(-0.50, 0.62, -0.75), 0.26);
-        c += vec3(1.0, 0.96, 0.92) * 1.5 * spot(n, vec3(-0.55, 0.62, 0.75), 0.20);
-        c += vec3(1.0, 0.96, 0.92) * 1.3 * spot(n, vec3(0.45, 0.45, -1.0), 0.28);
+        c += vec3(1.0, 0.98, 0.96) * 3.2 * smoothstep(0.74, 0.97, n.y);
+        c += vec3(1.0, 0.98, 0.96) * 2.7 * spot(n, vec3(0.98, 0.62, 0.42), 0.23);
+        c += vec3(1.0, 0.98, 0.96) * 2.0 * spot(n, vec3(-0.46, 0.62, -0.75), 0.22);
+        c += vec3(1.0, 0.98, 0.96) * 1.5 * spot(n, vec3(-0.55, 0.62, 0.75), 0.20);
+        c += vec3(1.0, 0.98, 0.96) * 1.3 * spot(n, vec3(0.45, 0.45, -1.0), 0.28);
         gl_FragColor = vec4(c, 1.0);
       }`,
   });

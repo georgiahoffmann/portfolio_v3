@@ -33,7 +33,7 @@ export function createLighting(stage, look) {
     key.castShadow = true;
     key.shadow.mapSize.set(2048, 2048);
     Object.assign(key.shadow.camera, { left: -1.9, right: 1.9, top: 1.9, bottom: -1.9, near: 1, far: 12 });
-    key.shadow.normalBias = 0.012;
+    key.shadow.normalBias = 0.03;
     key.shadow.bias = -0.0004;
     key.shadow.radius = 5;
   }

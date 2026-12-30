@@ -7,6 +7,7 @@ import { createInteraction } from './interact.js';
 
 const AXES = { x: new Vector3(1, 0, 0), y: new Vector3(0, 1, 0), z: new Vector3(0, 0, 1) };
 const DAMPING = 7;
+const FILL = 0.9;
 const _q = new Quaternion(), _v = new Vector3();
 
 export function createSceneController({ stage, model, lighting, profile, section }) {
@@ -49,12 +50,15 @@ export function createSceneController({ stage, model, lighting, profile, section
     model.root.updateMatrixWorld(true);
     s.box = new Box3().setFromObject(model.content);
     model.unionBox.union(s.box);
+    s.focus = profile.focus?.[s.key];
+    if (s.focus) s.points = samplePoints(...s.focus.nodes.map(n => model.node(n)));
+    else if (profile.center?.includes(s.key)) s.points = samplePoints(model.content);
   }
   const cut = createCut({ model, scenes, profile });
   stage.stats.scene = scenes[0].key;
 
   const touch = profile.interact
-    ? createInteraction({ stage, model, section, config: profile.interact, reduced: () => quality.reducedMotion, pick: e => pick(stage, e, visibleMeshes()) })
+    ? createInteraction({ stage, model, section, config: profile.interact, focus: profile.focus, reduced: () => quality.reducedMotion, pick: e => pick(stage, e, visibleMeshes()) })
     : null;
   const meshes = [];
   model.content.traverse(o => { if (o.isMesh) meshes.push(o); });
@@ -68,14 +72,32 @@ export function createSceneController({ stage, model, lighting, profile, section
   const reduced = () => quality.reducedMotion;
   const damping = profile.story?.damping ?? DAMPING;
 
+  const fillOf = f => (f ? (camera.aspect > 1 ? f.fill : f.fillTall ?? f.fill) : [FILL, FILL]);
+
   function rebuildKeys() {
     touch?.neutral();
     const out = { position: new Vector3(), quaternion: new Quaternion(), fov: 0 };
     for (const s of scenes) {
       const tgt = model.target(s.cam) ?? centerOnRay(s.cam, s.box);
       framePose(s.cam, tgt, s.box, camera.aspect, out);
+      const nav = navHeight() / stage.height;
+      const shift = profile.shift?.[s.key]?.[camera.aspect > 1 ? 'deitada' : 'emPe'] ?? [0, 0];
+      s.offset = profile.center ? [shift[0] * 2, -shift[1] * 2 - nav] : [0, 0];
+      if (s.points) {
+        let b = screenBounds(s.points, out, camera.aspect);
+        const fill = fillOf(s.focus);
+        for (let k = 0; k < (s.focus ? 10 : 4); k++) {
+          const over = Math.max((b[1] - b[0]) / 2 / fill[0], (b[3] - b[2]) / 2 / (fill[1] * (1 - nav)));
+          if (s.focus ? Math.abs(over - 1) < 0.002 : over <= 1.001) break;
+          _v.copy(out.position).sub(tgt).multiplyScalar(over);
+          out.position.copy(tgt).add(_v);
+          b = screenBounds(s.points, out, camera.aspect);
+        }
+        s.offset = [-(b[0] + b[1]) / 2, -nav - (b[2] + b[3]) / 2];
+      }
       s.pose = makeKey(out.position, out.quaternion, out.fov, tgt);
     }
+    touch?.frame(scenes[0].pose, camera.aspect, navHeight() / stage.height, fillOf);
     applied = -1;
     stage.invalidate();
   }
@@ -133,6 +155,15 @@ export function createSceneController({ stage, model, lighting, profile, section
     cut?.update(out.corte ?? 0);
     blendKeys(scenes[i].pose, scenes[j].pose, t, camera);
     touch?.pose(scenes[0].pose, out);
+    if (profile.center) {
+      const f = Math.min(1, Math.max(0, touch?.freed ?? 0)), w = stage.width, h = stage.height;
+      const near = touch?.closeness ?? 0, nav = navHeight() / h;
+      const home = k => scenes[0].offset[k] + ((k ? -nav : 0) - scenes[0].offset[k]) * near;
+      const at = k => { const v = scenes[i].offset[k] + (scenes[j].offset[k] - scenes[i].offset[k]) * t; return v + (home(k) - v) * f; };
+      const z = touch?.zoom ?? 1;
+      const x = w / 2 * (1 + at(0)), y = h / 2 * (1 - at(1) - (touch?.raised ?? 0));
+      camera.setViewOffset(w, h, w / 2 - x / z, h / 2 - y / z, w / z, h / z);
+    }
     fitClipping(camera, model.unionBox);
     if (lighting.backdrop) placeShadow();
     if (near.index !== active) {
@@ -215,6 +246,31 @@ function pick(stage, event, objects) {
   _ndc.set(((event.clientX - r.left) / r.width) * 2 - 1, -((event.clientY - r.top) / r.height) * 2 + 1);
   _ray.setFromCamera(_ndc, stage.camera);
   return _ray.intersectObjects(objects, true)[0] ?? null;
+}
+
+function navHeight() {
+  return document.querySelector('.case-nav')?.offsetHeight ?? 0;
+}
+
+function samplePoints(...roots) {
+  const out = [];
+  for (const root of roots) root.traverseVisible(o => {
+    if (!o.isMesh) return;
+    const pos = o.geometry.attributes.position;
+    for (let i = 0; i < pos.count; i += 5) out.push(..._v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld).toArray());
+  });
+  return new Float32Array(out);
+}
+
+function screenBounds(points, pose, aspect) {
+  const inv = pose.quaternion.clone().invert(), tan = Math.tan(pose.fov * Math.PI / 360);
+  const b = [Infinity, -Infinity, Infinity, -Infinity];
+  for (let i = 0; i < points.length; i += 3) {
+    _v.fromArray(points, i).sub(pose.position).applyQuaternion(inv);
+    const x = _v.x / (-_v.z * tan * aspect), y = _v.y / (-_v.z * tan);
+    b[0] = Math.min(b[0], x); b[1] = Math.max(b[1], x); b[2] = Math.min(b[2], y); b[3] = Math.max(b[3], y);
+  }
+  return b;
 }
 
 function centerOnRay(cam, box) {

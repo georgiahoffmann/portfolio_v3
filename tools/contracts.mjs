@@ -19,7 +19,7 @@ export const CONTRACTS = {
       NIDO_alca_brilho: ['brilho_forca'],
       NIDO_LED0: ['forca_base', 'forca_escuro'],
     },
-    hingeDeg: { NIDO_LidHinge: 105, NIDO_DoorHinge: 40 },
+    hingeDeg: { NIDO_LidHinge: 105, NIDO_DoorHinge: 45 },
   },
 
   pielli: {

@@ -65,7 +65,7 @@ export function createGlow({ stage, model, profile, lighting }) {
       g.setAttribute('position', new Float32BufferAttribute(pts, 3));
       const mat = new PointsMaterial({
         map: glowTexture(), transparent: true, depthWrite: false, blending: AdditiveBlending,
-        size: small ? Math.min(0.12, Math.max(0.035, worldR * 6)) : Math.min(0.3, Math.max(0.06, worldR * 0.3)),
+        size: (small ? Math.min(0.12, Math.max(0.035, worldR * 6)) : Math.min(0.3, Math.max(0.06, worldR * 0.3))) * (profile.bloom?.sprite ?? 1),
         sizeAttenuation: true, toneMapped: false,
       });
       mat.onBeforeCompile = sh => {
@@ -90,7 +90,7 @@ export function createGlow({ stage, model, profile, lighting }) {
       sprites?.forEach(s => (s.p.visible = false));
       loading ??= import('./bloom.js').then(({ createBloom }) => {
         loading = null;
-        if (mode === 'bloom') bloom = createBloom(stage, m => matches(m.name, patterns), lighting?.backdrop);
+        if (mode === 'bloom') bloom = createBloom(stage, m => matches(m.name, patterns), lighting?.backdrop, profile.bloom);
       });
     } else {
       bloom?.dispose(); bloom = null;
